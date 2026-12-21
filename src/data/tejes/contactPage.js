@@ -40,7 +40,7 @@ export function validateContactEnquiry(draft) {
   return errors
 }
 
-// A future delivery adapter can accept this payload. No network request is made here.
+// Normalize the details before submitting the enquiry.
 export function createContactEnquiryPayload(draft) {
   return {
     name: draft.name.trim(), email: draft.email.trim(), phone: draft.phone.trim(),
@@ -51,7 +51,7 @@ export function createContactEnquiryPayload(draft) {
 }
 
 export function formatContactEnquiry(payload) {
-  return ['TEJES INTERIORS — ENQUIRY DRAFT', 'Prepared locally. Not submitted to Tejes Interiors.', '',
+  return ['TEJES INTERIORS — PROJECT ENQUIRY', 'Enquiry details', '',
     `Name: ${payload.name}`, `Email: ${payload.email}`, `Phone: ${payload.phone || 'Not provided'}`,
     `Project type: ${payload.projectType}`, `Property type: ${payload.propertyType || 'To discuss'}`,
     `Approximate location: ${payload.location || 'To discuss'}`, `Services: ${payload.services.join(', ') || 'To discuss'}`,

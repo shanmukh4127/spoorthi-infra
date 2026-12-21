@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { isLocalDevelopmentRequest } from './local-development.mjs'
+import { notificationConfig } from './enquiry-notifications.mjs'
 
 // The public data service starts with Vite, so the normal single-command local
 // workflow cannot leave the home-page project grid waiting for a second server.
@@ -18,6 +19,7 @@ export function localWorkspacePlugin(environment, root) {
       origin: environment.PUBLIC_ORIGIN || 'http://localhost:5173',
       secureCookies: false,
       allowUnconfiguredAdmin: true,
+      notifications: notificationConfig(environment),
       localDevelopmentAccess: development && vite.config.mode === 'development' ? isLocalDevelopmentRequest : undefined,
       developmentOrigins: () => {
         const address = vite.httpServer.address()
@@ -28,7 +30,7 @@ export function localWorkspacePlugin(environment, root) {
     vite.watcher?.unwatch(dataDirectory)
     vite.middlewares.use((request, response, next) => {
       const pathname = (request.url || '').split('?')[0]
-      if (pathname.startsWith('/api/') || pathname.startsWith('/uploads/')) return app.handler(request, response)
+      if (pathname.startsWith('/api/') || pathname.startsWith('/uploads/') || pathname === '/sitemap.xml' || pathname === '/healthz') return app.handler(request, response)
       next()
     })
     vite.httpServer.once('close', () => { void app.close() })

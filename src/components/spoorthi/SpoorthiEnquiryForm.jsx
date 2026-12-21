@@ -2,9 +2,11 @@ import { useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Download, FileText } from 'lucide-react'
 import FormField from '../common/FormField.jsx'
 import Button from '../common/Button.jsx'
+import { useLanguage } from '../common/languageContext.js'
 import { contactPage, createEnquiryBrief, projectTypes, validateEnquiry } from '../../data/spoorthi/contactPage.js'
 
 function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClear }) {
+  const { t } = useLanguage()
   const source = JSON.stringify([draft, estimateContext])
   const [feedback, setFeedback] = useState({ source: '', message: '' })
   const status = feedback.source === source ? feedback.message : ''
@@ -101,10 +103,10 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
   return (
     <form className="contact-enquiry" noValidate onSubmit={submit} aria-labelledby="enquiry-title">
       <div className="contact-enquiry__heading">
-        <div><p className="type-label">Your project brief</p><h2 id="enquiry-title">Let’s hear your idea.</h2></div>
+        <div><p className="type-label">{t('Your project brief')}</p><h2 id="enquiry-title">{t('Let’s hear your idea.')}</h2></div>
         <FileText size={28} strokeWidth={1.3} aria-hidden="true" />
       </div>
-      <p className="contact-enquiry__notice" id="submission-note">{contactPage.enquiry.unavailable}</p>
+      <p className="contact-enquiry__notice" id="submission-note">{t(contactPage.enquiry.unavailable)}</p>
       {estimateContext && <p className="contact-enquiry__context" role="status"><Check size={16} aria-hidden="true" /><span>Project plan added: {estimateContext}</span></p>}
       <div className="contact-enquiry__fields">
         <FormField id="enquiry-name" label="Your name" name="name" autoComplete="name" placeholder="Full name" value={draft.name} onChange={update('name')} required maxLength={120} error={checkedDraft?.name === draft.name ? errors.name : ''} ref={nameRef} />
@@ -118,13 +120,13 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
         <Button variant="secondary" disabled={sending} onClick={event => prepareEnquiry(event.currentTarget.form)}>Prepare a copy</Button>
         <Button variant="text" onClick={clearDraft} disabled={!Object.values(draft).some(Boolean) && !estimateContext}>Clear draft</Button>
       </div>
-      <p className="contact-enquiry__privacy">Your draft stays in this browser tab when storage is available. Download a copy before closing the tab.</p>
-      <p className={`contact-enquiry__status${status && feedback.kind ? ` contact-enquiry__status--${feedback.kind}` : ''}`} role={feedback.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{status}</p>
+      <p className="contact-enquiry__privacy">{t('Your draft stays in this browser tab when storage is available. Download a copy before closing the tab.')}</p>
+      <p className={`contact-enquiry__status${status && feedback.kind ? ` contact-enquiry__status--${feedback.kind}` : ''}`} role={feedback.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{t(status)}</p>
       <dialog className="enquiry-confirmation" ref={successDialog} aria-labelledby="enquiry-confirmation-title" aria-describedby="enquiry-confirmation-description">
         <div className="enquiry-confirmation__icon"><Check size={36} strokeWidth={1.8} aria-hidden="true" /></div>
         <p className="enquiry-confirmation__eyebrow">Spoorthi Infra</p>
-        <h2 id="enquiry-confirmation-title">Enquiry sent successfully</h2>
-        <p id="enquiry-confirmation-description">Thank you for getting in touch. Your project details have been received by the Spoorthi team.</p>
+        <h2 id="enquiry-confirmation-title">{t('Enquiry sent successfully')}</h2>
+        <p id="enquiry-confirmation-description">{t('Thank you for getting in touch. Your project details have been received by the Spoorthi team.')}</p>
         <Button onClick={() => successDialog.current?.close()}>Done <Check size={17} aria-hidden="true" /></Button>
       </dialog>
       {brief && (

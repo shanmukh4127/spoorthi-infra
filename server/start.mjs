@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createApp } from './app.mjs'
+import { notificationConfig } from './enquiry-notifications.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const production = process.env.NODE_ENV === 'production'
@@ -15,6 +16,7 @@ try {
     origin: process.env.PUBLIC_ORIGIN || (!production ? `http://localhost:${port}` : ''),
     secureCookies: production,
     allowUnconfiguredAdmin: !production,
+    notifications: notificationConfig(),
   })
   app.server.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Spoorthi server listening on port ${port}.`))
   const stop = async () => { await app.close(); process.exit(0) }

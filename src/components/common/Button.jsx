@@ -1,3 +1,6 @@
+import { Children } from 'react'
+import { useLanguage } from './languageContext.js'
+
 function Button({
   variant = 'primary',
   type = 'button',
@@ -7,6 +10,7 @@ function Button({
   children,
   ...props
 }) {
+  const { t } = useLanguage()
   const classes = ['ui-button', `ui-button--${variant}`, loading ? 'ui-button--loading' : '', className]
     .filter(Boolean)
     .join(' ')
@@ -19,7 +23,7 @@ function Button({
       type={type}
       {...props}
     >
-      {loading ? <span role="status">Loading…</span> : children}
+      {loading ? <span role="status">Loading…</span> : Children.map(children, child => typeof child === 'string' ? t(child) : child)}
     </button>
   )
 }

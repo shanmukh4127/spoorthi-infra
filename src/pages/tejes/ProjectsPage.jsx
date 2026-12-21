@@ -5,6 +5,7 @@ import { routePaths } from '../../data/routePaths.js'
 import { projectsPage } from '../../data/tejes/projectArchive.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
 import { publicTejesProject } from '../../data/tejes/publicProjectDetail.js'
+import { ShortlistButton, ShortlistPanel } from '../../components/common/ProjectShortlist.jsx'
 import '../../styles/tejes-home-reference.css'
 import '../../styles/tejes-projects-archive.css'
 
@@ -41,7 +42,7 @@ export function TejesProjectsFooter({ activePage = 'projects' }) {
 function ProjectCard({ project }) {
   return <article className="tp-grid-card" aria-labelledby={`${project.id}-title`}>
     <Link className="tp-grid-image" to={project.detailRoute} aria-label={`View ${project.title}`}><ProjectPhoto image={project.image} alt={project.alt} sizes="(max-width: 600px) 88vw, (max-width: 1024px) 44vw, (min-width: 1440px) 22vw, 29vw" /></Link>
-    <p className="tp-kicker">{project.category}</p><h3 id={`${project.id}-title`}><Link to={project.detailRoute}>{project.title}</Link></h3><p className="tp-description">{project.description}</p><ProjectFacts project={project} /><ProjectLink project={project} />
+    <p className="tp-kicker">{project.category}</p><h3 id={`${project.id}-title`}><Link to={project.detailRoute}>{project.title}</Link></h3><p className="tp-description">{project.description}</p><ProjectFacts project={project} /><ProjectLink project={project} /><ShortlistButton id={project.id} />
   </article>
 }
 
@@ -58,6 +59,7 @@ export default function ProjectsPage() {
     </section>
 
     {status !== 'ready' && <section className="tp-selected"><p role="status">{status === 'loading' ? 'Loading saved project collection…' : 'The project collection is temporarily unavailable. Please try again shortly.'}</p></section>}
+    {status === 'ready' && <ShortlistPanel projects={visible} detailPath={routePaths.tejes.projectDetail} />}
     <section className="tp-selected" aria-labelledby="selected-heading">
       <div className="tp-selected-heading"><div><p className="tp-kicker">Selected work</p><h2 id="selected-heading">{projectsPage.selectedHeading}</h2></div><span aria-hidden="true" /></div>
       <div className="tp-project-grid">{visible.map(project => <ProjectCard key={project.id} project={project} />)}</div>{status === 'ready' && !visible.length && <p role="status">No published projects are available yet.</p>}

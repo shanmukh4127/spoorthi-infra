@@ -1,20 +1,22 @@
-import CivilConstructionPage from '../pages/spoorthi/CivilConstructionPage.jsx'
-import SpoorthiContactPage from '../pages/spoorthi/ContactPage.jsx'
-import SpoorthiAdminPage from '../pages/spoorthi/AdminPage.jsx'
-import SpoorthiDesign3DPage from '../pages/spoorthi/Design3DPage.jsx'
-import SpoorthiHomePage from '../pages/spoorthi/SpoorthiHomePage.jsx'
-import SpoorthiProjectsPage from '../pages/spoorthi/ProjectsPage.jsx'
-import SpoorthiProjectDetailPage from '../pages/spoorthi/ProjectDetailPage.jsx'
-import SpoorthiVrPage from '../pages/spoorthi/VrPage.jsx'
-import TejesContactPage from '../pages/tejes/ContactPage.jsx'
-import TejesDesign3DPage from '../pages/tejes/Design3DPage.jsx'
-import TejesHomePage from '../pages/tejes/TejesHomePage.jsx'
-import TejesInteriorDesignPage from '../pages/tejes/InteriorDesignPage.jsx'
-import TejesProjectsPage from '../pages/tejes/ProjectsPage.jsx'
-import TejesProjectDetailPage from '../pages/tejes/ProjectDetailPage.jsx'
-import TejesVrPage from '../pages/tejes/VrPage.jsx'
+import { lazy } from 'react'
 import { routeMetadata } from '../data/routeMetadata.js'
 import { routePaths } from '../data/routePaths.js'
+
+const CivilConstructionPage = lazy(() => import('../pages/spoorthi/CivilConstructionPage.jsx'))
+const SpoorthiContactPage = lazy(() => import('../pages/spoorthi/ContactPage.jsx'))
+export const SpoorthiAdminPage = lazy(() => import('../pages/spoorthi/AdminPage.jsx'))
+const SpoorthiDesign3DPage = lazy(() => import('../pages/spoorthi/Design3DPage.jsx'))
+const SpoorthiHomePage = lazy(() => import('../pages/spoorthi/SpoorthiHomePage.jsx'))
+const SpoorthiProjectsPage = lazy(() => import('../pages/spoorthi/ProjectsPage.jsx'))
+const SpoorthiProjectDetailPage = lazy(() => import('../pages/spoorthi/ProjectDetailPage.jsx'))
+const SpoorthiVrPage = lazy(() => import('../pages/spoorthi/VrPage.jsx'))
+const TejesContactPage = lazy(() => import('../pages/tejes/ContactPage.jsx'))
+const TejesDesign3DPage = lazy(() => import('../pages/tejes/Design3DPage.jsx'))
+const TejesHomePage = lazy(() => import('../pages/tejes/TejesHomePage.jsx'))
+const TejesInteriorDesignPage = lazy(() => import('../pages/tejes/InteriorDesignPage.jsx'))
+const TejesProjectsPage = lazy(() => import('../pages/tejes/ProjectsPage.jsx'))
+const TejesProjectDetailPage = lazy(() => import('../pages/tejes/ProjectDetailPage.jsx'))
+const TejesVrPage = lazy(() => import('../pages/tejes/VrPage.jsx'))
 
 function withMetadata(path, component) {
   return { path, component, metadata: routeMetadata[path] }

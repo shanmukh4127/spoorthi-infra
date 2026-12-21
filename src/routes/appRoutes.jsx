@@ -1,6 +1,6 @@
 import GatewayPage from '../pages/gateway/GatewayPage.jsx'
 import NotFoundPage from '../pages/gateway/NotFoundPage.jsx'
-import AdminPage from '../pages/spoorthi/AdminPage.jsx'
+import { SpoorthiAdminPage as AdminPage } from './routeConfig.js'
 import { SpoorthiLayout, TejesLayout } from '../components/layout/index.js'
 import { routeMetadata } from '../data/routeMetadata.js'
 import { brandRouteConfig } from './routeConfig.js'

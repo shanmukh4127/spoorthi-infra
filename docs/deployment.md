@@ -61,7 +61,7 @@ Sessions last eight hours and expire on a server restart. Restart after changing
 
 Run `npm run lint`, `npm run build`, and `npm run test:server`. Tests use isolated temporary databases and cover authentication, CSRF/origin, throttling, publication, uploads, concurrent revisions and restart persistence. The saved seed is checked for changes.
 
-Contact forms still prepare email/download drafts; delivery is not connected to the admin inbox. Analytics are unconnected and labeled accordingly. No mail/analytics vendor, paid account, public deployment or live administrator credential was created.
+Contact forms submit to the shared enquiry inbox. Optional email notifications, consultation scheduling and approved public content are described in [launch readiness](launch-readiness.md). Public deployment and real email delivery still require the host and business configuration.
 
 ## Vercel frontend with the existing persistent Node backend
 

@@ -5,6 +5,12 @@ import { readFile, mkdir, writeFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { getPublicProjects, getWorkspaceProjects } from '../src/data/spoorthi/publicProjects.js'
 import { validateEnquiry, projectTypes } from '../src/data/spoorthi/contactPage.js'
+import { availableConsultations } from '../src/data/shared/consultation.js'
+import { publicTestimonials } from '../src/data/shared/testimonials.js'
+import { publicPricing } from '../src/data/shared/publicPricing.js'
+import { createEnquiryNotifications } from './enquiry-notifications.mjs'
+import { renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
+import { createExperienceStore } from './experience-metrics.mjs'
 
 const SESSION_SECONDS = 8 * 60 * 60
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -65,7 +71,7 @@ function imageType(bytes) {
 
 const contentTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.avif': 'image/avif', '.gif': 'image/gif', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.woff2': 'font/woff2', '.mp4': 'video/mp4' }
 
-export async function createApp({ dataDirectory, distDirectory, seedPath, adminUsername, passwordHash, origin, secureCookies = true, allowUnconfiguredAdmin = false, developmentOrigins, localDevelopmentAccess }) {
+export async function createApp({ dataDirectory, distDirectory, seedPath, adminUsername, passwordHash, origin, secureCookies = true, allowUnconfiguredAdmin = false, developmentOrigins, localDevelopmentAccess, notifications = {} }) {
   const adminConfigured = Boolean(adminUsername && /^scrypt\$[a-f0-9]{32}\$[a-f0-9]{128}$/.test(passwordHash || ''))
   if (!adminConfigured && (!allowUnconfiguredAdmin || secureCookies)) throw new Error('Set SPOORTHI_ADMIN_USERNAME and a valid SPOORTHI_ADMIN_PASSWORD_HASH. No default administrator exists.')
   if (!origin || new URL(origin).origin !== origin || (secureCookies && !origin.startsWith('https://'))) throw new Error('Set PUBLIC_ORIGIN to the exact HTTPS site origin (HTTP is allowed only outside production).')
@@ -73,6 +79,8 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const uploadDirectory = path.join(dataDirectory, 'uploads')
   await mkdir(uploadDirectory, { recursive: true, mode: 0o700 })
   const database = new DatabaseSync(path.join(dataDirectory, 'workspace.sqlite'))
+  const enquiryNotifications = createEnquiryNotifications(database, notifications, origin)
+  const experience = createExperienceStore(database)
   database.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS workspace (id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL, payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL);')
   if (!database.prepare('SELECT id FROM workspace WHERE id=1').get()) {
     const seed = JSON.parse(await readFile(seedPath, 'utf8'))
@@ -96,6 +104,9 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const cookie = (token, seconds) => `spoorthi_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${seconds}${secureCookies ? '; Secure' : ''}`
   const send = (response, status, body) => { response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); response.end(JSON.stringify(body)) }
   const handler = async (request, response) => {
+    response.once('finish', () => {
+      if (response.statusCode >= 500) console.error(JSON.stringify({ event: (request.url || '').startsWith('/api/public/enquiries') ? 'enquiry_failed' : 'request_failed', status: response.statusCode, time: new Date().toISOString() }))
+    })
     response.setHeader('X-Content-Type-Options', 'nosniff')
     response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
     response.setHeader('X-Frame-Options', 'DENY')
@@ -104,13 +115,34 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
     try {
       const url = new URL(request.url, origin)
       const pathname = decodeURIComponent(url.pathname)
+      if (pathname === '/healthz' && ['GET', 'HEAD'].includes(request.method)) {
+        database.prepare('SELECT id FROM workspace WHERE id=1').get()
+        response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+        return response.end(request.method === 'HEAD' ? undefined : '{"status":"ok"}')
+      }
       if (pathname.startsWith('/api/')) {
         const trustedOrigin = request.headers.origin === origin || (!secureCookies && developmentOrigins?.().includes(request.headers.origin))
         if (!['GET', 'HEAD'].includes(request.method) && !trustedOrigin) return send(response, 403, { error: 'This request must come from the configured site origin.' })
         if (pathname === '/api/public/projects' && request.method === 'GET') {
           const workspace = readWorkspace()
           // Include Draft overrides while merging; never send their content publicly.
-          return send(response, 200, { projects: getPublicProjects(workspace.projects), services: workspace.services.filter(service => service.status === 'Published') })
+          return send(response, 200, { projects: getPublicProjects(workspace.projects), services: workspace.services.filter(service => service.status === 'Published'), testimonials: [...publicTestimonials(workspace.settings, 'Spoorthi Infra'), ...publicTestimonials(workspace.settings, 'Tejes Interiors')] })
+        }
+        if (pathname === '/api/public/consultations' && request.method === 'GET') {
+          const workspace = readWorkspace()
+          return send(response, 200, { slots: availableConsultations(workspace.settings.consultation, workspace.enquiries) })
+        }
+        if (pathname === '/api/public/pricing' && request.method === 'GET') {
+          return send(response, 200, { rates: publicPricing(readWorkspace().settings) })
+        }
+        if (pathname === '/api/public/experience' && request.method === 'GET') {
+          return send(response, 200, { enabled: readWorkspace().settings.experienceMetricsEnabled === true })
+        }
+        if (pathname === '/api/public/experience' && request.method === 'POST') {
+          const body = await readJson(request, 1024)
+          if (readWorkspace().settings.experienceMetricsEnabled !== true) return send(response, 200, { ok: true })
+          if (!body || !experience.record(body)) return send(response, 400, { error: 'Invalid performance measurement.' })
+          return send(response, 200, { ok: true })
         }
         if (pathname === '/api/public/enquiries' && request.method === 'POST') {
           const body = await readJson(request, 24 * 1024)
@@ -122,15 +154,19 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
           const workspace = readWorkspace()
           const id = `enquiry-${body.submissionId}`
           if (workspace.enquiries.some(item => item.id === id)) return send(response, 200, { ok: true })
+          const brand = body.brand === 'Tejes Interiors' ? 'Tejes Interiors' : 'Spoorthi Infra'
+          const bookingSlot = body.bookingSlot || ''
+          if (bookingSlot && !availableConsultations(workspace.settings.consultation, workspace.enquiries).includes(bookingSlot)) return send(response, 409, { error: 'That consultation time is no longer available. Please choose another.' })
           const now = Date.now()
           for (const [key, value] of enquiryAttempts) if (value.until <= now) enquiryAttempts.delete(key)
           const ip = request.socket.remoteAddress || 'unknown'
           const limit = enquiryAttempts.get(ip)
           if (limit?.count >= 5) { response.setHeader('Retry-After', String(Math.ceil((limit.until - now) / 1000))); return send(response, 429, { error: 'Too many enquiries. Please try again in a few minutes.' }) }
           if (workspace.enquiries.length >= 1000) return send(response, 503, { error: 'Enquiries are temporarily unavailable. Please try again later.' })
-          const enquiry = { ...draft, id, brand: 'Spoorthi Infra', subject: `${projectTypes.find(item => item.value === draft.type).label} project enquiry`, status: 'New', initials: draft.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase(), createdAt: new Date(now).toISOString(), date: new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(now) }
+          const enquiry = { ...draft, id, brand, subject: bookingSlot ? 'Consultation request' : `${projectTypes.find(item => item.value === draft.type).label} project enquiry`, ...(bookingSlot ? { bookingSlot, bookingStatus: 'Requested' } : {}), status: 'New', initials: draft.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase(), createdAt: new Date(now).toISOString(), date: new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(now) }
           const payload = validateDatabase({ ...workspace, enquiries: [enquiry, ...workspace.enquiries] })
           database.prepare('UPDATE workspace SET payload=?, revision=revision+1 WHERE id=1').run(JSON.stringify(payload))
+          enquiryNotifications.enqueue(id, brand)
           enquiryAttempts.set(ip, { count: (limit?.count || 0) + 1, until: limit?.until || now + 10 * 60 * 1000 })
           return send(response, 201, { ok: true })
         }
@@ -169,6 +205,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
           response.setHeader('Set-Cookie', cookie('', 0))
           return send(response, 200, { ok: true })
         }
+        if (pathname === '/api/admin/experience' && request.method === 'GET') return send(response, 200, { metrics: experience.summary() })
         if (pathname === '/api/admin/database' && request.method === 'GET') return send(response, 200, readWorkspace())
         if (pathname === '/api/admin/database' && request.method === 'PUT') {
           const body = await readJson(request)
@@ -191,6 +228,11 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         return send(response, 404, { error: 'API endpoint not found.' })
       }
       if (!['GET', 'HEAD'].includes(request.method)) return send(response, 405, { error: 'Method not allowed.' })
+      if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
+        const content = pathname === '/sitemap.xml' ? sitemapXml(origin, getPublicProjects(readWorkspace().projects)) : robotsText(origin)
+        response.writeHead(200, { 'Content-Type': pathname === '/sitemap.xml' ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8' })
+        return response.end(request.method === 'HEAD' ? undefined : content)
+      }
       const isUpload = pathname.startsWith('/uploads/')
       const root = path.resolve(isUpload ? uploadDirectory : distDirectory)
       const relative = isUpload ? pathname.slice('/uploads/'.length) : pathname.slice(1)
@@ -201,7 +243,8 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         if (isUpload || path.extname(relative)) return send(response, 404, { error: 'File not found.' })
         filename = path.join(root, 'index.html')
       }
-      const bytes = await readFile(filename)
+      let bytes = await readFile(filename)
+      if (filename === path.join(root, 'index.html') && !isUpload) bytes = Buffer.from(renderPageMetadata(bytes.toString('utf8'), pathname === '/index.html' ? '/' : pathname, origin, getPublicProjects(readWorkspace().projects)))
       response.writeHead(200, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': isUpload ? 'public, max-age=31536000, immutable' : 'no-cache', ...(isUpload ? { 'Content-Security-Policy': "default-src 'none'; sandbox" } : {}) })
       response.end(request.method === 'HEAD' ? undefined : bytes)
     } catch (error) {
@@ -211,5 +254,5 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const server = http.createServer(handler)
   server.requestTimeout = 30_000
   server.headersTimeout = 15_000
-  return { server, handler, close: async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); database.close() } }
+  return { server, handler, close: async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await enquiryNotifications.close(); experience.close(); database.close() } }
 }

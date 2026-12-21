@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { PageContainer, SectionWrapper } from '../layout/index.js'
 import EmptyState from '../states/EmptyState.jsx'
 import SpoorthiProjectEntry from './SpoorthiProjectEntry.jsx'
+import { ShortlistPanel } from '../common/ProjectShortlist.jsx'
+import { routePaths } from '../../data/routePaths.js'
 
 function SpoorthiProjectCollection({ projects = [], approvedIds = [], presentationById = {}, content }) {
   const [category, setCategory] = useState('All projects')
@@ -18,6 +20,7 @@ function SpoorthiProjectCollection({ projects = [], approvedIds = [], presentati
 
   return (
     <SectionWrapper className="spoorthi-project-collection">
+      <ShortlistPanel projects={published} detailPath={routePaths.spoorthi.projectDetail} />
       <PageContainer>
         <header className="spoorthi-project-collection__heading">
           <div>

@@ -1,0 +1,4 @@
+.consultation-request{width:min(90%,1100px);margin:clamp(2rem,5vw,5rem) auto;padding:clamp(1.3rem,3vw,2.5rem);border:1px solid #a69b8d;border-radius:10px;color:inherit}
+.consultation-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.consultation-request h2{font-size:clamp(1.8rem,4vw,3rem);margin:.4rem 0}
+.consultation-request form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.consultation-request form button{justify-self:start;border:1px solid currentColor;background:transparent;color:inherit;border-radius:4px;min-height:44px;padding:.6rem 1rem;cursor:pointer}.consultation-request form p[role=status]{grid-column:1/-1;margin:0}
+@media(max-width:600px){.consultation-request form{grid-template-columns:1fr}}

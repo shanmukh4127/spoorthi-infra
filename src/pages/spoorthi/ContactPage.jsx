@@ -10,6 +10,7 @@ import { contactPage, emptyEnquiry, projectTypes } from '../../data/spoorthi/con
 import { estimateCopy, pricingConfig } from '../../data/spoorthi/estimator.js'
 import { routePaths } from '../../data/routePaths.js'
 import '../../styles/spoorthi-contact.css'
+import ConsultationRequest from '../../components/common/ConsultationRequest.jsx'
 
 const draftKey = 'spoorthi-project-enquiry-v1'
 
@@ -98,6 +99,7 @@ function ContactPage() {
       <SectionWrapper id="project-planner" className="contact-estimate-section">
         <PageContainer><SectionHeading eyebrow={estimateCopy.eyebrow} title={estimateCopy.title} description={estimateCopy.introduction} /><SpoorthiEstimator onRequest={requestQuote} /></PageContainer>
       </SectionWrapper>
+      <ConsultationRequest brand="Spoorthi Infra" />
       <SectionWrapper className="contact-closing">
         <PageContainer><div className="contact-closing__layout"><div><PenTool size={28} strokeWidth={1.2} aria-hidden="true" /><SectionHeading eyebrow="Let’s make a beginning" title={contactPage.closing.title} /></div><nav aria-label="Continue from Contact"><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}>Prepare an enquiry</TextLink><TextLink to={routePaths.spoorthi.civilConstruction} variant="arrow">Explore construction</TextLink></nav><ArrowUpRight className="contact-closing__arrow" size={74} strokeWidth={0.8} aria-hidden="true" /></div></PageContainer>
       </SectionWrapper>

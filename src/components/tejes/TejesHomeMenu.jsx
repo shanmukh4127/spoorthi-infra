@@ -3,6 +3,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { routePaths } from '../../data/routePaths.js'
 import '../../styles/tejes-shared-header.css'
+import { LanguageSwitch } from '../common/LanguageProvider.jsx'
+import { useLanguage } from '../common/languageContext.js'
 
 const items = [
   ['Home', routePaths.tejes.home], ['Projects', routePaths.tejes.projects],
@@ -14,6 +16,7 @@ export function TejesWordmark() {
 }
 
 export default function TejesHomeMenu({ initialOpen = false, navigationItems = items, navigationLabel = 'Tejes navigation' }) {
+  const { t } = useLanguage()
   const [open, setOpen] = useState(initialOpen)
   const trigger = useRef(null), menu = useRef(null)
   const id = useId()
@@ -35,11 +38,11 @@ export default function TejesHomeMenu({ initialOpen = false, navigationItems = i
   }
   return <header className="th-header tejes-shared-header">
     <TejesWordmark />
-    <div ref={menu} className="th-menu" onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-      <button ref={trigger} type="button" className="th-menu-trigger" aria-label={open ? 'Close Tejes navigation' : 'Open Tejes navigation'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>Menu</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
+    <div className="language-actions"><LanguageSwitch /><div ref={menu} className="th-menu" onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
+      <button ref={trigger} type="button" className="th-menu-trigger" aria-label={open ? 'Close Tejes navigation' : 'Open Tejes navigation'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>{t('Menu')}</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
       <nav id={id} className={`th-menu-panel${open ? ' is-open' : ''}`} aria-label={navigationLabel} hidden={!open}>
-        {navigationItems.map(([label, path]) => <NavLink key={label} to={path} end onClick={() => setOpen(false)}><span>{label}</span><ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}
+        {navigationItems.map(([label, path]) => <NavLink key={label} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}
       </nav>
-    </div>
+    </div></div>
   </header>
 }

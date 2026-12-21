@@ -4,12 +4,15 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { routePaths } from '../../data/routePaths.js'
 import '../../styles/spoorthi-cinematic-tokens.css'
 import '../../styles/spoorthi-cinematic-header.css'
+import { LanguageSwitch } from '../common/LanguageProvider.jsx'
+import { useLanguage } from '../common/languageContext.js'
 
 function OfficialLogo() {
   return <img src="/assets/spoorthi/brand/official-logo-dark.svg" alt="Spoorthi Infra" width="2500" height="1012" />
 }
 
 export default function SpoorthiCinematicHeader({ inFlow = false }) {
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [overScene, setOverScene] = useState(false)
   const menu = useRef(null)
@@ -59,16 +62,16 @@ export default function SpoorthiCinematicHeader({ inFlow = false }) {
   }
   return <header ref={header} className={`si-cinematic-header${inFlow ? ' si-cinematic-header--in-flow' : ''}${overScene ? ' si-cinematic-header--over-scene' : ''}`}>
     <Link className="si-official-logo" to={routePaths.spoorthi.home} aria-label="Spoorthi Infra home"><OfficialLogo /></Link>
-    <div className="si-menu" ref={menu} onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-      <button className="si-menu-trigger" ref={trigger} type="button" onClick={() => setOpen(value => !value)} aria-label={open ? 'Close Spoorthi navigation' : 'Open Spoorthi navigation'} aria-expanded={open} aria-controls={id}><span>Menu</span><i>{open ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}</i></button>
+    <div className="language-actions"><LanguageSwitch /><div className="si-menu" ref={menu} onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
+      <button className="si-menu-trigger" ref={trigger} type="button" onClick={() => setOpen(value => !value)} aria-label={open ? 'Close Spoorthi navigation' : 'Open Spoorthi navigation'} aria-expanded={open} aria-controls={id}><span>{t('Menu')}</span><i>{open ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}</i></button>
       <nav id={id} className="si-menu-panel" aria-label="Spoorthi navigation" hidden={!open}>
         {[
           ['Home', routePaths.spoorthi.home],
           ['Projects', routePaths.spoorthi.projects],
           ['Contact', routePaths.spoorthi.contact],
           ['Shift to Tejes', routePaths.tejes.home],
-        ].map(([label, path]) => <NavLink key={path} to={path} end onClick={() => setOpen(false)}><span>{label}</span><ArrowUpRight size={15} strokeWidth={1.4} aria-hidden="true" /></NavLink>)}
+        ].map(([label, path]) => <NavLink key={path} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={15} strokeWidth={1.4} aria-hidden="true" /></NavLink>)}
       </nav>
-    </div>
+    </div></div>
   </header>
 }

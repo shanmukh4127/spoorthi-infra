@@ -1,0 +1,4 @@
+.language-actions{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.5rem)}
+.language-switch{border:1px solid currentColor;border-radius:5px;background:transparent;color:inherit;min-height:38px;padding:.35rem .65rem;font:500 .85rem/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.language-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.gateway-language{position:absolute;z-index:6;right:3%;top:2%;color:#fff;background:#40352f;border-radius:5px}

@@ -5,6 +5,7 @@ import { routePaths } from '../../data/routePaths.js'
 import { contactPageMedia, tejesContactDetails } from '../../data/tejes/contactPage.js'
 import { ProjectPhoto, TejesProjectsFooter } from './ProjectsPage.jsx'
 import '../../styles/tejes-contact.css'
+import ConsultationRequest from '../../components/common/ConsultationRequest.jsx'
 
 function ContactPhoto({ media, ...props }) {
   return <ProjectPhoto image={media.image} alt={media.alt} {...props} />
@@ -33,6 +34,7 @@ export default function ContactPage() {
       <span className="tc-hero-index" aria-hidden="true">01<br />—</span>
     </section>
 
+    <ConsultationRequest brand="Tejes Interiors" />
     <section className="tc-enquiry-section" aria-label="Enquiry and contact information">
       <TejesContactEnquiryForm />
       <aside className="tc-information" aria-labelledby="contact-information-title"><p className="tc-label">Reach us</p><h2 id="contact-information-title">Contact<br />information</h2><span className="tc-short-rule" />

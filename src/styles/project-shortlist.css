@@ -1,0 +1,10 @@
+.shortlist-button{display:inline-flex;align-items:center;gap:.5rem;border:1px solid currentColor;border-radius:4px;padding:.65rem .9rem;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer;min-height:44px}
+.shortlist-button[aria-pressed=true]{background:color-mix(in srgb,currentColor 8%,transparent)}
+.shortlist-button:disabled{opacity:.5;cursor:not-allowed}
+.shortlist-panel{padding:clamp(1.2rem,3vw,2.5rem);margin:2rem auto;max-width:1200px;width:90%;border:1px solid #a69b8d;border-radius:10px;color:inherit}
+.shortlist-panel__head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.shortlist-panel__head p,.shortlist-panel__head h2{margin:0}.shortlist-panel__head p{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.shortlist-panel ul{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.shortlist-panel li{display:flex;align-items:center;gap:.5rem;border:1px solid #a69b8d;border-radius:5px;padding:.35rem .6rem}
+.shortlist-panel li button{border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;min-width:36px;min-height:36px}
+.shortlist-table-wrap{overflow-x:auto;margin-top:1rem}.shortlist-table-wrap table{border-collapse:collapse;width:100%;text-align:left}.shortlist-table-wrap caption{text-align:left;font-weight:600;padding:.5rem 0}.shortlist-table-wrap th,.shortlist-table-wrap td{padding:.7rem;border-bottom:1px solid #a69b8d;vertical-align:top}
+.shortlist-button:focus-visible,.shortlist-panel button:focus-visible{outline:2px solid currentColor;outline-offset:3px}

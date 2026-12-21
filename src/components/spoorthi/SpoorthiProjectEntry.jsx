@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Media from '../common/Media.jsx'
 import { routePaths } from '../../data/routePaths.js'
+import { ShortlistButton } from '../common/ProjectShortlist.jsx'
 
 function SpoorthiProjectEntry({ project, presentation = {}, number = 1 }) {
   const id = `spoorthi-study-${project.id}`
@@ -24,6 +25,7 @@ function SpoorthiProjectEntry({ project, presentation = {}, number = 1 }) {
           {project.serviceNeeded?.trim() && <div><dt>Scope</dt><dd>{project.serviceNeeded}</dd></div>}
         </dl>}
         <Link className="spoorthi-project-preview__link" to={routePaths.spoorthi.projectDetail(project.id)} aria-label={`View project: ${project.title}`}>Explore project <ArrowUpRight aria-hidden="true" size={16} /></Link>
+        <ShortlistButton id={project.id} />
       </div>
     </article>
   )

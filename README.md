@@ -25,9 +25,9 @@ The displayed studies and illustrations are concepts, not completed client proje
 
 ## Contact configuration
 
-Public contact details are configured in `src/data/shared/contact.js`. The current email is `aarambh634@gmail.com`. The enquiry flow prepares an encoded email draft; the visitor sends it from their email app. Visitors can also prepare, copy, or download a brief without opening email. No server submission endpoint is configured.
+Public contact details are configured in `src/data/shared/contact.js`. Both brands submit enquiries to the shared workspace inbox. Spoorthi visitors can also prepare a copy of their brief. The planner displays monetary estimates when approved rates have been entered in workspace settings.
 
-Spoorthi enquiry drafts use session storage when available and remain within the current browser tab. The project planner helps prepare a scope; monetary estimates require approved rates in `src/data/spoorthi/estimator.js`.
+The workspace also supports consultation availability, follow-up tracking, approved testimonials and optional enquiry notifications. See [launch readiness](docs/launch-readiness.md) for setup and remaining business inputs.
 
 ## Development
 
@@ -47,6 +47,7 @@ npm run build
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm run preview
 ```

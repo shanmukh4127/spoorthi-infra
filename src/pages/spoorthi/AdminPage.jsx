@@ -7,6 +7,10 @@ import { adminRequest } from '../../data/adminApi.js'
 import { routePaths } from '../../data/routePaths.js'
 import { isHomepageProject } from '../../data/shared/homepageProjects.js'
 import AdminEnquiryInbox from '../../components/spoorthi/AdminEnquiryInbox.jsx'
+import AdminWorkspaceFeatures from '../../components/spoorthi/AdminWorkspaceFeatures.jsx'
+import AdminPricingSettings from '../../components/spoorthi/AdminPricingSettings.jsx'
+import AdminExperienceSettings from '../../components/spoorthi/AdminExperienceSettings.jsx'
+import '../../styles/admin-feature-settings.css'
 import { newEnquiries, workspaceNotifications } from '../../data/adminNotifications.js'
 import '../../styles/spoorthi-admin.css'
 
@@ -282,6 +286,9 @@ function AdminPage() {
 
           {showSettings && <section className="admin-settings-panel" id="admin-settings" aria-labelledby="admin-settings-title"><div><p className="admin-kicker">Workspace preferences</p><h2 id="admin-settings-title">Settings</h2><p>Preferences are saved to the shared administrator workspace.</p></div><button type="button" className="admin-secondary-button" onClick={() => setShowSettings(false)}>Close settings</button><div className="admin-settings-panel__options"><label><input type="checkbox" checked={adminSettings.showDemoNotices} onChange={(event) => updateSetting('showDemoNotices', event.target.checked)} /> Show workspace storage information</label><label><input type="checkbox" checked={adminSettings.compactMode} onChange={(event) => updateSetting('compactMode', event.target.checked)} /> Use compact project rows</label><label>Default workspace<select value={adminSettings.defaultBrand} onChange={(event) => updateSetting('defaultBrand', event.target.value)}><option value="all">All brands</option><option value="Spoorthi Infra">Spoorthi Infra</option><option value="Tejes Interiors">Tejes Interiors</option></select></label></div><p className="admin-settings-panel__note">Access is checked by the server. Sessions expire after eight hours.</p></section>}
 
+          {showSettings && <AdminWorkspaceFeatures settings={adminSettings} onSave={features => setAdminSettings(previous => ({ ...previous, ...features }))} />}
+          {showSettings && <AdminPricingSettings settings={adminSettings} onSave={features => setAdminSettings(previous => ({ ...previous, ...features }))} />}
+          {showSettings && <AdminExperienceSettings settings={adminSettings} onSave={features => setAdminSettings(previous => ({ ...previous, ...features }))} />}
           <section className="admin-metrics" aria-label="Workspace summary">
             <Metric label="Active projects" value={String(projectItems.filter(project => !project.deleted).length).padStart(2, '0')} detail="Saved in project data" icon={PanelsTopLeft} tone="green" />
             <Metric label="Open enquiries" value={String(enquiryItems.filter((enquiry) => enquiry.status !== 'Replied').length).padStart(2, '0')} detail="Click a status to update" icon={Mail} tone="blue" />
@@ -299,7 +306,7 @@ function AdminPage() {
           <div className="admin-content-grid">
             <section className="admin-section admin-section--compact" id="admin-services" aria-labelledby="admin-services-title"><div className="admin-section__head"><div><p className="admin-kicker">Offerings</p><h2 id="admin-services-title">Services</h2></div><button type="button" className="admin-link-button" onClick={() => jumpTo('services')}>Manage all <ChevronRight size={15} aria-hidden="true" /></button></div><div className="admin-service-list">{serviceItems.map((service) => <article className="admin-service-row" key={service.name}><span className={`admin-service-row__icon admin-service-row__icon--${service.color}`}><BriefcaseBusiness size={16} aria-hidden="true" /></span><div><strong>{service.name}</strong><span>{service.type} · {service.enquiries} enquiries</span></div><button type="button" className={`admin-status ${service.status === 'Draft' ? 'admin-status--draft' : 'admin-status--published'}`} onClick={() => toggleService(service.name)}>{service.status}</button><button type="button" className="admin-more" aria-label={`Toggle ${service.name} status`} onClick={() => toggleService(service.name)}><MoreHorizontal size={18} aria-hidden="true" /></button></article>)}</div></section>
 
-            <AdminEnquiryInbox enquiries={enquiryItems} onStatusChange={cycleEnquiryStatus} onDelete={identity => setEnquiryItems(previous => previous.filter(item => (item.id || item.name) !== identity))} />
+            <AdminEnquiryInbox enquiries={enquiryItems} onStatusChange={cycleEnquiryStatus} onUpdate={(identity, changes) => setEnquiryItems(previous => previous.map(item => (item.id || item.name) === identity ? { ...item, ...changes } : item))} onDelete={identity => setEnquiryItems(previous => previous.filter(item => (item.id || item.name) !== identity))} />
           </div>
 
           <section className="admin-quick-actions" aria-label="Quick actions"><div><UsersRound size={22} aria-hidden="true" /><div><strong>Keep the workspace moving</strong><span>Review new enquiries, refresh the project library, or prepare your next service story.</span></div></div><div className="admin-quick-actions__actions"><button type="button" className="admin-secondary-button" onClick={() => jumpTo('enquiries')}>Review enquiries</button><button type="button" className="admin-primary-button" onClick={() => jumpTo('projects')}>Open project library</button><Link className="admin-secondary-button" to={routePaths.spoorthi.projects}>View public library</Link></div></section>

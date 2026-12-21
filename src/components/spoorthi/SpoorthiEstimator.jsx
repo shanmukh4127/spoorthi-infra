@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Ruler } from 'lucide-react'
 import FormField from '../common/FormField.jsx'
 import Button from '../common/Button.jsx'
@@ -8,6 +8,12 @@ function SpoorthiEstimator({ onRequest }) {
   const [selection, setSelection] = useState({ type: '', scope: '', area: '', level: '' })
   const [result, setResult] = useState({ status: 'idle' })
   const [errors, setErrors] = useState({})
+  const [rates, setRates] = useState(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/public/pricing', { signal: controller.signal }).then(response => response.ok ? response.json() : null).then(data => setRates(data?.rates || null)).catch(() => {})
+    return () => controller.abort()
+  }, [])
   const update = key => event => {
     setSelection(previous => ({ ...previous, [key]: event.target.value }))
     setResult({ status: 'idle' })
@@ -32,7 +38,7 @@ function SpoorthiEstimator({ onRequest }) {
       event.currentTarget.elements.namedItem(firstError)?.focus()
       return
     }
-    const estimate = calculateEstimate(pricingConfig, selection)
+    const estimate = calculateEstimate({ ...pricingConfig, rates: rates || pricingConfig.rates }, selection)
     setResult(estimate)
     if (estimate.status === 'invalid-area') setErrors({ area: 'This area is too large to calculate. Please check the value.' })
   }

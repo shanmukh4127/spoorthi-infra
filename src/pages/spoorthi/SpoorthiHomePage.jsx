@@ -5,6 +5,8 @@ import { routePaths } from '../../data/routePaths.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
 import { companyStory } from '../../data/spoorthi/companyStory.js'
 import SpoorthiFeaturedProjects from '../../components/spoorthi/SpoorthiFeaturedProjects.jsx'
+import ClientTestimonials from '../../components/common/ClientTestimonials.jsx'
+import { useLanguage } from '../../components/common/languageContext.js'
 import '../../styles/spoorthi-home-structure.css'
 import '../../styles/spoorthi-home-hero.css'
 
@@ -15,20 +17,23 @@ const services = [
   { number: '03', title: '3D & spatial experiences', description: 'Review form, material and light through visualization and an interactive concept study.', path: paths.vr },
 ]
 const faqs = [
-  ['Where do I start?', 'Share the project type, location, approximate area and your priorities through our contact page. You can prepare a brief and email it directly to Spoorthi.'],
+  ['Where do I start?', 'Share the project type, location, approximate area and your priorities through our contact page. Your enquiry goes directly to the Spoorthi team.'],
   ['Can I explore a design before construction?', 'The design pages connect 2D planning with 3D visualization. The spatial experience also includes an interactive concept study you can explore in your browser.'],
   ['How is project cost determined?', 'Cost depends on location, area, scope, materials and finish level. Use the project planner to organize your requirements, then request a quotation based on your brief.'],
   ['Are these completed client projects?', 'The current illustrated collection contains architectural concept studies. They demonstrate design ideas and are not presented as completed client projects.'],
 ]
 
 function Eyebrow({ children, number }) {
-  return <p className="sh-eyebrow">{number && <span>{number} /</span>}{children}</p>
+  const { t } = useLanguage()
+  return <p className="sh-eyebrow">{number && <span>{number} /</span>}{t(children)}</p>
 }
 function HomeLink({ to, children }) {
-  return <Link to={to} className="sh-button">{children}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+  const { t } = useLanguage()
+  return <Link to={to} className="sh-button">{t(children)}<ArrowUpRight size={18} aria-hidden="true" /></Link>
 }
 function SpoorthiHomePage() {
-  const { projects: allProjects, services: publishedServices, status } = usePublicProjects()
+  const { t } = useLanguage()
+  const { projects: allProjects, services: publishedServices, testimonials, status } = usePublicProjects()
   const visibleServices = status === 'ready' ? services.filter(service => publishedServices.some(saved => saved.name.toLowerCase() === service.title.toLowerCase())) : []
   const founder = companyStory.founder
   const founderReady = founder.approved && founder.name && founder.role && founder.biography
@@ -40,9 +45,9 @@ function SpoorthiHomePage() {
         <div className="sh-hero__grid">
           <div className="sh-hero__copy">
             <Eyebrow>Spoorthi Infra / Architecture & construction</Eyebrow>
-            <h1 id="sh-hero-title">A vision for space.<br /><em>Built around you.</em></h1>
-            <p>From the first plan to a new perspective. Explore thoughtful design, construction and spatial possibilities with Spoorthi Infra.</p>
-            <div className="sh-hero__actions"><HomeLink to={paths.contact}>Discuss your project</HomeLink><a href="#spoorthi-demo-projects" className="sh-text-link">Explore projects <ArrowRight size={17} aria-hidden="true" /></a></div>
+            <h1 id="sh-hero-title">{t('A vision for space.')}<br /><em>{t('Built around you.')}</em></h1>
+            <p>{t('From the first plan to a new perspective. Explore thoughtful design, construction and spatial possibilities with Spoorthi Infra.')}</p>
+            <div className="sh-hero__actions"><HomeLink to={paths.contact}>Discuss your project</HomeLink><a href="#spoorthi-demo-projects" className="sh-text-link">{t('Explore projects')} <ArrowRight size={17} aria-hidden="true" /></a></div>
           </div>
           <figure className="sh-hero__visual">
             <div className="sh-hero__image"><img src="/assets/spoorthi/architecture.webp" width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" /></div>
@@ -70,9 +75,10 @@ function SpoorthiHomePage() {
 
     </div>
     <SpoorthiFeaturedProjects projects={allProjects} status={status} />
+    <ClientTestimonials testimonials={testimonials} brand="Spoorthi Infra" />
     <div className="sh-story">
       <SectionWrapper id="our-approach" className="sh-about"><PageContainer>
-        <div data-story-section="about" className="sh-about__grid"><div><Eyebrow number="01">About Spoorthi</Eyebrow><h2>One idea.<br /><em>Every detail connected.</em></h2></div><div className="sh-about__copy"><p className="sh-lead">Planning, design and construction, connected.</p><p>Explore architectural concepts and 3D studies, or share your project brief with Spoorthi Infra.</p></div></div>
+        <div data-story-section="about" className="sh-about__grid"><div><Eyebrow number="01">About Spoorthi</Eyebrow><h2>{t('One idea.')}<br /><em>{t('Every detail connected.')}</em></h2></div><div className="sh-about__copy"><p className="sh-lead">{t('Planning, design and construction, connected.')}</p><p>{t('Explore architectural concepts and 3D studies, or share your project brief with Spoorthi Infra.')}</p></div></div>
         <figure className="sh-about__image"><img src="/assets/spoorthi/design-studio.webp" alt="Illustrative architectural model, drawings and material samples on a studio worktable" width="1536" height="1024" loading="lazy" /><figcaption>Plan / Form / Material / Space<span>Design process illustration</span></figcaption></figure>
       </PageContainer></SectionWrapper>
 
@@ -80,7 +86,7 @@ function SpoorthiHomePage() {
 
       <SectionWrapper id="services" className="sh-capabilities"><PageContainer><div data-story-section="capabilities"><div className="sh-section-head"><div><Eyebrow number="03">Construction capabilities</Eyebrow><h2>From the plan.<br /><em>Into perspective.</em></h2></div><p>Explore the services presented across Spoorthi’s construction, design and spatial experience pages.</p></div><div className="sh-service-list">{visibleServices.map(service => <Link key={service.number} to={service.path}><span>{service.number}</span><h3>{service.title}</h3><p>{service.description}</p><ArrowUpRight size={24} strokeWidth={1.2} aria-hidden="true" /></Link>)}</div>
         <div className="sh-spatial"><Link to={paths.vr} className="sh-spatial__image" aria-label="Explore the interactive spatial concept"><img src="/assets/spoorthi/spatial.webp" alt="Illustrative stone and timber interior framing a naturally lit room" width="1536" height="1024" loading="lazy" /></Link><div><Eyebrow>See it before you build it</Eyebrow><h3>Step into the details.</h3><p>Explore scale, light and materials in an interactive spatial concept. No headset needed.</p><Link to={paths.vr} className="sh-text-link">Explore the spatial experience <ArrowUpRight size={18} aria-hidden="true" /></Link></div></div>
-        <div className="sh-faq"><h3>Before we begin.</h3><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></div>
+        <div className="sh-faq"><h3>{t('Before we begin.')}</h3><div>{faqs.map(([question, answer]) => <details key={question}><summary>{t(question)}<span aria-hidden="true">+</span></summary><p>{t(answer)}</p></details>)}</div></div></div>
       </PageContainer></SectionWrapper>
 
       <section className="sh-contact" id="start-a-conversation" data-story-section="contact" aria-labelledby="contact-title"><PageContainer><Eyebrow number="04">A conversation is the first step</Eyebrow><div className="sh-contact__grid"><h2 id="contact-title">Space for<br /><em>your next idea.</em></h2><div><p>A site, a brief, or a question. Tell us what you have in mind and explore the next step with Spoorthi.</p><HomeLink to={paths.contact}>Discuss your project</HomeLink><span>Architecture / Construction / Spatial experience</span></div></div><div className="sh-brand-rule" aria-hidden="true"><i /><i /><i /><i /></div></PageContainer></section>

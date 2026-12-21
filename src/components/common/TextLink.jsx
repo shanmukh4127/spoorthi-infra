@@ -1,5 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import { Children } from 'react'
+import { useLanguage } from './languageContext.js'
 
 function TextLink({
   to,
@@ -11,6 +13,7 @@ function TextLink({
   children,
   ...props
 }) {
+  const { t } = useLanguage()
   const Component = to ? NavLink : 'a'
   const getClasses = (isActive = active) =>
     ['ui-link', `ui-link--${variant}`, isActive ? 'is-active' : '', className]
@@ -27,7 +30,7 @@ function TextLink({
       to={to}
       {...props}
     >
-      <span>{children}</span>
+      <span>{Children.map(children, child => typeof child === 'string' ? t(child) : child)}</span>
       {variant === 'arrow' && (
         <ArrowUpRight aria-hidden="true" className="ui-link__arrow" size={16} />
       )}

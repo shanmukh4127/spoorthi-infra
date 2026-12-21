@@ -1,3 +1,6 @@
+import { Children, cloneElement, isValidElement } from 'react'
+import { useLanguage } from './languageContext.js'
+
 function FormField({
   as = 'input',
   id,
@@ -11,6 +14,7 @@ function FormField({
   children,
   ...props
 }) {
+  const { t } = useLanguage()
   const Field = as === 'textarea' || as === 'select' ? as : 'input'
   const hintId = hint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
@@ -23,7 +27,7 @@ function FormField({
   return (
     <div className={classes}>
       <label className="ui-field__label" htmlFor={id}>
-        {label}
+        {t(label)}
         {required && <span aria-hidden="true"> *</span>}
       </label>
       <Field
@@ -34,19 +38,19 @@ function FormField({
         required={required}
         {...props}
       >
-        {as === 'select' ? children : null}
+        {as === 'select' ? Children.map(children, child => isValidElement(child) && child.type === 'option' && typeof child.props.children === 'string' ? cloneElement(child, { value: child.props.value ?? child.props.children }, t(child.props.children)) : child) : null}
       </Field>
       {hint && (
         <span className="ui-field__hint" id={hintId}>
-          {hint}
+          {t(hint)}
         </span>
       )}
       {error && (
         <span className="ui-field__error" id={errorId} role="alert">
-          {error}
+          {t(error)}
         </span>
       )}
-      {success && <span className="ui-field__success" id={successId}>{success}</span>}
+      {success && <span className="ui-field__success" id={successId}>{t(success)}</span>}
     </div>
   )
 }

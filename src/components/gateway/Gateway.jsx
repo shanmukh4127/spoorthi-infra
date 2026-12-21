@@ -1,6 +1,8 @@
 import { brands } from '../../brands/index.js'
 import BrandPanel from './BrandPanel.jsx'
 import '../../styles/gateway.css'
+import { LanguageSwitch } from '../common/LanguageProvider.jsx'
+import { useLanguage } from '../common/languageContext.js'
 
 const gatewayBrands = [brands.spoorthi, brands.tejes]
 
@@ -9,8 +11,10 @@ function ScrollMark() {
 }
 
 function Gateway() {
+  const { t } = useLanguage()
   return <main className="gateway" id="gateway-content" tabIndex="-1">
-    <header className="gateway__intro"><h1>Two visions <span aria-hidden="true">•</span> One journey</h1></header>
+    <header className="gateway__intro"><h1>{t('Two visions')} <span aria-hidden="true">•</span> {t('One journey')}</h1></header>
+    <div className="gateway-language"><LanguageSwitch /></div>
     <div className="gateway__panels">{gatewayBrands.map(brand => <BrandPanel key={brand.id} brand={brand} />)}</div>
     <div className="gateway__divider" aria-hidden="true" />
     <div className="gateway__scroll gateway__scroll--desktop" aria-hidden="true"><ScrollMark /></div>

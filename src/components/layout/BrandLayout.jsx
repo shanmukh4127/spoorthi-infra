@@ -9,6 +9,7 @@ import Footer from './Footer.jsx'
 import AppShell from './AppShell.jsx'
 import BrandProvider from './BrandProvider.jsx'
 import PageShell from './PageShell.jsx'
+import { ShortlistProvider } from '../common/ProjectShortlist.jsx'
 
 function BrandLayout({ brandId, children, header }) {
   const { pathname } = useLocation()
@@ -16,7 +17,7 @@ function BrandLayout({ brandId, children, header }) {
   const navigation = getBrandNavigation(brandId)
   const navigationWithCta = navigation.filter((item) => item.path !== brand.primaryCta?.path)
   return (
-    <BrandProvider brand={brand}>
+    <BrandProvider brand={brand}><ShortlistProvider key={brandId} brand={brandId}>
       <AppShell>
         <div className={`brand-layout brand-layout--${brandId}`} data-brand={brand.themeId} data-pathname={pathname}>
           <PageShell
@@ -27,7 +28,7 @@ function BrandLayout({ brandId, children, header }) {
           </PageShell>
         </div>
       </AppShell>
-    </BrandProvider>
+    </ShortlistProvider></BrandProvider>
   )
 }
 
