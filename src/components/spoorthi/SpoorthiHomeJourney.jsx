@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowRight } from 'lucide-react'
 import SceneLoading from '../common/SceneLoading.jsx'
@@ -132,23 +133,23 @@ export default function SpoorthiHomeJourney({ background = false }) {
       <div className="si-journey__scene" ref={sceneRef} aria-hidden="true" />
       <div className="si-journey__poster" aria-hidden="true"><img src="/assets/spoorthi/cinematic/construction-reference-1600.webp" srcSet="/assets/spoorthi/cinematic/construction-reference-640.webp 640w, /assets/spoorthi/cinematic/construction-reference-960.webp 960w, /assets/spoorthi/cinematic/construction-reference-1600.webp 1600w, /assets/spoorthi/cinematic/construction-reference-2560.webp 2560w" sizes={fallback ? '90vw' : '100vw'} alt="" width="5408" height="3600" loading="eager" fetchPriority="high" /></div>
       <div className="si-journey__wash" aria-hidden="true" />
-      <div className="si-journey__masthead"><span>{homeJourney.label}</span><div className="si-journey__actions">{!fallback ? <button type="button" onClick={readIntroduction}>Read without 3D</button> : canUseScene(true) && <button type="button" onClick={showAnimation}>View 3D animation</button>}<a href="#spoorthi-home-content">Skip introduction <ArrowDownRight size={15} aria-hidden="true" /></a></div></div>
+      <div className="si-journey__masthead"><span><LocalizedText>{homeJourney.label}</LocalizedText></span><div className="si-journey__actions">{!fallback ? <button type="button" onClick={readIntroduction}><LocalizedText>{"Read without 3D"}</LocalizedText></button> : canUseScene(true) && <button type="button" onClick={showAnimation}><LocalizedText>{"View 3D animation"}</LocalizedText></button>}<a href="#spoorthi-home-content"><LocalizedText>{"Skip introduction "}</LocalizedText><ArrowDownRight size={15} aria-hidden="true" /></a></div></div>
       <div className="si-journey__story">
         {homeJourney.stages.map((step, index) => <article className={`si-journey__chapter${index === active ? ' is-active' : ''}`} aria-hidden={!fallback && index !== active ? true : undefined} key={step.label}>
-          <p className="si-journey__label"><span>{number(index + 1)}</span>{step.label}</p>
-          <h2>{step.title.slice(0, step.title.indexOf(step.emphasis))}<em>{step.emphasis}</em>{step.title.slice(step.title.indexOf(step.emphasis) + step.emphasis.length)}</h2><p className="si-journey__description">{step.text}</p>
-          <span className="si-journey__detail">{step.detail}</span>
-          {index === homeJourney.stages.length - 1 && <a href="#spoorthi-home-content" tabIndex={!fallback && active !== index ? -1 : undefined} className="si-journey__continue">Discover Spoorthi <ArrowRight size={17} aria-hidden="true" /></a>}
+          <p className="si-journey__label"><span>{number(index + 1)}</span><LocalizedText>{step.label}</LocalizedText></p>
+          <h2>{step.title.slice(0, step.title.indexOf(step.emphasis))}<em>{step.emphasis}</em>{step.title.slice(step.title.indexOf(step.emphasis) + step.emphasis.length)}</h2><p className="si-journey__description"><LocalizedText>{step.text}</LocalizedText></p>
+          <span className="si-journey__detail"><LocalizedText>{step.detail}</LocalizedText></span>
+          {index === homeJourney.stages.length - 1 && <a href="#spoorthi-home-content" tabIndex={!fallback && active !== index ? -1 : undefined} className="si-journey__continue"><LocalizedText>{"Discover Spoorthi "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>}
         </article>)}
       </div>
-      {!fallback && <a className="si-journey__mobile-cta" href="#spoorthi-home-content">Discover Spoorthi <ArrowRight size={17} aria-hidden="true" /></a>}
+      {!fallback && <a className="si-journey__mobile-cta" href="#spoorthi-home-content"><LocalizedText>{"Discover Spoorthi "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>}
       <div className="si-journey__foot">
-        <div className="si-journey__scroll"><ArrowDown size={16} aria-hidden="true" /><span>Scroll to explore<br /><small>Reverse to retrace the journey</small></span></div>
+        <div className="si-journey__scroll"><ArrowDown size={16} aria-hidden="true" /><span><LocalizedText>{"Scroll to explore"}</LocalizedText><br /><small><LocalizedText>{"Reverse to retrace the journey"}</LocalizedText></small></span></div>
         <p className="si-journey__notice">{fallback ? 'Reference photograph · Not a Spoorthi project' : homeJourney.notice}</p>
         <div className="si-journey__progress" ref={progressRef} aria-label={`Chapter ${active + 1} of ${homeJourney.stages.length}`}><span>{number(active + 1)}</span><i aria-hidden="true"><b /></i><span>{number(homeJourney.stages.length)}</span></div>
       </div>
       {!fallback && status === 'loading' && <SceneLoading brand="spoorthi" progress={loadProgress} onContinue={readIntroduction} />}
-      {status === 'error' && <div className="si-journey__error" role="status">The interactive view is unavailable. You can read the introduction below. <button type="button" onClick={showAnimation}>Retry 3D view</button></div>}
+      {status === 'error' && <div className="si-journey__error" role="status"><LocalizedText>{"The interactive view is unavailable. You can read the introduction below. "}</LocalizedText><button type="button" onClick={showAnimation}><LocalizedText>{"Retry 3D view"}</LocalizedText></button></div>}
     </div>
   </section>
 }

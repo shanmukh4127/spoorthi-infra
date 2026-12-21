@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { brands } from '../../brands/index.js'
 import BrandPanel from './BrandPanel.jsx'
 import '../../styles/gateway.css'
@@ -7,7 +8,7 @@ import { useLanguage } from '../common/languageContext.js'
 const gatewayBrands = [brands.spoorthi, brands.tejes]
 
 function ScrollMark() {
-  return <><span className="gateway__mouse"><i /></span><span>Scroll down</span></>
+  return <><span className="gateway__mouse"><i /></span><span><LocalizedText>{"Scroll down"}</LocalizedText></span></>
 }
 
 function Gateway() {

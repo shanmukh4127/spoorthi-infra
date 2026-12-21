@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Ruler } from 'lucide-react'
 import FormField from '../common/FormField.jsx'
@@ -52,17 +53,17 @@ function SpoorthiEstimator({ onRequest }) {
           <FormField id="estimate-area" name="area" label="03 / Area (sq.ft)" type="number" required min="0.01" step="any" inputMode="decimal" placeholder="e.g. 2400" value={selection.area} error={errors.area} hint="Use the approximate built-up or design area." onChange={update('area')} />
           {pricingConfig.levels.length > 0 && <FormField id="estimate-level" name="level" label="04 / Project level" as="select" value={selection.level} error={errors.level} onChange={update('level')} required><option value="">Select level</option>{pricingConfig.levels.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</FormField>}
         </div>
-        <Button type="submit" variant="secondary">Review project plan <ArrowUpRight size={17} aria-hidden="true" /></Button>
+        <Button type="submit" variant="secondary"><LocalizedText>{"Review project plan "}</LocalizedText><ArrowUpRight size={17} aria-hidden="true" /></Button>
       </form>
       <div className={`contact-estimator__result${isReviewed ? ' contact-estimator__result--ready' : ''}`}>
         <div className="contact-estimator__result-heading"><p className="type-label">{result.status === 'ready' ? 'Preliminary estimate' : 'Your next step'}</p>{isReviewed ? <Check size={24} aria-hidden="true" /> : <Ruler size={24} strokeWidth={1.4} aria-hidden="true" />}</div>
         <div role="status" aria-live="polite" aria-atomic="true">
           <h3>{result.status === 'ready' ? `${format(result.min)} – ${format(result.max)}` : result.status === 'pending' ? estimateCopy.pending : result.status === 'incomplete' || result.status === 'invalid-area' ? 'Check your project details.' : 'A clear brief is a strong beginning.'}</h3>
           <p>{result.status === 'ready' ? 'An indicative range for your selected scope and approximate area.' : result.status === 'pending' ? estimateCopy.pendingDescription : result.status === 'incomplete' || result.status === 'invalid-area' ? 'Complete the highlighted fields, then review your plan.' : 'Choose the type of space, the support you need, and its approximate size.'}</p>
-          {isReviewed && <dl className="contact-estimator__summary"><div><dt>Project</dt><dd>{projectType}</dd></div><div><dt>Scope</dt><dd>{scope}</dd></div><div><dt>Area</dt><dd>{new Intl.NumberFormat('en-IN', { maximumFractionDigits: 4 }).format(Number(selection.area))} sq.ft</dd></div></dl>}
+          {isReviewed && <dl className="contact-estimator__summary"><div><dt><LocalizedText>{"Project"}</LocalizedText></dt><dd>{projectType}</dd></div><div><dt><LocalizedText>{"Scope"}</LocalizedText></dt><dd>{scope}</dd></div><div><dt><LocalizedText>{"Area"}</LocalizedText></dt><dd>{new Intl.NumberFormat('en-IN', { maximumFractionDigits: 4 }).format(Number(selection.area))} sq.ft</dd></div></dl>}
         </div>
         {result.status === 'ready' && <p className="contact-estimator__disclaimer">{estimateCopy.disclaimer}</p>}
-        {isReviewed && <Button variant="secondary" onClick={() => onRequest(selection)}>Add plan to enquiry <ArrowUpRight size={17} aria-hidden="true" /></Button>}
+        {isReviewed && <Button variant="secondary" onClick={() => onRequest(selection)}><LocalizedText>{"Add plan to enquiry "}</LocalizedText><ArrowUpRight size={17} aria-hidden="true" /></Button>}
       </div>
     </div>
   )

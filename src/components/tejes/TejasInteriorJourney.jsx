@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowLeft, ArrowRight, Menu, X } from 'lucide-react'
@@ -123,35 +124,35 @@ export default function TejasInteriorJourney() {
       {!reading && status === 'loading' && <div className="tj-poster" aria-hidden="true"><TejasHouseStill index={0} priority decorative /></div>}
       <header className="tj-header">
         <Link to={routePaths.tejes.home} className="tj-logo" aria-label="Tejas Interiors home"><img src="/assets/tejes/brand/wordmark.svg" width="700" height="300" alt="Tejas Interiors" /></Link>
-        <span className="tj-edition">The interior collection <i /> A spatial journey</span>
-        <button className="tj-menu-trigger" ref={trigger} aria-expanded={menu} aria-controls="tejas-menu" onClick={() => setMenu(value => !value)}>Menu <Menu size={18} strokeWidth={1.2} /></button>
+        <span className="tj-edition"><LocalizedText>{"The interior collection "}</LocalizedText><i /><LocalizedText>{" A spatial journey"}</LocalizedText></span>
+        <button className="tj-menu-trigger" ref={trigger} aria-expanded={menu} aria-controls="tejas-menu" onClick={() => setMenu(value => !value)}><LocalizedText>{"Menu "}</LocalizedText><Menu size={18} strokeWidth={1.2} /></button>
       </header>
       <div className="tj-story" tabIndex={0} aria-label="Interior story. Use arrow keys to explore chapters.">
         {tejasChapters.map((chapter, i) => <article key={chapter.label} id={`tejas-chapter-${i + 1}`} className={`tj-chapter ${i === active ? 'is-active' : ''}`} aria-hidden={!reading && i !== active ? true : undefined}>
           {reading && <TejasHouseStill index={i} priority={i === 0} />}
-          <div className="tj-chapter-copy"><p className="tj-eyebrow"><span>{num(i + 1)} / 12</span> {chapter.label}</p>
-            {i === 0 ? <h1>{chapter.title}</h1> : <h2>{chapter.title}</h2>}
-            <p className="tj-description">{chapter.text}</p>
-            <p className="tj-detail">{chapter.detail}</p>
-            {i === 11 && <Link className="tj-contact" to={routePaths.tejes.contact} tabIndex={!reading && active !== 11 ? -1 : undefined}>Get in touch <ArrowRight size={17} /></Link>}
+          <div className="tj-chapter-copy"><p className="tj-eyebrow"><span>{num(i + 1)} / 12</span> <LocalizedText>{chapter.label}</LocalizedText></p>
+            {i === 0 ? <h1><LocalizedText>{chapter.title}</LocalizedText></h1> : <h2><LocalizedText>{chapter.title}</LocalizedText></h2>}
+            <p className="tj-description"><LocalizedText>{chapter.text}</LocalizedText></p>
+            <p className="tj-detail"><LocalizedText>{chapter.detail}</LocalizedText></p>
+            {i === 11 && <Link className="tj-contact" to={routePaths.tejes.contact} tabIndex={!reading && active !== 11 ? -1 : undefined}><LocalizedText>{"Get in touch "}</LocalizedText><ArrowRight size={17} /></Link>}
           </div>
         </article>)}
       </div>
-      {!reading && <Link className="tj-mobile-contact" to={routePaths.tejes.contact}>Discuss your space <ArrowRight size={16} /></Link>}
+      {!reading && <Link className="tj-mobile-contact" to={routePaths.tejes.contact}><LocalizedText>{"Discuss your space "}</LocalizedText><ArrowRight size={16} /></Link>}
       {!reading && <aside className="tj-chapter-rail" aria-label="Choose a chapter">{tejasChapters.map((c, i) => <button key={c.label} aria-label={`${num(i + 1)} — ${c.label}`} aria-current={active === i ? 'step' : undefined} onClick={() => go(i)}><span>{num(i + 1)}</span><i /></button>)}</aside>}
       <footer className="tj-foot">
         <button className="tj-explore" onClick={() => reading ? go(0) : go(Math.min(11, active + 1))}><ArrowDown size={18} strokeWidth={1} /><span>{reading ? 'Back to the beginning' : 'Scroll to feel the space'}<small>{reading ? 'Twelve chapters of interior inspiration' : 'Twelve chapters. One continuous story.'}</small></span></button>
-        <div className="tj-disclosure"><span>AI-reconstructed concept house · Not a client project</span><button onClick={() => setCredits(v => !v)} aria-expanded={credits}>Asset credits</button></div>
+        <div className="tj-disclosure"><span><LocalizedText>{"AI-reconstructed concept house · Not a client project"}</LocalizedText></span><button onClick={() => setCredits(v => !v)} aria-expanded={credits}><LocalizedText>{"Asset credits"}</LocalizedText></button></div>
         {!reading && <div className="tj-progress" ref={meter} aria-label={`Chapter ${active + 1} of 12`}><span>{num(active + 1)}</span><i><b /></i><span>12</span></div>}
       </footer>
-      {!reading && <div className="tj-tools"><button onClick={read}>Read without motion</button><button disabled={active === 0} onClick={() => go(active - 1)} aria-label="Previous chapter"><ArrowLeft size={15} /></button><button disabled={active === 11} onClick={() => go(active + 1)} aria-label="Next chapter"><ArrowRight size={15} /></button></div>}
+      {!reading && <div className="tj-tools"><button onClick={read}><LocalizedText>{"Read without motion"}</LocalizedText></button><button disabled={active === 0} onClick={() => go(active - 1)} aria-label="Previous chapter"><ArrowLeft size={15} /></button><button disabled={active === 11} onClick={() => go(active + 1)} aria-label="Next chapter"><ArrowRight size={15} /></button></div>}
       {!reading && status === 'loading' && <SceneLoading brand="tejes" progress={loaded} onContinue={read} />}
-      {status === 'error' && <div className="tj-error" role="status">The 3D view is unavailable. Explore the illustrated chapters below. <button onClick={() => { setStatus('loading'); setLoaded(0); setMode('scene'); setRetry(v => v + 1); window.scrollTo({ top: 0, behavior: 'instant' }) }}>Retry 3D</button></div>}
-      {credits && <div className="tj-credits"><button onClick={() => setCredits(false)} aria-label="Close credits"><X size={17} /></button><p>Original house imagery generated with OpenAI image generation, combined with textured 3D furnishings and connected architectural surfaces. A conceptual interior, not a Tejas client project. <a href="/assets/tejes/cinematic/house/generation-prompts.json" target="_blank" rel="noreferrer">Generation prompts</a>. <a href="/assets/tejes/cinematic/house/README.md" target="_blank" rel="noreferrer">Asset credits and approach</a>.</p></div>}
+      {status === 'error' && <div className="tj-error" role="status"><LocalizedText>{"The 3D view is unavailable. Explore the illustrated chapters below. "}</LocalizedText><button onClick={() => { setStatus('loading'); setLoaded(0); setMode('scene'); setRetry(v => v + 1); window.scrollTo({ top: 0, behavior: 'instant' }) }}><LocalizedText>{"Retry 3D"}</LocalizedText></button></div>}
+      {credits && <div className="tj-credits"><button onClick={() => setCredits(false)} aria-label="Close credits"><X size={17} /></button><p><LocalizedText>{"Original house imagery generated with OpenAI image generation, combined with textured 3D furnishings and connected architectural surfaces. A conceptual interior, not a Tejas client project. "}</LocalizedText><a href="/assets/tejes/cinematic/house/generation-prompts.json" target="_blank" rel="noreferrer"><LocalizedText>{"Generation prompts"}</LocalizedText></a>. <a href="/assets/tejes/cinematic/house/README.md" target="_blank" rel="noreferrer"><LocalizedText>{"Asset credits and approach"}</LocalizedText></a>.</p></div>}
     </div>
     {menu && <div className="tj-menu" id="tejas-menu" role="dialog" aria-modal="false" aria-labelledby="tejas-menu-title" ref={dialog} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && !trigger.current?.contains(event.relatedTarget)) setMenu(false) }}>
       <button className="tj-close" onClick={() => setMenu(false)} aria-label="Close menu"><X size={22} /></button>
-      <div className="tj-menu-main"><p className="tj-eyebrow" id="tejas-menu-title">TEJAS INTERIORS</p><nav aria-label="Tejas navigation"><Link to={routePaths.tejes.projects} onClick={() => setMenu(false)}>Projects <ArrowRight /></Link><Link to={routePaths.tejes.interiorDesign} onClick={() => setMenu(false)}>Services <ArrowRight /></Link><Link to={routePaths.tejes.design3d} onClick={() => setMenu(false)}>Design &amp; development <ArrowRight /></Link><Link to={routePaths.tejes.contact} onClick={() => setMenu(false)}>Get in touch <ArrowRight /></Link></nav></div>
+      <div className="tj-menu-main"><p className="tj-eyebrow" id="tejas-menu-title"><LocalizedText>{"TEJAS INTERIORS"}</LocalizedText></p><nav aria-label="Tejas navigation"><Link to={routePaths.tejes.projects} onClick={() => setMenu(false)}><LocalizedText>{"Projects "}</LocalizedText><ArrowRight /></Link><Link to={routePaths.tejes.interiorDesign} onClick={() => setMenu(false)}><LocalizedText>{"Services "}</LocalizedText><ArrowRight /></Link><Link to={routePaths.tejes.design3d} onClick={() => setMenu(false)}><LocalizedText>{"Design & development "}</LocalizedText><ArrowRight /></Link><Link to={routePaths.tejes.contact} onClick={() => setMenu(false)}><LocalizedText>{"Get in touch "}</LocalizedText><ArrowRight /></Link></nav></div>
     </div>}
   </div>
 }

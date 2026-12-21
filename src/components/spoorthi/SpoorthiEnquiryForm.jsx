@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Download, FileText } from 'lucide-react'
 import FormField from '../common/FormField.jsx'
@@ -107,7 +108,7 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
         <FileText size={28} strokeWidth={1.3} aria-hidden="true" />
       </div>
       <p className="contact-enquiry__notice" id="submission-note">{t(contactPage.enquiry.unavailable)}</p>
-      {estimateContext && <p className="contact-enquiry__context" role="status"><Check size={16} aria-hidden="true" /><span>Project plan added: {estimateContext}</span></p>}
+      {estimateContext && <p className="contact-enquiry__context" role="status"><Check size={16} aria-hidden="true" /><span><LocalizedText>{"Project plan added: "}</LocalizedText>{estimateContext}</span></p>}
       <div className="contact-enquiry__fields">
         <FormField id="enquiry-name" label="Your name" name="name" autoComplete="name" placeholder="Full name" value={draft.name} onChange={update('name')} required maxLength={120} error={checkedDraft?.name === draft.name ? errors.name : ''} ref={nameRef} />
         <FormField id="enquiry-email" label="Email address" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={draft.email} onChange={update('email')} required maxLength={254} error={checkedDraft?.email === draft.email ? errors.email : ''} />
@@ -116,28 +117,28 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
         <FormField id="enquiry-message" className="contact-enquiry__message" label="Tell us about the project" name="message" as="textarea" rows={5} placeholder="What are you planning? Include the location, priorities, and timeline if you know them." required maxLength={4000} value={draft.message} onChange={update('message')} error={checkedDraft?.message === draft.message ? errors.message : ''} />
       </div>
       <div className="contact-enquiry__actions">
-        <Button type="submit" loading={sending} aria-describedby="submission-note">Send enquiry <ArrowUpRight size={17} aria-hidden="true" /></Button>
-        <Button variant="secondary" disabled={sending} onClick={event => prepareEnquiry(event.currentTarget.form)}>Prepare a copy</Button>
-        <Button variant="text" onClick={clearDraft} disabled={!Object.values(draft).some(Boolean) && !estimateContext}>Clear draft</Button>
+        <Button type="submit" loading={sending} aria-describedby="submission-note"><LocalizedText>{"Send enquiry "}</LocalizedText><ArrowUpRight size={17} aria-hidden="true" /></Button>
+        <Button variant="secondary" disabled={sending} onClick={event => prepareEnquiry(event.currentTarget.form)}><LocalizedText>{"Prepare a copy"}</LocalizedText></Button>
+        <Button variant="text" onClick={clearDraft} disabled={!Object.values(draft).some(Boolean) && !estimateContext}><LocalizedText>{"Clear draft"}</LocalizedText></Button>
       </div>
       <p className="contact-enquiry__privacy">{t('Your draft stays in this browser tab when storage is available. Download a copy before closing the tab.')}</p>
       <p className={`contact-enquiry__status${status && feedback.kind ? ` contact-enquiry__status--${feedback.kind}` : ''}`} role={feedback.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{t(status)}</p>
       <dialog className="enquiry-confirmation" ref={successDialog} aria-labelledby="enquiry-confirmation-title" aria-describedby="enquiry-confirmation-description">
         <div className="enquiry-confirmation__icon"><Check size={36} strokeWidth={1.8} aria-hidden="true" /></div>
-        <p className="enquiry-confirmation__eyebrow">Spoorthi Infra</p>
+        <p className="enquiry-confirmation__eyebrow"><LocalizedText>{"Spoorthi Infra"}</LocalizedText></p>
         <h2 id="enquiry-confirmation-title">{t('Enquiry sent successfully')}</h2>
         <p id="enquiry-confirmation-description">{t('Thank you for getting in touch. Your project details have been received by the Spoorthi team.')}</p>
-        <Button onClick={() => successDialog.current?.close()}>Done <Check size={17} aria-hidden="true" /></Button>
+        <Button onClick={() => successDialog.current?.close()}><LocalizedText>{"Done "}</LocalizedText><Check size={17} aria-hidden="true" /></Button>
       </dialog>
       {brief && (
         <div className="contact-enquiry__prepared">
-          <div className="contact-enquiry__prepared-title"><Check size={18} aria-hidden="true" /><h3>Your enquiry, ready to keep.</h3></div>
-          <label className="ui-field__label" htmlFor="enquiry-brief">Prepared project enquiry</label>
+          <div className="contact-enquiry__prepared-title"><Check size={18} aria-hidden="true" /><h3><LocalizedText>{"Your enquiry, ready to keep."}</LocalizedText></h3></div>
+          <label className="ui-field__label" htmlFor="enquiry-brief"><LocalizedText>{"Prepared project enquiry"}</LocalizedText></label>
           <textarea id="enquiry-brief" ref={briefRef} className="contact-enquiry__brief" readOnly value={brief} rows={9} />
           <div className="contact-enquiry__actions">
-            <Button variant="secondary" onClick={downloadBrief}><Download size={16} aria-hidden="true" /> Download enquiry</Button>
-            <Button variant="text" loading={copying} onClick={copyBrief}><Copy size={16} aria-hidden="true" /> Copy enquiry</Button>
-            {contactPage.details.email && <a className="ui-link" href={`mailto:${contactPage.details.email}?subject=${encodeURIComponent('Project enquiry — Spoorthi Infra')}&body=${encodeURIComponent(brief)}`}>Open in email <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            <Button variant="secondary" onClick={downloadBrief}><Download size={16} aria-hidden="true" /><LocalizedText>{" Download enquiry"}</LocalizedText></Button>
+            <Button variant="text" loading={copying} onClick={copyBrief}><Copy size={16} aria-hidden="true" /><LocalizedText>{" Copy enquiry"}</LocalizedText></Button>
+            {contactPage.details.email && <a className="ui-link" href={`mailto:${contactPage.details.email}?subject=${encodeURIComponent('Project enquiry — Spoorthi Infra')}&body=${encodeURIComponent(brief)}`}><LocalizedText>{"Open in email "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
         </div>
       )}

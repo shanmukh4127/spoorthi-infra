@@ -29,7 +29,7 @@ export default function ConsultationRequest({ brand }) {
     setSending(true)
     submission.current ||= crypto.randomUUID()
     try {
-      const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: draft.name.trim(), email: draft.email.trim(), type: draft.type, area: '', message: `Consultation request. ${draft.note.trim()}`.trim(), context: `Consultation: ${formatConsultation(draft.slot)} IST`, brand, bookingSlot: draft.slot, submissionId: submission.current }), signal: AbortSignal.timeout(20000) })
+      const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: draft.name.trim(), email: draft.email.trim(), type: draft.type, area: '', message: `Consultation request. ${draft.note.trim()}`.trim(), context: `Consultation: ${formatConsultation(draft.slot)} IST`, brand, bookingSlot: draft.slot, language, submissionId: submission.current }), signal: AbortSignal.timeout(20000) })
       const result = await response.json()
       if (!response.ok || !result.ok) throw new Error(result.error || 'Could not request this time.')
       setDraft(previous => ({ ...previous, slot: '', note: '' }))

@@ -37,6 +37,7 @@ function FormField({
         id={id}
         required={required}
         {...props}
+        placeholder={t(props.placeholder)}
       >
         {as === 'select' ? Children.map(children, child => isValidElement(child) && child.type === 'option' && typeof child.props.children === 'string' ? cloneElement(child, { value: child.props.value ?? child.props.children }, t(child.props.children)) : child) : null}
       </Field>

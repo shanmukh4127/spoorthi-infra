@@ -1,3 +1,4 @@
+import LocalizedText from './LocalizedText.jsx'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
@@ -43,7 +44,7 @@ export default function MobileProjectCards({ id, projects, stages, copyFor, link
         return <div className="tfp-mobile-slide" key={item.id} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}: ${item.title}`}>
           <div className={floating ? 'tfp-mobile-float' : undefined}>
           <figure className="tfp-mobile-card">
-            {media.image.src ? <img src={media.image.src} srcSet={media.image.srcSet} sizes="(max-width: 900px) 86vw, 650px" width={media.image.width || 1600} height={media.image.height || 1000} alt={media.alt} loading="lazy" draggable="false" /> : <div className="tfp-image-missing" role="img" aria-label="Project image not yet added">Project image not yet added</div>}
+            {media.image.src ? <img src={media.image.src} srcSet={media.image.srcSet} sizes="(max-width: 900px) 86vw, 650px" width={media.image.width || 1600} height={media.image.height || 1000} alt={media.alt} loading="lazy" draggable="false" /> : <div className="tfp-image-missing" role="img" aria-label="Project image not yet added"><LocalizedText>{"Project image not yet added"}</LocalizedText></div>}
           </figure>
           {floating && <div className="tfp-mobile-caption">
             <p className="tfp-mobile-count">{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
@@ -61,6 +62,6 @@ export default function MobileProjectCards({ id, projects, stages, copyFor, link
       {copy && <p>{copy.heading}</p>}
       {project.detailRoute && <Link className="tfp-link" to={project.detailRoute}>{linkLabel}<ArrowRight size={15} aria-hidden="true" /></Link>}
     </div>}
-    {floating ? <p className="tfp-mobile-swipe-hint">Swipe to explore <span className="tfp-sr-only" aria-live="polite">{project.title}</span></p> : <div className="tfp-mobile-controls"><span>Swipe to explore</span><button type="button" aria-label="Previous project" disabled={activeIndex === 0} onClick={() => go(activeIndex - 1)}><ArrowLeft size={18} /></button><button type="button" aria-label="Next project" disabled={activeIndex === projects.length - 1} onClick={() => go(activeIndex + 1)}><ArrowRight size={18} /></button></div>}
+    {floating ? <p className="tfp-mobile-swipe-hint"><LocalizedText>{"Swipe to explore "}</LocalizedText><span className="tfp-sr-only" aria-live="polite">{project.title}</span></p> : <div className="tfp-mobile-controls"><span><LocalizedText>{"Swipe to explore"}</LocalizedText></span><button type="button" aria-label="Previous project" disabled={activeIndex === 0} onClick={() => go(activeIndex - 1)}><ArrowLeft size={18} /></button><button type="button" aria-label="Next project" disabled={activeIndex === projects.length - 1} onClick={() => go(activeIndex + 1)}><ArrowRight size={18} /></button></div>}
   </div>
 }

@@ -1,3 +1,4 @@
+import LocalizedText from './LocalizedText.jsx'
 import { Children } from 'react'
 import { useLanguage } from './languageContext.js'
 
@@ -23,7 +24,7 @@ function Button({
       type={type}
       {...props}
     >
-      {loading ? <span role="status">Loading…</span> : Children.map(children, child => typeof child === 'string' ? t(child) : child)}
+      {loading ? <span role="status"><LocalizedText>{"Loading…"}</LocalizedText></span> : Children.map(children, child => typeof child === 'string' ? t(child) : child)}
     </button>
   )
 }

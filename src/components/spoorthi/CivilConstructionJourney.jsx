@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import TextLink from '../common/TextLink.jsx'
 
 function CivilConstructionJourney({ steps }) {
@@ -7,9 +8,9 @@ function CivilConstructionJourney({ steps }) {
         <li className="civil-journey__step" key={step.id}>
           <span className="civil-journey__number type-label" aria-hidden="true">{String(step.number).padStart(2, '0')}</span>
           <div className="civil-journey__copy">
-            <h3 className="type-h3">{step.title}</h3>
-            <p className="type-body">{step.description}</p>
-            {step.link && <TextLink variant="arrow" to={step.link.path}>{step.link.label}</TextLink>}
+            <h3 className="type-h3"><LocalizedText>{step.title}</LocalizedText></h3>
+            <p className="type-body"><LocalizedText>{step.description}</LocalizedText></p>
+            {step.link && <TextLink variant="arrow" to={step.link.path}><LocalizedText>{step.link.label}</LocalizedText></TextLink>}
           </div>
         </li>
       ))}

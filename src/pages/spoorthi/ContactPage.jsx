@@ -1,3 +1,4 @@
+import LocalizedText from '../../components/common/LocalizedText.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight, Building2, ClipboardList, PenTool } from 'lucide-react'
@@ -71,8 +72,8 @@ function ContactPage() {
       <SectionWrapper className="contact-intro">
         <PageContainer>
           <div className="contact-intro__layout">
-            <div><SectionHeading as="h1" {...contactPage.intro} /><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}>Prepare your project brief</TextLink></div>
-            <div className="contact-intro__annotation"><span className="type-label">From idea to built form</span><div className="contact-intro__symbol" aria-hidden="true"><Building2 size={80} strokeWidth={0.8} /></div><p>{contactPage.disciplines.join(' · ')}</p><a href="#project-planner" className="contact-intro__planner-link">Explore the project planner <ArrowDown size={16} aria-hidden="true" /></a></div>
+            <div><SectionHeading as="h1" {...contactPage.intro} /><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}><LocalizedText>{"Prepare your project brief"}</LocalizedText></TextLink></div>
+            <div className="contact-intro__annotation"><span className="type-label"><LocalizedText>{"From idea to built form"}</LocalizedText></span><div className="contact-intro__symbol" aria-hidden="true"><Building2 size={80} strokeWidth={0.8} /></div><p>{contactPage.disciplines.join(' · ')}</p><a href="#project-planner" className="contact-intro__planner-link"><LocalizedText>{"Explore the project planner "}</LocalizedText><ArrowDown size={16} aria-hidden="true" /></a></div>
           </div>
         </PageContainer>
       </SectionWrapper>
@@ -80,11 +81,11 @@ function ContactPage() {
         <PageContainer>
           <div className="contact-conversation__layout">
             <aside className="contact-information">
-              <p className="type-label">A considered beginning</p><h2>{contactPage.enquiry.title}</h2><p>{contactPage.enquiry.description}</p>
-              {contactReady && <dl>{details.email && <div><dt>Email</dt><dd><a href={`mailto:${details.email}`}>{details.email}</a></dd></div>}{details.phone && <div><dt>Phone</dt><dd><a href={`tel:${details.phone.replace(/[^+\d]/g, '')}`}>{details.phone}</a></dd></div>}{details.address && <div><dt>Address</dt><dd>{details.address}</dd></div>}</dl>}
-              <div className="contact-information__guide"><ClipboardList size={22} strokeWidth={1.4} aria-hidden="true" /><div><h3>Start with a simple brief.</h3><p>Send your project details using the form. Your enquiry goes directly to the Spoorthi team’s inbox.</p></div></div>
-              {!contactReady && <p className="contact-information__pending">Direct contact details are currently unavailable. You can still prepare and keep your project enquiry here.</p>}
-              <TextLink to={routePaths.spoorthi.projects} variant="arrow">Find inspiration in our work</TextLink>
+              <p className="type-label"><LocalizedText>{"A considered beginning"}</LocalizedText></p><h2><LocalizedText>{contactPage.enquiry.title}</LocalizedText></h2><p><LocalizedText>{contactPage.enquiry.description}</LocalizedText></p>
+              {contactReady && <dl>{details.email && <div><dt><LocalizedText>{"Email"}</LocalizedText></dt><dd><a href={`mailto:${details.email}`}>{details.email}</a></dd></div>}{details.phone && <div><dt><LocalizedText>{"Phone"}</LocalizedText></dt><dd><a href={`tel:${details.phone.replace(/[^+\d]/g, '')}`}>{details.phone}</a></dd></div>}{details.address && <div><dt><LocalizedText>{"Address"}</LocalizedText></dt><dd>{details.address}</dd></div>}</dl>}
+              <div className="contact-information__guide"><ClipboardList size={22} strokeWidth={1.4} aria-hidden="true" /><div><h3><LocalizedText>{"Start with a simple brief."}</LocalizedText></h3><p><LocalizedText>{"Send your project details using the form. Your enquiry goes directly to the Spoorthi team’s inbox."}</LocalizedText></p></div></div>
+              {!contactReady && <p className="contact-information__pending"><LocalizedText>{"Direct contact details are currently unavailable. You can still prepare and keep your project enquiry here."}</LocalizedText></p>}
+              <TextLink to={routePaths.spoorthi.projects} variant="arrow"><LocalizedText>{"Find inspiration in our work"}</LocalizedText></TextLink>
             </aside>
             <SpoorthiEnquiryForm draft={draft} setDraft={setDraft} nameRef={nameRef} estimateContext={estimateContext} onClear={() => setEnquiry({ draft: { ...emptyEnquiry }, context: '' })} />
           </div>
@@ -93,7 +94,7 @@ function ContactPage() {
       <SectionWrapper className="contact-project-info">
         <PageContainer>
           <SectionHeading eyebrow="Before we begin" title={contactPage.projectInformation.title} />
-          <ol>{contactPage.projectInformation.items.map((item, index) => <li key={item.title}><span className="contact-project-info__number">0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
+          <ol>{contactPage.projectInformation.items.map((item, index) => <li key={item.title}><span className="contact-project-info__number">0{index + 1}</span><h3><LocalizedText>{item.title}</LocalizedText></h3><p><LocalizedText>{item.text}</LocalizedText></p></li>)}</ol>
         </PageContainer>
       </SectionWrapper>
       <SectionWrapper id="project-planner" className="contact-estimate-section">
@@ -101,7 +102,7 @@ function ContactPage() {
       </SectionWrapper>
       <ConsultationRequest brand="Spoorthi Infra" />
       <SectionWrapper className="contact-closing">
-        <PageContainer><div className="contact-closing__layout"><div><PenTool size={28} strokeWidth={1.2} aria-hidden="true" /><SectionHeading eyebrow="Let’s make a beginning" title={contactPage.closing.title} /></div><nav aria-label="Continue from Contact"><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}>Prepare an enquiry</TextLink><TextLink to={routePaths.spoorthi.civilConstruction} variant="arrow">Explore construction</TextLink></nav><ArrowUpRight className="contact-closing__arrow" size={74} strokeWidth={0.8} aria-hidden="true" /></div></PageContainer>
+        <PageContainer><div className="contact-closing__layout"><div><PenTool size={28} strokeWidth={1.2} aria-hidden="true" /><SectionHeading eyebrow="Let’s make a beginning" title={contactPage.closing.title} /></div><nav aria-label="Continue from Contact"><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}><LocalizedText>{"Prepare an enquiry"}</LocalizedText></TextLink><TextLink to={routePaths.spoorthi.civilConstruction} variant="arrow"><LocalizedText>{"Explore construction"}</LocalizedText></TextLink></nav><ArrowUpRight className="contact-closing__arrow" size={74} strokeWidth={0.8} aria-hidden="true" /></div></PageContainer>
       </SectionWrapper>
     </div>
   )

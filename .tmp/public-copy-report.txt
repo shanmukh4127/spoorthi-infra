@@ -1,0 +1,904 @@
+& Space Planning	src\data\tejes\servicesPage.js
+& Wardrobes	src\data\tejes\servicesPage.js
+← All projects	src\pages\spoorthi\ProjectDetailPage.jsx
+01 / ABOUT SPOORTHI	src\data\spoorthi\home.js
+01 / ABOUT TEJES	src\data\tejes\home.js
+01 / Arrival · Site & setting	src\data\spoorthi\homeJourney.js
+01 / Spatial composition	src\data\spoorthi\vr.js
+01 / The idea	src\pages\spoorthi\ProjectDetailPage.jsx
+01 / The practice	src\pages\spoorthi\CivilConstructionPage.jsx
+01 / Understand the plan	src\data\tejes\studio.js
+02 / Connected practice	src\pages\spoorthi\CivilConstructionPage.jsx
+02 / Design development	src\data\spoorthi\design3d.js
+02 / Develop the form	src\data\tejes\studio.js
+02 / Earthworks · Excavation & levels	src\data\spoorthi\homeJourney.js
+02 / Project journey	src\pages\spoorthi\ProjectDetailPage.jsx
+02 / Room relationships	src\data\spoorthi\vr.js
+02 / SERVICES	src\data\spoorthi\home.js, src\data\tejes\home.js
+02 / Spatial thinking	src\data\spoorthi\vr.js
+02 / The build	src\data\spoorthi\civilConstruction.js
+03 / 2D DESIGN	src\data\spoorthi\home.js, src\data\tejes\home.js
+03 / A restrained palette	src\data\spoorthi\vr.js
+03 / Approach	src\pages\spoorthi\CivilConstructionPage.jsx
+03 / Connected practice	src\data\spoorthi\civilConstruction.js
+03 / Design layers	src\data\spoorthi\design3d.js
+03 / Foundations · Footings & reinforcement	src\data\spoorthi\homeJourney.js
+03 / Refine the atmosphere	src\data\tejes\studio.js
+03 / Your project	src\pages\spoorthi\ProjectDetailPage.jsx
+04 / 3D DESIGN	src\data\spoorthi\home.js, src\data\tejes\home.js
+04 / Beyond the drawing	src\data\spoorthi\vr.js
+04 / Explore the details	src\data\tejes\studio.js
+04 / Framework · Steel & concrete	src\data\spoorthi\homeJourney.js
+04 / From drawing to built form	src\pages\spoorthi\CivilConstructionPage.jsx, src\data\spoorthi\civilConstruction.js
+04 / Inside meets outside	src\data\spoorthi\vr.js
+04 / Thoughtful decisions	src\data\spoorthi\design3d.js
+05 / Concrete · Columns, beams & slabs	src\data\spoorthi\homeJourney.js
+05 / FINAL OUTPUT	src\data\spoorthi\home.js, src\data\tejes\home.js
+05 / The construction journey	src\data\spoorthi\civilConstruction.js
+05 / Your next step	src\pages\spoorthi\CivilConstructionPage.jsx
+06 / Built in detail	src\data\spoorthi\civilConstruction.js
+06 / Closing	src\pages\spoorthi\CivilConstructionPage.jsx
+06 / Connections · Reinforcement & coordination	src\data\spoorthi\homeJourney.js
+06 / VR EXPERIENCE	src\data\spoorthi\home.js, src\data\tejes\home.js
+07 / Design + construction	src\data\spoorthi\civilConstruction.js
+07 / PROJECTS	src\data\spoorthi\home.js, src\data\tejes\home.js
+07 / Vertical progress · Structure & scale	src\data\spoorthi\homeJourney.js
+08 / Continue the conversation	src\data\spoorthi\civilConstruction.js
+08 / PROCESS	src\data\spoorthi\home.js, src\data\tejes\home.js
+08 / Upper levels · Slabs & lifting	src\data\spoorthi\homeJourney.js
+09 / Envelope · Facade installation	src\data\spoorthi\homeJourney.js
+09 / WHY SPOORTHI	src\data\spoorthi\home.js
+09 / WHY TEJES	src\data\tejes\home.js
+10 / BEGIN A CONVERSATION	src\data\tejes\home.js
+10 / Finishing · Material & proportion	src\data\spoorthi\homeJourney.js
+10 / START A CONVERSATION	src\data\spoorthi\home.js
+11 / Setting · Landscape & approach	src\data\spoorthi\homeJourney.js
+12 / Architecture · The completed concept	src\data\spoorthi\homeJourney.js
+13 / Infrastructure · Drainage & utilities	src\data\spoorthi\homeJourney.js
+14 / Roof structure · Trusses & decking	src\data\spoorthi\homeJourney.js
+15 / Exterior walls · Masonry & openings	src\data\spoorthi\homeJourney.js
+16 / Glazing · Mullions, seals & glass	src\data\spoorthi\homeJourney.js
+17 / Building services · Mechanical, electrical & plumbing	src\data\spoorthi\homeJourney.js
+18 / Materials · Stone, timber & metal	src\data\spoorthi\homeJourney.js
+19 / Transformation · Form, shade & arrival	src\data\spoorthi\homeJourney.js
+20 / Completed concept · Continue to Spoorthi	src\data\spoorthi\homeJourney.js
+2D concept diagram · Not a construction drawing	src\data\spoorthi\demoShowcase.js
+2D design	src\pages\tejes\ProjectDetailPage.jsx, src\components\tejes\TejesFeaturedProjects.jsx, src\data\spoorthi\demoShowcase.js
+2D Design	src\data\spoorthi\civilConstruction.js, src\data\spoorthi\home.js, src\data\spoorthi\process.js, src\data\spoorthi\services.js, src\data\tejes\home.js, src\data\tejes\homeStructure.js, src\data\tejes\process.js, src\data\tejes\services.js
+2D Plan	src\data\spoorthi\design3d.js
+2D planning, 3D visualization, construction, final output, and VR remain connected as one integrated project journey.	src\data\spoorthi\home.js
+2d-design	src\data\spoorthi\estimator.js
+2D, 3D & visuals	src\data\tejes\homeStructure.js
+3D design	src\components\tejes\TejesFeaturedProjects.jsx, src\data\spoorthi\demoShowcase.js
+3D Design	src\data\spoorthi\home.js, src\data\spoorthi\process.js, src\data\spoorthi\services.js, src\data\tejes\home.js, src\data\tejes\process.js, src\data\tejes\services.js
+3D development	src\pages\tejes\ProjectDetailPage.jsx
+3D Development	src\data\spoorthi\civilConstruction.js, src\data\tejes\homeStructure.js
+3D massing concept · Illustrative proportions	src\data\spoorthi\demoShowcase.js
+3D Model	src\data\spoorthi\design3d.js
+3D Visualization	src\data\tejes\servicesPage.js
+3d-design	src\data\spoorthi\estimator.js
+A clear direction.	src\pages\spoorthi\ProjectDetailPage.jsx
+A clear progression from plan to outcome	src\data\spoorthi\home.js
+A clear starting point	src\pages\spoorthi\CivilConstructionPage.jsx
+A clear starting point for the space.	src\data\spoorthi\civilConstruction.js
+A clear structural rhythm	src\data\spoorthi\projectsPage.js
+A clearer view of the proposed form	src\data\spoorthi\home.js
+A closer look	src\components\tejes\TejesFeaturedProjects.jsx
+A commercial concept study	src\data\tejes\cinematicJourney.js
+A connected process	src\pages\spoorthi\CivilConstructionPage.jsx
+A considered approach to interior space	src\data\tejes\home.js
+A considered approach to shaping space	src\data\tejes\home.js
+A considered beginning	src\pages\spoorthi\ContactPage.jsx
+A considered progression through the work	src\data\tejes\home.js
+A considered relationship between form and frame.	src\data\spoorthi\civilConstruction.js
+A considered selection of finished work	src\data\tejes\home.js
+A considered transition	src\data\tejes\studio.js
+A continuous line from plan to construction.	src\pages\spoorthi\CivilConstructionPage.jsx
+A continuous pursuit of better spaces, better living.	src\data\tejes\homeStructure.js
+A conversation is the first step	src\pages\spoorthi\SpoorthiHomePage.jsx
+A coordinated plan considers the order of work alongside design decisions.	src\data\spoorthi\projectsPage.js
+A courtyard finds its form.	src\data\spoorthi\demoShowcase.js
+A curated preview of verified Spoorthi Infra work will appear here when real project material is available.	src\data\spoorthi\home.js
+A curated preview of verified Tejes Interiors work will appear here when real project material is available.	src\data\tejes\home.js
+A different
+perspective.	src\data\tejes\cinematicJourney.js
+A different way to see	src\components\spoorthi\SpatialPortal.jsx
+A feeling.
+Before a word.	src\data\tejes\cinematicJourney.js
+A few details make a better beginning.	src\data\spoorthi\contactPage.js
+A framed entrance creates a clear transition while preserving the view through to the living area and garden.	src\data\tejes\studio.js
+A framed entrance leads into a garden-facing living room. Notice how the doorway, ceiling and floor create a continuous visual rhythm.	src\data\spoorthi\vr.js
+A framed workspace study explores another way to gather, focus and exchange ideas. A separate concept, encountered within the home.	src\data\tejes\cinematicJourney.js
+A framework for shelter.	src\data\spoorthi\homeJourney.js
+A home imagined around a planted courtyard, generous shared spaces and a warm architectural palette.	src\data\spoorthi\demoShowcase.js
+A kitchen imagined around the rhythm of the day. Tactile surfaces, considered storage and room to gather.	src\data\tejes\cinematicJourney.js
+A low roof and open edges frame the garden. The massing diagram tests the balance between a protected interior and a comfortable space outdoors.	src\data\spoorthi\demoShowcase.js
+A low, sculptural table anchors the seating arrangement, while tall glazing opens the room toward greenery. Warm timber and soft upholstery give the spatial study a calm, welcoming character.	src\components\tejes\TejesFeaturedProjects.jsx
+A modern home design with clean lines, natural materials and a calm, elegant aesthetic.	src\data\tejes\homeStructure.js
+A more spatial understanding of the design	src\data\spoorthi\home.js
+A natural sequence	src\data\spoorthi\projectsPage.js
+A new conversation.	src\pages\tejes\ContactPage.jsx
+A new home, a commercial space, or an idea taking shape. Tell us what you are planning and prepare a clear brief for the next step.	src\data\spoorthi\contactPage.js
+A new perspective.	src\data\spoorthi\homeJourney.js, src\data\spoorthi\vr.js
+A new space, a fresh perspective, or an idea taking shape. Tell us what you have in mind.	src\components\tejes\TejesContactEnquiryForm.jsx
+A place comes together.	src\data\spoorthi\homeJourney.js
+A place for every part of your day.	src\data\tejes\studio.js
+A place to begin.	src\pages\tejes\ContactPage.jsx
+A place to explore ideas, materials and the possibilities for your space.	src\pages\tejes\ContactPage.jsx
+A plan for everyday living.	src\components\tejes\TejesFeaturedProjects.jsx
+A planning direction that balances layout, aesthetics and everyday function.	src\data\tejes\servicesPage.js
+A planted court brings the everyday rooms into conversation. This diagram explores the relationship between arrival, gathering and a quieter private wing.	src\data\spoorthi\demoShowcase.js
+A precise join. A softened edge. The alignment of grain and finish. Small decisions create a coherent whole.	src\data\tejes\cinematicJourney.js
+A quieter
+kind of luxury.	src\data\tejes\cinematicJourney.js
+A quieter kind of home	src\data\spoorthi\projectsPage.js
+A regular planning grid sets out flexible work areas around a compact service core. It is an early spatial idea, not a structural or engineering specification.	src\data\spoorthi\demoShowcase.js
+A residential concept exploring how proportion, daylight, and natural materials can shape a calm place to live.	src\data\spoorthi\projectsPage.js
+A restful bedroom, a private reading corner and a stone-lined bathroom. Follow the quieter rhythm of the private wing.	src\data\tejes\cinematicJourney.js
+A retreat takes shape.	src\components\tejes\TejesFeaturedProjects.jsx
+A room for everyday living	src\data\tejes\studio.js
+A simple path to the garden.	src\data\spoorthi\demoShowcase.js
+A site, a brief, or a question. Tell us what you have in mind and explore the next step with Spoorthi.	src\pages\spoorthi\SpoorthiHomePage.jsx
+A small pavilion concept that layers an entrance, a sheltered living space and a garden-facing terrace.	src\data\spoorthi\demoShowcase.js
+A space begins as an idea. Construction gives that idea physical form.	src\data\spoorthi\civilConstruction.js
+A space that feels	src\components\tejes\TejesFeaturedProjects.jsx
+A spatial design practice focused on thoughtful planning, refined interiors, and the relationship between a concept and the finished space.	src\data\tejes\home.js
+A spatial journey	src\components\tejes\TejasInteriorJourney.jsx
+A spatial perspective helps communicate the intended experience.	src\data\spoorthi\vr.js
+A starting point	src\pages\spoorthi\ProjectDetailPage.jsx
+A story recorded	src\pages\spoorthi\SpoorthiHomePage.jsx
+A structure with possibility.	src\data\spoorthi\demoShowcase.js
+A structured view of the built environment	src\data\spoorthi\home.js
+A structured way of thinking keeps planning, visualization, and the intended result connected throughout the design journey.	src\data\spoorthi\home.js
+A study in the everyday	src\data\tejes\cinematicJourney.js
+A study of thresholds, natural light, and the way a room unfolds around you.	src\data\spoorthi\projectsPage.js
+A technical design-to-execution practice for work that begins with clear planning and moves toward a considered built outcome.	src\data\spoorthi\home.js
+A vision, made tangible.	src\data\spoorthi\homeJourney.js
+A warm material palette	src\data\spoorthi\projectsPage.js
+A warmer way to gather.	src\components\tejes\TejesFeaturedProjects.jsx
+A well-considered building brings its structure and purpose together. Start with how the space should work, then develop the form, materials and details that support it.	src\data\spoorthi\civilConstruction.js
+A world of possibility.	src\data\spoorthi\homeJourney.js
+Achievements & milestones	src\pages\spoorthi\SpoorthiHomePage.jsx
+Address	src\pages\spoorthi\ContactPage.jsx
+Admin login	src\components\layout\Header.jsx
+AI-reconstructed concept house · Not a client project	src\components\tejes\TejasInteriorJourney.jsx
+Aligned openings create a visual connection from the entrance to the outdoors.	src\data\spoorthi\projectsPage.js
+An adaptable commercial building study connecting a clear structural grid with open, flexible floor space.	src\data\spoorthi\demoShowcase.js
+An architectural view brings proportions, materials and light into the same conversation. Use it to compare ideas, understand the spaces and refine the direction of the design.	src\data\spoorthi\design3d.js
+An atmosphere of ease.	src\components\tejes\TejesFeaturedProjects.jsx
+An entrance gallery leads into a shared room and out to a terrace. The plan studies how a few clear thresholds can make a compact space feel generous.	src\data\spoorthi\demoShowcase.js
+An exploration of materials, textures and finishes that work together with purpose.	src\data\tejes\servicesPage.js
+An exploration of structural rhythm, construction stages, and practical coordination.	src\data\spoorthi\projectsPage.js
+An idea takes dimension.	src\components\tejes\TejesFeaturedProjects.jsx
+An idea,
+made visible.	src\data\tejes\cinematicJourney.js
+An illustrative construction study connecting the architectural idea to the structure, sequence, and decisions behind a building.	src\data\spoorthi\projectsPage.js
+An illustrative journey from an initial idea to a considered space, with each stage shaped around the project brief.	src\data\tejes\servicesPage.js
+An immersive presentation layer can help clarify proportion, atmosphere, and spatial relationships, when a real experience is available.	src\data\tejes\home.js
+An immersive presentation layer can help explore architectural intent beyond drawings and renders, when a real experience is available.	src\data\spoorthi\home.js
+An interior concept looking at the journey through a space, from a quiet entrance to an open, naturally lit living area.	src\data\spoorthi\projectsPage.js
+An interior story in twelve chapters	src\data\tejes\cinematicJourney.js
+An open kitchen perspective tests the scale of timber joinery, the island and seating. Long sightlines toward the living space show how gathering areas can feel connected without losing definition.	src\components\tejes\TejesFeaturedProjects.jsx
+An open seating arrangement and garden-facing windows connect comfort, circulation and daylight.	src\data\tejes\studio.js
+Another space	src\components\tejes\TejesEnquiryForm.jsx
+Approach	src\data\tejes\homeStructure.js
+Approved	src\pages\tejes\ProjectDetailPage.jsx
+Approved photograph pending	src\pages\spoorthi\SpoorthiHomePage.jsx
+Approved project imagery to be supplied	src\pages\tejes\ProjectDetailPage.jsx
+Approx. area	src\pages\spoorthi\ProjectDetailPage.jsx
+Architectural concept · Studio photograph to be supplied	src\pages\tejes\ContactPage.jsx
+Architectural concept study	src\components\spoorthi\SpoorthiEditorialMedia.jsx
+Architectural finishing	src\data\spoorthi\homeJourney.js
+Architectural illustration · Not a completed client project	src\pages\spoorthi\SpoorthiHomePage.jsx
+Architecture / Construction / Spatial experience	src\pages\spoorthi\SpoorthiHomePage.jsx
+Architecture / Planning / Visualization	src\pages\spoorthi\Design3DPage.jsx
+Area	src\components\spoorthi\SpoorthiEstimator.jsx
+ArrowDown	src\components\spoorthi\SpoorthiCinematicHeader.jsx, src\components\tejes\TejesHomeMenu.jsx
+ArrowUp	src\components\spoorthi\SpoorthiCinematicHeader.jsx, src\components\tejes\TejesHomeMenu.jsx
+Asset credits	src\components\tejes\TejasInteriorJourney.jsx
+Asset credits and approach	src\components\tejes\TejasInteriorJourney.jsx
+Atmosphere	src\data\spoorthi\design3d.js
+Attention to detail	src\data\tejes\homeStructure.js
+Attention to the details	src\pages\spoorthi\CivilConstructionPage.jsx
+Awards & recognition	src\data\tejes\homeStructure.js
+Back to home	src\pages\tejes\ContactPage.jsx, src\pages\tejes\InteriorDesignPage.jsx
+Back to projects	src\pages\tejes\ProjectDetailPage.jsx
+Back to the collection	src\pages\spoorthi\ProjectDetailPage.jsx
+Back to top	src\components\layout\Footer.jsx
+Balanced spaces, perfect flow.	src\data\tejes\homeStructure.js
+Bathrooms	src\data\tejes\homeStructure.js
+Beautiful	src\data\tejes\servicesPage.js
+beautiful spaces	src\pages\tejes\ContactPage.jsx
+Beautiful, durable, long-lasting.	src\data\tejes\homeStructure.js
+Beautifully
+yours to imagine.	src\data\tejes\cinematicJourney.js
+Bedroom	src\components\tejes\TejesEnquiryForm.jsx
+Bedrooms	src\data\tejes\homeStructure.js
+Begin below the surface.	src\data\spoorthi\homeJourney.js
+Begin with the plan.	src\data\spoorthi\demoShowcase.js
+Begin with your brief	src\components\tejes\TejesServicePage.jsx
+Beginning	src\data\tejes\homeStructure.js
+Bespoke dressing room with integrated vanity, mirrors and dark cabinetry	src\data\tejes\homeStructure.js
+Better	src\data\tejes\servicesPage.js
+Better spaces begin with a clear idea.	src\data\spoorthi\design3d.js
+Beyond residential	src\data\tejes\cinematicJourney.js
+Beyond the first building, an open service corridor reveals drainage runs, inspection chambers and protected utility conduits.	src\data\spoorthi\homeJourney.js
+Beyond the site gates, a new space begins. Follow the journey from open ground to considered architecture.	src\data\spoorthi\homeJourney.js
+Brighter	src\data\tejes\servicesPage.js
+Bring form, material, and light into a shared view.	src\data\spoorthi\design3d.js
+Bring materials and light together in a visual study to compare ideas and refine the direction.	src\data\tejes\studio.js
+Bring technical information and design decisions into one coordinated conversation.	src\pages\spoorthi\CivilConstructionPage.jsx
+Bring the next project into clearer view	src\data\spoorthi\home.js
+Bring the way you live into the design of your space. Layout, storage, materials and lighting work together to make each room feel considered.	src\data\tejes\studio.js
+Bring your ideas into focus.	src\pages\spoorthi\CivilConstructionPage.jsx
+Bring your plans and ideas to a conversation about visualization and the right presentation for your project.	src\data\spoorthi\vr.js
+Bringing it together	src\data\tejes\cinematicJourney.js
+Broad openings and shaded edges suggest a balance between daylight, views, and comfort.	src\data\spoorthi\projectsPage.js
+Build	src\data\spoorthi\civilConstruction.js
+Build & detail	src\pages\spoorthi\CivilConstructionPage.jsx
+Build with clarity.	src\pages\spoorthi\CivilConstructionPage.jsx
+Building services & MEP	src\data\spoorthi\homeJourney.js
+Building towards the sky.	src\data\spoorthi\homeJourney.js
+Built in detail	src\data\spoorthi\civilConstruction.js
+Built intent	src\components\spoorthi\CivilConstructionVisual.jsx
+Built outcome	src\data\spoorthi\home.js
+Built with	src\pages\spoorthi\CivilConstructionPage.jsx
+Can we begin with one room?	src\data\tejes\studio.js
+Character in the making.	src\data\spoorthi\homeJourney.js
+Circulation	src\data\spoorthi\design3d.js
+Civil Construction	src\data\spoorthi\civilConstruction.js, src\data\spoorthi\services.js
+Civil construction brings your plans into the real world. Connect the layout, structure and architectural details with a clear direction for the space you want to create.	src\data\spoorthi\civilConstruction.js
+Clarity at every stage of the built environment	src\data\spoorthi\home.js
+Clarity at every stage.	src\pages\spoorthi\CivilConstructionPage.jsx
+Clarity, one layer at a time.	src\data\spoorthi\demoShowcase.js
+class	src\components\spoorthi\SpoorthiCinematicHeader.jsx
+Clear details	src\components\tejes\TejesEnquiryForm.jsx
+Collection	src\pages\spoorthi\ProjectDetailPage.jsx
+Colour, light, form, and detail are brought into a coherent spatial language.	src\data\tejes\home.js
+Columns and floor plates make the building legible. The diagram explores a repeatable framework and the relationship between the ground floor and the spaces above.	src\data\spoorthi\demoShowcase.js
+Comfort	src\data\tejes\homeStructure.js
+Comfort meets composition	src\data\tejes\cinematicJourney.js
+Commercial interior	src\components\tejes\TejesEnquiryForm.jsx
+Commercial spaces	src\components\gateway\BrandPanel.jsx
+Commercial Spaces	src\data\tejes\servicesPage.js
+Communicate	src\data\spoorthi\design3d.js
+Complete home interior	src\components\tejes\TejesEnquiryForm.jsx
+Completed building reveal	src\data\spoorthi\homeJourney.js
+Comprehensive	src\data\tejes\servicesPage.js
+Concept & style	src\data\tejes\homeStructure.js
+Concept directions for workplaces, retail and hospitality with a clear spatial identity.	src\data\tejes\servicesPage.js
+Concept interior	src\components\spoorthi\SpatialPortal.jsx
+Concept studies show the process. Project-specific immersive presentations begin with coordinated drawings and a prepared spatial model.	src\pages\spoorthi\VrPage.jsx
+Conceptual zoning	src\pages\tejes\ProjectDetailPage.jsx
+Concrete & formwork	src\data\spoorthi\homeJourney.js
+Concrete, timber and planting suggest a calm residential character. The reference image explores a possible material direction, rather than a completed building.	src\data\spoorthi\demoShowcase.js
+Confirmed social profiles will be added here.	src\pages\tejes\ContactPage.jsx
+Connect daylight, task lighting and individual details with the experience of the room.	src\data\tejes\studio.js
+Connect the layout, structure and architectural details with the space you want to create.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Connect the plan, the form and the experience of the space. Bring your reference images, site requirements and priorities, and begin a conversation about the direction of your project.	src\data\spoorthi\design3d.js
+Connections beneath it all.	src\data\spoorthi\homeJourney.js
+Consider the materials, proportions and connection to the outdoors with our interactive interior concept.	src\pages\spoorthi\CivilConstructionPage.jsx
+Consider the relationships.	src\data\spoorthi\vr.js
+Consider volume, height and the arrangement of individual elements in three dimensions.	src\data\tejes\studio.js
+Consider work zones, appliance positions and practical storage in relation to your routines.	src\data\tejes\studio.js
+Construct	src\data\spoorthi\home.js
+Construction	src\data\spoorthi\contactPage.js
+Construction, infrastructure, and engineering with structural clarity	src\data\spoorthi\home.js
+Contact / Spoorthi Infra	src\data\spoorthi\contactPage.js
+Contact Spoorthi	src\pages\spoorthi\CivilConstructionPage.jsx
+Contemporary Interiors	src\data\tejes\homeStructure.js
+Contemporary open-plan interior with leather seating and timber joinery	src\data\tejes\homeStructure.js
+Contemporary timber kitchen with a cantilevered central island	src\data\tejes\homeStructure.js
+Continue to Design / 3D	src\data\spoorthi\home.js, src\data\tejes\home.js
+Coordinate the agreed scope, details and sequence of work.	src\data\tejes\servicesPage.js
+Coordination	src\data\tejes\homeStructure.js
+Copy brief	src\components\tejes\TejesEnquiryForm.jsx
+Crafted connections	src\data\tejes\cinematicJourney.js
+Craftsmanship	src\data\tejes\homeStructure.js
+CTA	src\data\spoorthi\home.js, src\data\tejes\home.js
+Custom Spaces	src\data\tejes\homeStructure.js
+Daylight draws out the grain of timber, the softness of pale seating and the weight of the stone table. This final visualization brings those textures into one quiet, garden-facing composition.	src\components\tejes\TejesFeaturedProjects.jsx
+Daylight reveals the architecture. A warm glow brings it closer. Layers of light give each surface a new expression.	src\data\tejes\cinematicJourney.js
+design	src\data\spoorthi\estimator.js
+Design	src\data\spoorthi\civilConstruction.js, src\data\spoorthi\contactPage.js, src\data\spoorthi\services.js, src\data\spoorthi\vr.js, src\data\tejes\homeStructure.js, src\data\tejes\servicesPage.js
+Design / 3D	src\data\spoorthi\civilConstruction.js, src\data\spoorthi\design3d.js
+Design & site dialogue	src\data\spoorthi\projectsPage.js
+Design &amp; development	src\components\tejes\TejasInteriorJourney.jsx
+Design + construction	src\data\spoorthi\civilConstruction.js
+Design categories	src\data\tejes\homeStructure.js
+Design clarity	src\data\spoorthi\home.js
+Design development	src\data\tejes\homeStructure.js
+Design intent becomes physical form.	src\pages\spoorthi\CivilConstructionPage.jsx
+Design process illustration	src\pages\spoorthi\SpoorthiHomePage.jsx
+design studio	src\pages\tejes\ContactPage.jsx
+Design with intent.	src\pages\spoorthi\CivilConstructionPage.jsx
+Design with purpose.	src\data\tejes\homeStructure.js
+Design with purpose. Build with integrity.	src\data\tejes\homeStructure.js
+Design you can understand	src\pages\spoorthi\CivilConstructionPage.jsx
+design. Timeless	src\data\tejes\servicesPage.js
+Designed around your life.	src\data\tejes\studio.js
+Detail	src\data\tejes\homeStructure.js
+Detail control	src\data\tejes\homeStructure.js
+Develop	src\data\spoorthi\home.js, src\data\tejes\homeStructure.js
+Develop a palette of surfaces, textures and colours that suits the atmosphere and use of the space.	src\data\tejes\studio.js
+Dining	src\data\tejes\homeStructure.js
+Direct contact details are currently unavailable. You can still prepare and keep your project enquiry here.	src\pages\spoorthi\ContactPage.jsx
+Directions will be available once the studio location is confirmed.	src\pages\tejes\ContactPage.jsx
+Discover	src\data\tejes\servicesPage.js
+Discover Spoorthi	src\components\spoorthi\SpoorthiHomeJourney.jsx
+Discover Tejes Interiors	src\components\layout\Footer.jsx
+Discover the collection	src\components\tejes\TejesFeaturedProjects.jsx
+Discover the Spoorthi approach	src\pages\spoorthi\SpoorthiHomePage.jsx
+Discuss a concept	src\data\spoorthi\demoShowcase.js
+Discuss a project	src\data\spoorthi\design3d.js, src\data\spoorthi\home.js, src\data\spoorthi\vr.js
+Discuss this project	src\pages\spoorthi\ProjectDetailPage.jsx, src\pages\tejes\ProjectDetailPage.jsx
+Discuss your design	src\pages\spoorthi\Design3DPage.jsx
+Discuss your requirements	src\pages\spoorthi\CivilConstructionPage.jsx
+Discuss your site, priorities and budget so the scope reflects what you need.	src\pages\spoorthi\CivilConstructionPage.jsx
+Done	src\components\spoorthi\SpoorthiEnquiryForm.jsx
+Double-height residential lounge with tall curtains and elegant seating	src\data\tejes\homeStructure.js
+Download brief	src\components\tejes\TejesEnquiryForm.jsx
+Drawings, material choices, and site requirements need to inform the same conversation.	src\data\spoorthi\projectsPage.js
+Each design decision is considered in relation to the space, its materials, and the experience the brief is asking for.	src\data\tejes\home.js
+Earth is opened, levels are established and the bearing ground is prepared. Every structure begins with what lies beneath.	src\data\spoorthi\homeJourney.js
+Email	src\pages\spoorthi\ContactPage.jsx, src\data\tejes\contactPage.js
+End	src\components\spoorthi\SpoorthiCinematicHeader.jsx, src\components\tejes\TejesHomeMenu.jsx
+End-to-end thinking	src\data\tejes\homeStructure.js
+Engineering detail	src\data\spoorthi\homeJourney.js
+Entertainment Spaces	src\data\tejes\homeStructure.js
+Every company story begins with its people.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Every detail	src\components\spoorthi\SpatialPortal.jsx
+Every great space begins with a conversation. Whether you have a clear vision or just an idea, we’re here to listen and bring your space to life.	src\pages\tejes\ContactPage.jsx
+Every layer adds understanding.	src\data\spoorthi\design3d.js
+Every line
+has a purpose.	src\data\tejes\cinematicJourney.js
+Every space has a story. Thoughtful planning, a coherent material palette and careful detail can bring that story to life.	src\data\tejes\servicesPage.js
+Every surface considered.	src\data\spoorthi\homeJourney.js
+Excavation	src\data\spoorthi\homeJourney.js
+Execute	src\data\tejes\servicesPage.js
+Execution quality	src\data\tejes\homeStructure.js
+Experience	src\data\spoorthi\home.js
+Experience before decisions	src\data\spoorthi\projectsPage.js
+Experience the space beyond the image	src\data\tejes\home.js
+Explore	src\components\layout\Footer.jsx
+Explore an interior concept	src\data\spoorthi\vr.js
+Explore civil construction	src\data\spoorthi\projectsPage.js
+Explore concepts, layouts and a clear direction for the space.	src\data\tejes\servicesPage.js
+Explore construction	src\pages\spoorthi\ContactPage.jsx
+Explore Design / 3D	src\data\spoorthi\home.js, src\data\spoorthi\vr.js, src\data\tejes\home.js
+Explore design & 3D	src\pages\spoorthi\CivilConstructionPage.jsx, src\pages\tejes\VrPage.jsx, src\data\spoorthi\projectsPage.js, src\data\tejes\studio.js
+Explore how plans, models and architectural visualization help make a proposed space easier to understand.	src\pages\spoorthi\CivilConstructionPage.jsx
+Explore interior	src\components\tejes\TejesInteriorCategory.jsx
+Explore layouts, circulation, proportion and the relationships between spaces.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Explore scale, light and materials in an interactive spatial concept. No headset needed.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Explore service	src\components\cards\ServiceItem.jsx
+Explore spatial experiences	src\data\spoorthi\projectsPage.js
+Explore the collection	src\data\spoorthi\projectsPage.js
+Explore the concept	src\pages\spoorthi\CivilConstructionPage.jsx
+Explore the concept collection	src\pages\spoorthi\CivilConstructionPage.jsx
+Explore the demo projects	src\components\spoorthi\SpoorthiFeaturedProjects.jsx
+Explore the design layers	src\pages\spoorthi\Design3DPage.jsx
+Explore the form	src\data\spoorthi\demoShowcase.js
+Explore the process	src\pages\spoorthi\Design3DPage.jsx
+Explore the room, the materials and the transitions in an illustrative interior. Select a perspective and zoom in to consider the details.	src\pages\tejes\VrPage.jsx
+Explore the service areas currently defined for Spoorthi Infra.	src\data\spoorthi\home.js
+Explore the service areas currently defined for Tejes Interiors.	src\data\tejes\home.js
+Explore the services presented across Spoorthi’s construction, design and spatial experience pages.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Explore the spatial concept	src\data\tejes\studio.js
+Explore the spatial experience	src\pages\spoorthi\SpoorthiHomePage.jsx
+Explore the study	src\pages\spoorthi\ProjectDetailPage.jsx
+Explore the thinking behind thoughtful buildings, from a first design idea to the experience of a space.	src\data\spoorthi\projectsPage.js
+Explore volume, proportion, and how individual planes meet.	src\data\spoorthi\design3d.js
+Explore VR experience	src\data\spoorthi\design3d.js
+Explore VR Experience	src\data\spoorthi\home.js, src\data\tejes\home.js
+Exterior materials & detailing	src\data\spoorthi\homeJourney.js
+Exterior wall development	src\data\spoorthi\homeJourney.js
+Fabric	src\data\tejes\homeStructure.js
+feels	src\data\tejes\servicesPage.js
+Final architectural transformation	src\data\spoorthi\homeJourney.js
+Final Execution	src\data\spoorthi\services.js, src\data\tejes\services.js
+Final output	src\components\tejes\TejesFeaturedProjects.jsx, src\data\spoorthi\demoShowcase.js
+Final Output	src\data\spoorthi\civilConstruction.js, src\data\spoorthi\home.js, src\data\spoorthi\process.js, src\data\tejes\home.js, src\data\tejes\process.js
+Finishing	src\data\tejes\homeStructure.js
+First, a sense of space.	src\components\tejes\TejesFeaturedProjects.jsx
+Focus	src\pages\spoorthi\ProjectDetailPage.jsx
+Follow	src\pages\spoorthi\ProjectDetailPage.jsx, src\pages\tejes\ProjectDetailPage.jsx
+Follow us	src\pages\tejes\ContactPage.jsx
+Form	src\components\spoorthi\CivilConstructionVisual.jsx, src\data\spoorthi\civilConstruction.js, src\data\spoorthi\design3d.js
+Form / Spatial study	src\components\spoorthi\CivilConstructionVisual.jsx
+Form & proportion	src\pages\spoorthi\CivilConstructionPage.jsx
+Foundations	src\data\spoorthi\homeJourney.js
+Framing the light.	src\data\spoorthi\homeJourney.js
+From a first line.	src\components\tejes\TejesFeaturedProjects.jsx
+From a floor plan to a shared picture.	src\data\tejes\studio.js
+From a line on paper to a place to live	src\data\tejes\cinematicJourney.js
+From a line on paper to a space you can understand. See how layout, form and materials come together before the next decision.	src\data\spoorthi\design3d.js
+From assembly to architecture.	src\data\spoorthi\homeJourney.js
+From design to immersion	src\data\spoorthi\vr.js
+From drawing to built form	src\data\spoorthi\civilConstruction.js
+From idea to built form	src\pages\spoorthi\ContactPage.jsx
+From idea to drawing to space.	src\data\spoorthi\civilConstruction.js
+From layout to lived spatial understanding	src\data\tejes\home.js
+From lines → to space	src\data\spoorthi\design3d.js
+From outline to atmosphere	src\data\tejes\cinematicJourney.js
+From plan to perspective.	src\pages\spoorthi\ProjectDetailPage.jsx, src\pages\tejes\ProjectDetailPage.jsx
+From plan to the finished space.	src\data\tejes\homeStructure.js
+From the first excavation to the final facade, each stage has shaped the whole. Explore the Spoorthi approach and architectural concept collection.	src\data\spoorthi\homeJourney.js
+From the first line.	src\components\spoorthi\SpoorthiFeaturedProjects.jsx
+From the plan.	src\pages\spoorthi\SpoorthiHomePage.jsx
+From vision	src\data\tejes\servicesPage.js
+From vision to built form	src\pages\spoorthi\SpoorthiHomePage.jsx
+Function	src\data\tejes\homeStructure.js
+Function + beauty	src\data\tejes\homeStructure.js
+Furniture in conversation. Light moving across the floor. A living space with room for your own story.	src\data\tejes\cinematicJourney.js
+Furniture placement makes the central living area easy to read. Open sightlines connect the entrance, seating and garden without breaking the sense of enclosure.	src\data\spoorthi\vr.js
+Future	src\data\tejes\homeStructure.js
+Generation prompts	src\components\tejes\TejasInteriorJourney.jsx
+Get directions	src\pages\tejes\ContactPage.jsx
+Give the idea dimension.	src\data\spoorthi\demoShowcase.js
+Give the space a considered beginning	src\data\tejes\home.js
+Give your next space a clear starting point.	src\data\spoorthi\contactPage.js
+Giving the plan depth.	src\components\tejes\TejesFeaturedProjects.jsx
+Glass	src\data\tejes\homeStructure.js
+Glass waits on protective racks beside an open curtain-wall frame. Installed panels and unfinished bays make the installation sequence visible.	src\data\spoorthi\homeJourney.js
+Growing, together.	src\data\tejes\homeStructure.js
+Have a site, a brief, or simply a question? We can help you find a direction.	src\data\spoorthi\projectsPage.js
+Have a space in mind? Let’s explore what it could become.	src\pages\tejes\ProjectDetailPage.jsx
+Hero	src\data\spoorthi\home.js, src\data\tejes\home.js
+Home concepts shaped around personal routines, comfort and a sense of belonging.	src\data\tejes\servicesPage.js
+Home Offices	src\data\tejes\homeStructure.js
+How do I discuss the budget?	src\data\tejes\studio.js
+Ideas	src\pages\spoorthi\Design3DPage.jsx
+Ideas for practical storage, considered joinery and a coherent material palette.	src\data\tejes\servicesPage.js
+Ideas made tangible.	src\data\spoorthi\projectsPage.js
+Ideas take shape through plans and spatial relationships.	src\data\spoorthi\vr.js
+Ideas to	src\pages\tejes\ContactPage.jsx
+Illustrative concept · Not a client project	src\pages\tejes\TejesHomePage.jsx
+Illustrative concepts for exploring design possibilities. These are not completed client projects.	src\data\spoorthi\projectsPage.js
+Immersion	src\data\spoorthi\vr.js
+Include an approximate budget and preferred timeline in your enquiry so the next conversation can focus on a realistic scope.	src\data\tejes\studio.js
+information	src\pages\tejes\ContactPage.jsx
+INFRA	src\components\layout\BrandIdentity.jsx
+Inside meets outside	src\data\spoorthi\projectsPage.js
+Integrated perspective	src\data\spoorthi\home.js
+Intention · Balance · Belonging	src\data\tejes\cinematicJourney.js
+intention.	src\pages\spoorthi\CivilConstructionPage.jsx
+Interactive concept / 01	src\components\spoorthi\SpatialPortal.jsx
+Interactive media	src\pages\spoorthi\ProjectDetailPage.jsx
+Interactive tour not yet available	src\pages\tejes\ProjectDetailPage.jsx
+Interior Design	src\data\tejes\homeStructure.js, src\data\tejes\services.js, src\data\tejes\servicesPage.js
+Interior Design & Space Planning	src\data\tejes\servicesPage.js
+interior solutions	src\data\tejes\servicesPage.js
+Interior spaces shaped with clarity, material, and light	src\data\tejes\home.js
+into	src\pages\spoorthi\Design3DPage.jsx
+Into perspective.	src\pages\spoorthi\SpoorthiHomePage.jsx, src\components\spoorthi\SpoorthiFeaturedProjects.jsx
+Journey	src\data\tejes\homeStructure.js
+Keep the original brief in view as the project moves from planning toward construction.	src\pages\spoorthi\CivilConstructionPage.jsx
+Kitchen	src\components\tejes\TejesEnquiryForm.jsx
+Kitchen & storage	src\data\tejes\studio.js
+Kitchens	src\data\tejes\homeStructure.js
+Large garden-facing windows draw daylight into the living space. The view beyond the glazing adds depth and helps the room feel connected to its surroundings.	src\data\spoorthi\vr.js
+Launch VR experience	src\pages\tejes\ProjectDetailPage.jsx
+Layered thresholds make the transition between rooms feel intuitive.	src\data\spoorthi\projectsPage.js
+Layout	src\data\spoorthi\design3d.js
+Layout, proportion, and movement are considered together so the space can feel clear and intentional.	src\data\tejes\home.js
+Leadership portrait	src\pages\spoorthi\SpoorthiHomePage.jsx
+Let the outside come closer.	src\data\spoorthi\demoShowcase.js
+Let’s connect	src\pages\tejes\ContactPage.jsx
+Let’s create	src\pages\tejes\ContactPage.jsx, src\data\tejes\servicesPage.js
+Let’s create together	src\pages\tejes\ProjectDetailPage.jsx
+Let’s make room for your idea.	src\data\spoorthi\projectsPage.js
+Let’s start a conversation	src\components\layout\Footer.jsx
+Life around a little green.	src\data\spoorthi\demoShowcase.js
+Light	src\data\spoorthi\design3d.js, src\data\tejes\homeStructure.js
+Light & landscape	src\data\spoorthi\vr.js
+Light & openness	src\data\spoorthi\projectsPage.js
+Light brings it together.	src\components\tejes\TejesFeaturedProjects.jsx
+Light changes
+everything.	src\data\tejes\cinematicJourney.js
+Light filled dining and kitchen interior	src\data\tejes\homeStructure.js
+Light, proportion and material, finally in harmony. Let this be the beginning of a conversation about your space.	src\data\tejes\cinematicJourney.js
+Light. Material. Atmosphere.	src\pages\tejes\TejesHomePage.jsx
+Lighting	src\data\tejes\homeStructure.js
+Lighting & detail	src\data\tejes\studio.js
+like	src\data\tejes\servicesPage.js
+like you.	src\pages\tejes\ContactPage.jsx, src\components\tejes\TejesFeaturedProjects.jsx
+Living	src\data\tejes\servicesPage.js
+Living & dining	src\components\tejes\TejesEnquiryForm.jsx
+Living & proportion	src\data\spoorthi\vr.js
+Living spaces	src\data\tejes\cinematicJourney.js
+Living Spaces	src\data\tejes\homeStructure.js
+Living, dining and kitchen areas form the social heart of this concept plan. Furnished room layouts show how everyday movement can connect shared spaces with quieter places to rest.	src\components\tejes\TejesFeaturedProjects.jsx
+living.	src\data\tejes\servicesPage.js
+Loading…	src\components\common\Button.jsx
+Look a little closer	src\pages\spoorthi\CivilConstructionPage.jsx
+Look closer at a concept interior through our interactive browser explorer. Project-specific immersive tours begin with a prepared model.	src\data\tejes\studio.js
+Look closer at reinforcement, ties and the junctions between elements. Small details belong to a much larger whole.	src\data\spoorthi\homeJourney.js
+Look closer at the spaces you imagine. Explore an interior concept, from its materials to its connection with the outdoors.	src\data\spoorthi\vr.js
+Look closer. See the possibilities.	src\pages\tejes\VrPage.jsx
+Luxury Interiors	src\data\tejes\homeStructure.js
+Made to
+be felt.	src\data\tejes\cinematicJourney.js
+Marble	src\data\tejes\homeStructure.js
+Masonry rises between concrete frames. Openings, lintels and wall ties establish the shape of the building envelope.	src\data\spoorthi\homeJourney.js
+Material	src\data\spoorthi\design3d.js, src\data\tejes\homeStructure.js
+Material / Finish Selection	src\data\tejes\services.js
+Material & finishes	src\data\tejes\studio.js
+Material & light	src\pages\spoorthi\CivilConstructionPage.jsx
+Material & texture	src\data\spoorthi\vr.js
+Material awareness	src\data\tejes\home.js
+Material consideration	src\data\tejes\homeStructure.js
+Material direction is part of the design conversation, with texture, tone, and use kept in view.	src\data\tejes\home.js
+Material quality	src\data\tejes\homeStructure.js
+Materials	src\pages\tejes\ProjectsPage.jsx, src\data\tejes\homeStructure.js
+Materials & Finishes	src\data\tejes\homeStructure.js, src\data\tejes\servicesPage.js
+Materials & textures	src\data\tejes\cinematicJourney.js
+Materials, resolved.	src\data\spoorthi\homeJourney.js
+Media placeholder / approved asset to be added later.	src\components\spoorthi\CivilConstructionMedia.jsx
+Mention the support you need, your preferred timeline, and what matters most.	src\data\spoorthi\contactPage.js
+Metal	src\data\tejes\homeStructure.js
+Milestone record pending.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Model	src\data\spoorthi\vr.js
+Modern Living Residence	src\data\tejes\homeStructure.js
+Modern spaces.	src\pages\tejes\ProjectDetailPage.jsx
+Modular Kitchens	src\data\tejes\servicesPage.js
+Modular Kitchens & Wardrobes	src\data\tejes\servicesPage.js
+Natural · Ambient · Architectural	src\data\tejes\cinematicJourney.js
+Neutral bedroom with an upholstered headboard and soft daylight	src\data\tejes\homeStructure.js
+Neutral media lounge with integrated television and fireplace	src\data\tejes\homeStructure.js
+Next	src\components\spoorthi\SpoorthiProjectGallery.jsx
+Next concept study /	src\pages\spoorthi\ProjectDetailPage.jsx
+No published projects are available yet.	src\pages\tejes\ProjectsPage.jsx
+Not to scale	src\pages\tejes\ProjectDetailPage.jsx, src\components\spoorthi\CivilConstructionVisual.jsx
+Oak · Marble · Linen · Brushed metal	src\data\tejes\cinematicJourney.js
+One continuous journey, from the ground beneath us to the spaces ahead. Continue into the Spoorthi story and discover the thinking behind the architecture.	src\data\spoorthi\homeJourney.js
+One idea. Three perspectives.	src\data\spoorthi\design3d.js
+Open email draft	src\components\tejes\TejesEnquiryForm.jsx
+Open the connected VR or AR experience to explore the space beyond the still images.	src\pages\spoorthi\ProjectDetailPage.jsx
+Open VR / AR experience	src\pages\spoorthi\ProjectDetailPage.jsx
+Original house imagery generated with OpenAI image generation, combined with textured 3D furnishings and connected architectural surfaces. A conceptual interior, not a Tejas client project.	src\components\tejes\TejasInteriorJourney.jsx
+Our approach	src\pages\spoorthi\CivilConstructionPage.jsx
+Our Expertise	src\data\tejes\servicesPage.js
+Our Priority	src\pages\tejes\ContactPage.jsx
+Our process	src\data\tejes\servicesPage.js
+Our services	src\data\tejes\servicesPage.js
+Our studio	src\pages\tejes\ContactPage.jsx
+Output	src\data\spoorthi\civilConstruction.js
+Page overview	src\components\common\RoutePlaceholder.jsx
+Pale stone and warm timber frame the doorway. Repeating these materials across the floor and ceiling brings the individual surfaces into one calm composition.	src\data\spoorthi\vr.js
+Pale upholstery, natural wood and a sculptural table soften the shared living space. The final concept image explores a warm material palette and a generous relationship with the garden.	src\components\tejes\TejesFeaturedProjects.jsx
+Paths meet entrances. Planting softens the edge of the building. The surrounding spaces complete the experience of arrival.	src\data\spoorthi\homeJourney.js
+Personal living spaces	src\data\tejes\cinematicJourney.js
+Personalized design	src\data\tejes\homeStructure.js
+Personalized design thinking	src\data\tejes\home.js
+Philosophy	src\data\tejes\homeStructure.js
+Phone	src\pages\spoorthi\ContactPage.jsx
+Plan	src\components\spoorthi\CivilConstructionVisual.jsx, src\data\spoorthi\civilConstruction.js, src\data\spoorthi\design3d.js, src\data\spoorthi\home.js, src\data\tejes\homeStructure.js, src\data\tejes\servicesPage.js
+Plan / Form / Material / Space	src\pages\spoorthi\SpoorthiHomePage.jsx
+Plan & layout	src\pages\spoorthi\CivilConstructionPage.jsx
+Plan the relationships	src\data\spoorthi\demoShowcase.js
+Plan your project	src\pages\spoorthi\CivilConstructionPage.jsx
+Planning	src\data\tejes\homeStructure.js
+Plans and layouts establish the starting point.	src\data\spoorthi\civilConstruction.js
+Plans that make intent legible	src\data\spoorthi\home.js
+Plans, layouts, and visual references connect technical intent with a shared understanding of the outcome before execution begins.	src\data\spoorthi\home.js
+Precision in every connection.	src\data\spoorthi\homeJourney.js
+Prepare an enquiry	src\pages\spoorthi\ContactPage.jsx
+Prepare enquiry	src\components\tejes\TejesEnquiryForm.jsx
+Prepare your enquiry, then send it from your email app. You can also copy or download the brief.	src\components\tejes\TejesEnquiryForm.jsx
+Prepared bases, reinforcement and connected footings establish the footprint. Precision below ground supports everything above.	src\data\spoorthi\homeJourney.js
+Prepared project enquiry	src\components\spoorthi\SpoorthiEnquiryForm.jsx
+Previous	src\components\spoorthi\SpoorthiProjectGallery.jsx
+Process	src\data\spoorthi\home.js, src\data\tejes\home.js
+Project	src\components\spoorthi\SpoorthiEstimator.jsx
+Project archive	src\pages\tejes\ProjectDetailPage.jsx
+Project film preview · Video to be supplied	src\pages\tejes\ProjectDetailPage.jsx
+Project image not yet added	src\pages\tejes\ProjectsPage.jsx, src\components\common\MobileProjectCards.jsx, src\components\spoorthi\SpoorthiProjectEntry.jsx
+Project journey	src\pages\tejes\ProjectDetailPage.jsx
+Project not found.	src\pages\tejes\ProjectDetailPage.jsx
+Project overview	src\pages\tejes\ProjectDetailPage.jsx
+Project plan added:	src\components\spoorthi\SpoorthiEnquiryForm.jsx
+Project video	src\pages\tejes\ProjectDetailPage.jsx
+Projects and design studies	src\pages\spoorthi\ProjectsPage.jsx
+Projects completed	src\data\tejes\homeStructure.js
+Proportion	src\data\spoorthi\design3d.js
+Proportion / Material / Light	src\pages\spoorthi\Design3DPage.jsx
+Proportion, detail, and clear information support measured decisions across 2D planning, 3D development, and construction.	src\data\spoorthi\home.js
+Proportion, movement and a place for everyday rituals. The invisible framework of a considered interior.	src\data\tejes\cinematicJourney.js
+Published projects and illustrative concepts. Open a project to follow its 2D drawing, 3D view and final image.	src\pages\spoorthi\ProjectsPage.jsx
+Purposeful construction.	src\components\layout\Footer.jsx
+Questions, constraints, and priorities are made visible before the work moves forward, giving each later decision a clear point of reference.	src\data\spoorthi\home.js
+Quiet home workspace with a timber desk and cream seating	src\data\tejes\homeStructure.js
+Reach us	src\pages\tejes\ContactPage.jsx
+Read layout, circulation, and the relationships between spaces.	src\data\spoorthi\design3d.js
+Read the layout, openings and relationship between rooms. Make circulation and furniture placement easier to discuss.	src\data\tejes\studio.js
+Read the proportions.	src\data\spoorthi\vr.js
+Read without 3D	src\components\spoorthi\SpoorthiHomeJourney.jsx
+Read without motion	src\components\tejes\TejasInteriorJourney.jsx
+Ready to transform your space?	src\pages\tejes\ContactPage.jsx, src\data\tejes\servicesPage.js
+real spaces	src\pages\tejes\ContactPage.jsx
+Realize	src\data\tejes\homeStructure.js
+Recessed joints, metal screens and carefully resolved edges bring depth and texture to the exterior.	src\data\spoorthi\homeJourney.js
+Reference visualization · Not completed client work	src\data\spoorthi\demoShowcase.js
+Refine	src\data\spoorthi\design3d.js
+Refine drawings, spatial views and the material palette.	src\data\tejes\servicesPage.js
+Refine the design together.	src\data\spoorthi\vr.js
+Refined cream living room with upholstered seating and marble tables	src\data\tejes\homeStructure.js
+Repeated bays help explain how structure and usable space relate to one another.	src\data\spoorthi\projectsPage.js
+Reset view	src\pages\tejes\VrPage.jsx, src\components\spoorthi\SpatialPortal.jsx
+Residential Interiors	src\data\tejes\servicesPage.js
+Retry 3D	src\components\tejes\TejasInteriorJourney.jsx
+Retry 3D view	src\components\spoorthi\SpoorthiHomeJourney.jsx
+Reverse to retrace the journey	src\components\spoorthi\SpoorthiHomeJourney.jsx
+Review form, material and light through visualization and an interactive concept study.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Review the direction	src\data\spoorthi\demoShowcase.js
+Review the layout first. Develop its form, consider the finishes and coordinate the details. Each stage gives the next a clearer foundation.	src\pages\spoorthi\CivilConstructionPage.jsx
+Review the room dimensions, furniture arrangement and everyday movement before refining the details.	src\data\tejes\studio.js
+Rising above	src\data\spoorthi\homeJourney.js
+Roof structure development	src\data\spoorthi\homeJourney.js
+Room for
+possibility.	src\data\tejes\cinematicJourney.js
+Room for the way work changes.	src\data\spoorthi\demoShowcase.js
+Room to cook, gather and move.	src\components\tejes\TejesFeaturedProjects.jsx
+Scaffolding follows the facade. Stone panels, glazing and shaded openings begin to turn the frame into architecture.	src\data\spoorthi\homeJourney.js
+Scroll down	src\components\gateway\Gateway.jsx
+Scroll to explore	src\components\spoorthi\SpoorthiHomeJourney.jsx
+See a possible direction.	src\data\spoorthi\demoShowcase.js
+See it before you build it	src\pages\spoorthi\SpoorthiHomePage.jsx
+See it before you build it.	src\data\spoorthi\vr.js
+See the design	src\pages\spoorthi\CivilConstructionPage.jsx
+See the possibilities.	src\data\spoorthi\design3d.js
+See your ideas take shape.	src\data\tejes\studio.js
+Select a detail. Take a closer look.	src\components\spoorthi\SpatialPortal.jsx
+Selected concept studies	src\data\spoorthi\projectsPage.js
+Selected design studies. Follow each space from its planning idea to a three-dimensional view and the final imagined atmosphere.	src\components\tejes\TejesFeaturedProjects.jsx
+Selected projects and design studies, from planning to visualization. Concept images are illustrative and do not represent completed client work.	src\components\spoorthi\SpoorthiFeaturedProjects.jsx
+Selected work	src\pages\tejes\ProjectsPage.jsx
+Selected work, when the record is ready to show it	src\data\spoorthi\home.js
+Send your project details using the form. Your enquiry goes directly to the Spoorthi team’s inbox.	src\pages\spoorthi\ContactPage.jsx
+Service needed	src\pages\spoorthi\ProjectDetailPage.jsx
+shaped	src\pages\spoorthi\Design3DPage.jsx
+shapes the space.	src\components\spoorthi\SpatialPortal.jsx
+Share the location, approximate area, and any drawings or references you have.	src\data\spoorthi\contactPage.js
+Share the room and the changes you have in mind. The scope of the design conversation can be shaped around your brief.	src\data\tejes\studio.js
+Share the site location, approximate area and what you want the space to do. A useful brief starts with the right questions.	src\pages\spoorthi\CivilConstructionPage.jsx
+Share your brief, your site, or the idea you have in mind. Let’s explore the next step together.	src\pages\spoorthi\ProjectDetailPage.jsx
+Share your ideas and take the first step	src\pages\tejes\ContactPage.jsx
+Shared spaces, in perspective.	src\components\tejes\TejesFeaturedProjects.jsx
+Shelter without closing in.	src\data\spoorthi\demoShowcase.js
+Site infrastructure & utilities	src\data\spoorthi\homeJourney.js
+Skilled hands, refined finishes.	src\data\tejes\homeStructure.js
+Skip introduction	src\components\spoorthi\SpoorthiHomeJourney.jsx
+Skip to main content	src\components\layout\SkipLink.jsx
+Soft seating and a low stone table sit within a bright, nature-facing interior. This final visualization explores how layered neutral tones, gentle daylight and an open outlook can create a feeling of retreat.	src\components\tejes\TejesFeaturedProjects.jsx
+something beautiful	src\data\tejes\servicesPage.js
+Space	src\data\spoorthi\civilConstruction.js, src\data\tejes\homeStructure.js
+Space & flow	src\data\tejes\homeStructure.js
+Space Awaits	src\data\tejes\servicesPage.js
+Space begins with a considered plan	src\data\tejes\home.js
+Space for	src\pages\spoorthi\SpoorthiHomePage.jsx
+Space for a quieter rhythm.	src\components\tejes\TejesFeaturedProjects.jsx
+Space Planning	src\data\tejes\homeStructure.js
+Space takes shape.	src\data\spoorthi\homeJourney.js
+Space to
+just be.	src\data\tejes\cinematicJourney.js
+Spaces	src\pages\tejes\ContactPage.jsx
+Spaces designed	src\data\tejes\homeStructure.js
+Spaces for what comes next.	src\components\layout\Footer.jsx
+Spaces that feel connected	src\data\spoorthi\projectsPage.js
+spaces.	src\pages\spoorthi\Design3DPage.jsx, src\data\tejes\servicesPage.js
+Spatial design	src\pages\tejes\ProjectsPage.jsx
+Spatial Design	src\data\tejes\services.js
+Spatial layouts and interior planning establish proportion, composition, and the direction of the finished space.	src\data\tejes\home.js
+Spatial precision	src\data\tejes\homeStructure.js
+Spatial relationships	src\data\spoorthi\design3d.js
+Spatial studies make form and relationships easier to understand.	src\data\spoorthi\civilConstruction.js
+Spatial thinking	src\data\tejes\homeStructure.js
+Spatial views to explore proportions, materials and atmosphere before decisions are made.	src\data\tejes\servicesPage.js
+Spatial visualization offers another way to review scale, atmosphere, and flow.	src\data\spoorthi\projectsPage.js
+SPOORTHI	src\components\layout\BrandIdentity.jsx
+Spoorthi Infra	src\components\layout\Header.jsx, src\components\spoorthi\SpoorthiEnquiryForm.jsx
+Spoorthi Infra / 01	src\data\spoorthi\civilConstruction.js
+Spoorthi Infra / Architecture & construction	src\pages\spoorthi\SpoorthiHomePage.jsx
+Spoorthi Infra / Civil Construction	src\pages\spoorthi\CivilConstructionPage.jsx
+Spoorthi Infra / Design & visualization	src\data\spoorthi\design3d.js
+Spoorthi Infra / Design perspective	src\data\spoorthi\projectsPage.js
+Spoorthi Infra / From ground to skyline	src\data\spoorthi\homeJourney.js
+Spoorthi Infra / Spatial experience	src\data\spoorthi\vr.js
+Spoorthi Infra / The company story	src\pages\spoorthi\SpoorthiHomePage.jsx
+Spoorthi Infra. All rights reserved.	src\components\layout\Footer.jsx
+Start a conversation about your space and explore the right scope for your project.	src\data\tejes\servicesPage.js
+Start a project	src\pages\tejes\ProjectDetailPage.jsx, src\pages\tejes\ProjectsPage.jsx
+Start with a simple brief.	src\pages\spoorthi\ContactPage.jsx
+Start with the location, rooms involved, approximate area and your priorities. Plans and reference images are helpful when available.	src\data\tejes\studio.js
+Start with what you know. The location, approximate size, and the way you want to use the space help bring your idea into focus.	src\data\spoorthi\contactPage.js
+Start your enquiry	src\pages\tejes\ContactPage.jsx
+Start your journey	src\pages\tejes\ContactPage.jsx
+Steel cages and concrete columns trace the structural grid. A drawing begins to occupy real space.	src\data\spoorthi\homeJourney.js
+Steel trusses span the new pavilion. Purlins, bracing and a partly installed roof deck reveal how the final overhead plane is assembled.	src\data\spoorthi\homeJourney.js
+Step inside a study in quiet elegance. A journey through light, material and the spaces in between.	src\data\tejes\cinematicJourney.js
+Step inside the project.	src\pages\spoorthi\ProjectDetailPage.jsx
+Step into the details.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Stepped volumes frame an open centre. The massing study tests enclosure, shade and how a small garden can give the whole home a sense of orientation.	src\data\spoorthi\demoShowcase.js
+Stillness, by design	src\data\tejes\cinematicJourney.js
+Stone	src\data\tejes\homeStructure.js
+Stone courses, timber screens and metal flashings meet at the facade workshop. Joints and edges connect the material palette to the build.	src\data\spoorthi\homeJourney.js
+Stone, timber and an aligned garden view give the reference its atmosphere. This final concept image explores light and material rather than documenting a built pavilion.	src\data\spoorthi\demoShowcase.js
+Strength from the ground.	src\data\spoorthi\homeJourney.js
+Structural framework	src\data\spoorthi\homeJourney.js
+Structure	src\data\spoorthi\civilConstruction.js, src\data\spoorthi\design3d.js
+Structure / Form / Space	src\pages\spoorthi\CivilConstructionPage.jsx
+Structure gives way to texture. Lines become surfaces. An imagined space takes on depth, warmth and life.	src\data\tejes\cinematicJourney.js
+Structure with purpose	src\data\spoorthi\projectsPage.js
+Structured thinking	src\data\spoorthi\home.js
+Studio location	src\pages\tejes\ContactPage.jsx
+Surface	src\data\spoorthi\design3d.js
+Surface Finishes	src\data\tejes\homeStructure.js
+Swipe to explore	src\components\common\MobileProjectCards.jsx
+Switch to	src\components\layout\Header.jsx, src\components\layout\MobileMenu.jsx
+Technical drawings, layouts, and planning structure the next stage of the work.	src\data\spoorthi\home.js
+Technical precision	src\data\spoorthi\home.js
+TEJAS INTERIORS	src\components\tejes\TejasInteriorJourney.jsx
+Tejes Interiors	src\pages\tejes\ProjectsPage.jsx, src\components\layout\Header.jsx, src\components\tejes\TejesFeaturedProjects.jsx
+Tejes Interiors · Interior design & spatial storytelling	src\components\tejes\TejesFeaturedProjects.jsx
+Tejes Interiors / Considered spaces	src\pages\tejes\TejesHomePage.jsx
+Tejes Interiors / Design & 3D	src\data\tejes\studio.js
+Tejes Interiors / Interior design	src\data\tejes\studio.js
+Tejes Interiors / Spatial experience	src\pages\tejes\VrPage.jsx
+Tejes Interiors. All rights reserved.	src\pages\tejes\ProjectsPage.jsx
+Tell us about the interior you have in mind and what you would like it to do for you.	src\components\tejes\TejesServicePage.jsx
+Tell us about your next project.	src\data\spoorthi\contactPage.js
+Tell us about your space.	src\components\tejes\TejesEnquiryForm.jsx
+Tell us what you want to build and how the space should support you.	src\data\spoorthi\contactPage.js
+Temporary supports hold the work while beams and slabs define each level. Materials, machinery and sequence work together.	src\data\spoorthi\homeJourney.js
+Terraces and planting soften the threshold between the home and the landscape.	src\data\spoorthi\projectsPage.js
+that	src\data\tejes\servicesPage.js
+that feel	src\pages\tejes\ContactPage.jsx
+The 3D view is unavailable. Explore the illustrated chapters below.	src\components\tejes\TejasInteriorJourney.jsx
+The arrival landscape	src\data\spoorthi\homeJourney.js
+The art of lighting	src\data\tejes\cinematicJourney.js
+The atmosphere, resolved.	src\components\tejes\TejesFeaturedProjects.jsx
+The bedroom perspective studies the relationship between the upholstered bed, full-height timber surfaces and natural light. Soft furnishings bring warmth, while built-in elements give the room a clear, calm structure.	src\components\tejes\TejesFeaturedProjects.jsx
+The build	src\data\spoorthi\civilConstruction.js
+The building envelope	src\data\spoorthi\homeJourney.js
+The camera rises beyond the first structure. Ahead, a multi-storey frame reveals the rhythm of repeated floors and an emerging skyline.	src\data\spoorthi\homeJourney.js
+The completed vision	src\data\spoorthi\homeJourney.js
+The construction journey	src\data\spoorthi\civilConstruction.js
+The Courtyard Residence	src\data\spoorthi\demoShowcase.js
+The design	src\pages\spoorthi\CivilConstructionPage.jsx
+The design moves toward physical expression.	src\data\spoorthi\civilConstruction.js
+The design philosophy	src\data\tejes\cinematicJourney.js
+The design starts from the character of the space and the priorities expressed in the brief.	src\data\tejes\home.js
+The detail
+is the difference.	src\data\tejes\cinematicJourney.js
+The exposed-frame reference brings rhythm, depth and construction sequence into view. It shows a design direction for discussion, not a claim of completed work.	src\data\spoorthi\demoShowcase.js
+The final output stage connects planning and visualization to the physical result when real project evidence is available.	src\data\spoorthi\home.js
+The final output stage connects spatial planning and visualization to the interior result when real project evidence is available.	src\data\tejes\home.js
+The final reveal	src\data\tejes\cinematicJourney.js
+The final space	src\data\tejes\homeStructure.js
+The first impression	src\data\tejes\cinematicJourney.js
+The first lines of form.	src\data\spoorthi\homeJourney.js
+The founder’s name, role and biography will be introduced here following client confirmation, alongside an approved portrait.	src\pages\spoorthi\SpoorthiHomePage.jsx
+The founder’s story will be introduced here once approved.	src\data\tejes\homeStructure.js
+The Garden Pavilion	src\data\spoorthi\demoShowcase.js
+The grain of oak. The coolness of stone. The softness of linen. A conversation between natural textures.	src\data\tejes\cinematicJourney.js
+The heart of the home	src\data\tejes\cinematicJourney.js
+The idea	src\pages\spoorthi\ProjectDetailPage.jsx
+The intended result becomes visible.	src\data\spoorthi\civilConstruction.js
+The intent, proportion, and spatial direction.	src\data\spoorthi\civilConstruction.js
+The interactive view is unavailable. You can read the introduction below.	src\components\spoorthi\SpoorthiHomeJourney.jsx
+The interior collection	src\components\tejes\TejasInteriorJourney.jsx
+The layout considers the balance between shared rooms and private retreat. Furniture outlines and circulation paths help test how resting, reading and everyday movement can fit within a considered residential plan.	src\components\tejes\TejesFeaturedProjects.jsx
+The people behind	src\pages\spoorthi\SpoorthiHomePage.jsx
+The physical framework for a considered space.	src\data\spoorthi\civilConstruction.js
+The physical result gives the design its presence.	src\data\spoorthi\civilConstruction.js
+The planning study explores a clear connection between the kitchen, dining table and living area. Furniture placement gives shared routines room to flow, while keeping the quieter rooms easy to reach.	src\components\tejes\TejesFeaturedProjects.jsx
+The process framework follows the stages currently defined for Spoorthi Infra.	src\data\spoorthi\home.js
+The process framework follows the stages currently defined for Tejes Interiors.	src\data\tejes\home.js
+The requested study is not in the selected work archive.	src\pages\tejes\ProjectDetailPage.jsx
+The result that brings the idea into view.	src\data\spoorthi\civilConstruction.js
+The right materials for lasting spaces.	src\data\tejes\homeStructure.js
+The site entrance	src\data\spoorthi\homeJourney.js
+The space	src\pages\spoorthi\CivilConstructionPage.jsx
+The spark of an idea.	src\data\tejes\homeStructure.js
+The structure	src\pages\spoorthi\CivilConstructionPage.jsx
+The systems behind the space.	src\data\spoorthi\homeJourney.js
+The upper floors	src\data\spoorthi\homeJourney.js
+The Urban Framework	src\data\spoorthi\demoShowcase.js
+the vision.	src\pages\spoorthi\SpoorthiHomePage.jsx
+The whole picture	src\data\spoorthi\vr.js
+The whole vision, revealed.	src\data\spoorthi\homeJourney.js
+The wider context that supports a built outcome.	src\data\spoorthi\civilConstruction.js
+The work areas fall behind as a finished courtyard building comes into view. Shaded terraces, deep reveals and a planted approach bring the composition together.	src\data\spoorthi\homeJourney.js
+This browser image explorer uses an AI-generated concept. A project-specific 360° or headset tour requires a prepared spatial model.	src\pages\tejes\VrPage.jsx
+This saved project is a starting point for discussing scope, material, and direction.	src\pages\spoorthi\ProjectDetailPage.jsx
+Thoughtful	src\data\tejes\servicesPage.js
+Thoughtful architecture.	src\components\layout\Footer.jsx
+Thoughtful choices.	src\pages\spoorthi\ProjectDetailPage.jsx
+Thoughtful construction begins well before the site work. A shared brief and understandable drawings help turn individual decisions into a coherent space.	src\pages\spoorthi\CivilConstructionPage.jsx
+Thoughtful details, better living.	src\data\tejes\homeStructure.js
+Thoughtful sequencing	src\data\spoorthi\projectsPage.js
+Thoughtful spatial planning	src\data\tejes\home.js
+Three-dimensional visualization develops the interior concept through space, proportion, material, and light.	src\data\tejes\home.js
+Three-dimensional visualization develops the plan into a more understandable view of space, structure, and design intent.	src\data\spoorthi\home.js
+through its 2D drawing, 3D view and final image.	src\pages\spoorthi\ProjectDetailPage.jsx, src\pages\tejes\ProjectDetailPage.jsx
+Timber, pale stone and soft fabrics bring texture and a quiet sense of continuity to the interior.	src\data\tejes\studio.js
+Timber, stone, and concrete create contrast through texture and tone.	src\data\spoorthi\projectsPage.js
+Timeless comfort.	src\pages\tejes\ProjectDetailPage.jsx
+To a lasting feeling.	src\components\tejes\TejesFeaturedProjects.jsx
+to be supplied	src\pages\tejes\ProjectDetailPage.jsx
+To create spaces that inspire and add value to people’s lives.	src\data\tejes\homeStructure.js
+to reality	src\data\tejes\servicesPage.js
+together	src\pages\tejes\ContactPage.jsx, src\data\tejes\servicesPage.js
+towards a home that feels like you.	src\pages\tejes\ContactPage.jsx
+Turn a brief into a clear spatial direction. Drawings and visual studies help connect the layout, proportions, materials and experience of an interior.	src\data\tejes\studio.js
+Turning ideas into spaces.	src\data\tejes\homeStructure.js
+Understand	src\data\spoorthi\design3d.js, src\data\tejes\homeStructure.js
+Understand the space, needs, lifestyle and design priorities.	src\data\tejes\servicesPage.js
+Understanding the space	src\data\tejes\cinematicJourney.js
+Upper floor plates, a service core and roof reinforcement complete the structural silhouette. The crane connects ground operations to the work above.	src\data\spoorthi\homeJourney.js
+Use drawings and spatial studies to review the layout, proportions and materials together.	src\pages\spoorthi\CivilConstructionPage.jsx
+Ventilation ducts, pipework and cable trays meet in a service court. Access clearances and coordinated routes give each system its place.	src\data\spoorthi\homeJourney.js
+Verified company milestones, credentials and achievements are awaiting client confirmation. Approved records will appear here with their dates and context.	src\pages\spoorthi\SpoorthiHomePage.jsx
+View 3D animation	src\components\spoorthi\SpoorthiHomeJourney.jsx
+View 3D tour	src\pages\tejes\ProjectDetailPage.jsx
+View Projects	src\components\cards\ProjectPreview.jsx
+View studio on map	src\pages\tejes\ContactPage.jsx
+Views as a guide	src\data\spoorthi\projectsPage.js
+Vision	src\data\tejes\homeStructure.js
+Visit our	src\pages\tejes\ContactPage.jsx
+Visual exploration	src\pages\spoorthi\ProjectDetailPage.jsx
+Visual harmony	src\data\tejes\home.js
+Visualization	src\pages\tejes\ProjectDetailPage.jsx, src\data\spoorthi\design3d.js, src\data\spoorthi\home.js, src\data\tejes\homeStructure.js
+Visualize	src\data\spoorthi\home.js
+Visualizing the vision	src\data\tejes\cinematicJourney.js
+Volume	src\data\spoorthi\design3d.js
+Volume and proportion give the design a spatial form.	src\data\spoorthi\vr.js
+VR experience	src\pages\tejes\ProjectDetailPage.jsx
+VR Experience	src\data\spoorthi\home.js, src\data\spoorthi\process.js, src\data\spoorthi\services.js, src\data\tejes\home.js, src\data\tejes\homeStructure.js, src\data\tejes\process.js, src\data\tejes\services.js
+Walls with purpose.	src\data\spoorthi\homeJourney.js
+Warm bathroom with timber detailing and natural light	src\data\tejes\homeStructure.js
+Warm materials, clear lines, and an open connection to the landscape.	src\data\spoorthi\projectsPage.js
+Warmth in every threshold.	src\data\spoorthi\demoShowcase.js
+Warmth in the material palette	src\data\tejes\studio.js
+Warmth in the palette. Purpose in every line. Beauty begins with the way a space makes you feel.	src\data\tejes\cinematicJourney.js
+Watch project video	src\pages\tejes\ProjectDetailPage.jsx
+What civil construction connects	src\data\spoorthi\civilConstruction.js
+What civil construction connects.	src\pages\spoorthi\CivilConstructionPage.jsx
+What could your space become?	src\pages\spoorthi\ProjectDetailPage.jsx
+What should I share first?	src\data\tejes\studio.js
+WhatsApp	src\data\tejes\contactPage.js
+When you are ready to discuss a construction, infrastructure, or design requirement, start with a focused conversation.	src\data\spoorthi\home.js
+When you are ready to discuss an interior or spatial design brief, begin with a conversation about the space and its possibilities.	src\data\tejes\home.js
+Where a considered concept becomes a finished space	src\data\tejes\home.js
+Where design intent meets the built result	src\data\spoorthi\home.js
+Where life
+comes together.	src\data\tejes\cinematicJourney.js
+Whole interior	src\pages\tejes\VrPage.jsx
+Why Spoorthi	src\data\spoorthi\home.js
+Why Tejes	src\data\tejes\home.js
+Windows & glazing installation	src\data\spoorthi\homeJourney.js
+with care.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Wood	src\data\tejes\homeStructure.js
+Years of practice	src\data\tejes\homeStructure.js
+you	src\data\tejes\servicesPage.js
+Your brief	src\pages\spoorthi\CivilConstructionPage.jsx
+Your Dream	src\data\tejes\servicesPage.js
+Your enquiry brief	src\components\tejes\TejesEnquiryForm.jsx
+Your enquiry, ready to keep.	src\components\spoorthi\SpoorthiEnquiryForm.jsx
+Your needs	src\data\tejes\homeStructure.js
+Your next chapter	src\components\tejes\TejesFeaturedProjects.jsx, src\data\spoorthi\projectsPage.js
+Your next chapter starts here	src\data\tejes\cinematicJourney.js
+Your next great space starts with an idea.	src\components\layout\Footer.jsx
+your next idea.	src\pages\spoorthi\SpoorthiHomePage.jsx
+Your priorities	src\data\spoorthi\contactPage.js
+Your project	src\pages\spoorthi\ProjectDetailPage.jsx
+Your Space	src\pages\tejes\ContactPage.jsx, src\data\tejes\servicesPage.js
+Your space deserves its own story.	src\pages\tejes\ProjectDetailPage.jsx
+Your space. A clearer picture.	src\data\spoorthi\vr.js
+Your space. Your priorities.	src\components\tejes\TejesServicePage.jsx
+Your starting point	src\data\spoorthi\contactPage.js
+Your vision	src\data\spoorthi\contactPage.js
+Zoom	src\pages\tejes\VrPage.jsx
+Zoom level	src\components\spoorthi\SpatialPortal.jsx
+Zoom, then drag to explore. With the image focused, use arrow keys to pan, + / − to zoom, or Home to reset.	src\components\spoorthi\SpatialPortal.jsx

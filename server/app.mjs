@@ -11,6 +11,8 @@ import { publicPricing } from '../src/data/shared/publicPricing.js'
 import { createEnquiryNotifications } from './enquiry-notifications.mjs'
 import { renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
 import { createExperienceStore } from './experience-metrics.mjs'
+import { createBookingNotifications } from './booking-notifications.mjs'
+import { bookingNotice } from '../src/data/shared/leadPipeline.js'
 
 const SESSION_SECONDS = 8 * 60 * 60
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -80,6 +82,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   await mkdir(uploadDirectory, { recursive: true, mode: 0o700 })
   const database = new DatabaseSync(path.join(dataDirectory, 'workspace.sqlite'))
   const enquiryNotifications = createEnquiryNotifications(database, notifications, origin)
+  const bookingNotifications = createBookingNotifications(database, notifications)
   const experience = createExperienceStore(database)
   database.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS workspace (id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL, payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL);')
   if (!database.prepare('SELECT id FROM workspace WHERE id=1').get()) {
@@ -163,7 +166,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
           const limit = enquiryAttempts.get(ip)
           if (limit?.count >= 5) { response.setHeader('Retry-After', String(Math.ceil((limit.until - now) / 1000))); return send(response, 429, { error: 'Too many enquiries. Please try again in a few minutes.' }) }
           if (workspace.enquiries.length >= 1000) return send(response, 503, { error: 'Enquiries are temporarily unavailable. Please try again later.' })
-          const enquiry = { ...draft, id, brand, subject: bookingSlot ? 'Consultation request' : `${projectTypes.find(item => item.value === draft.type).label} project enquiry`, ...(bookingSlot ? { bookingSlot, bookingStatus: 'Requested' } : {}), status: 'New', initials: draft.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase(), createdAt: new Date(now).toISOString(), date: new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(now) }
+          const enquiry = { ...draft, id, brand, subject: bookingSlot ? 'Consultation request' : `${projectTypes.find(item => item.value === draft.type).label} project enquiry`, ...(bookingSlot ? { bookingSlot, bookingStatus: 'Requested', language: body.language === 'te' ? 'te' : 'en' } : {}), status: 'New', leadStage: 'New', initials: draft.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase(), createdAt: new Date(now).toISOString(), date: new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(now) }
           const payload = validateDatabase({ ...workspace, enquiries: [enquiry, ...workspace.enquiries] })
           database.prepare('UPDATE workspace SET payload=?, revision=revision+1 WHERE id=1').run(JSON.stringify(payload))
           enquiryNotifications.enqueue(id, brand)
@@ -206,12 +209,25 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
           return send(response, 200, { ok: true })
         }
         if (pathname === '/api/admin/experience' && request.method === 'GET') return send(response, 200, { metrics: experience.summary() })
+        if (pathname === '/api/admin/booking-delivery' && request.method === 'GET') return send(response, 200, bookingNotifications.summary())
         if (pathname === '/api/admin/database' && request.method === 'GET') return send(response, 200, readWorkspace())
         if (pathname === '/api/admin/database' && request.method === 'PUT') {
           const body = await readJson(request)
           const payload = validateDatabase(body)
-          const result = database.prepare('UPDATE workspace SET payload=?, revision=revision+1 WHERE id=1 AND revision=?').run(JSON.stringify(payload), Number(body.revision))
-          if (!result.changes) return send(response, 409, { error: 'The workspace changed in another session. Reload before editing again.' })
+          database.exec('BEGIN IMMEDIATE')
+          let changed
+          try {
+            const previous = readWorkspace()
+            const result = database.prepare('UPDATE workspace SET payload=?, revision=revision+1 WHERE id=1 AND revision=?').run(JSON.stringify(payload), Number(body.revision))
+            changed = Boolean(result.changes)
+            if (changed) {
+              const byId = new Map(previous.enquiries.map(item => [item.id, item]))
+              for (const enquiry of payload.enquiries) bookingNotifications.enqueue(bookingNotice(byId.get(enquiry.id), enquiry))
+            }
+            database.exec('COMMIT')
+          } catch (error) { database.exec('ROLLBACK'); throw error }
+          if (!changed) return send(response, 409, { error: 'The workspace changed in another session. Reload before editing again.' })
+          void bookingNotifications.flush().catch(() => {})
           return send(response, 200, { ok: true, revision: Number(body.revision) + 1 })
         }
         if (pathname === '/api/admin/upload' && request.method === 'POST') {
@@ -254,5 +270,5 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const server = http.createServer(handler)
   server.requestTimeout = 30_000
   server.headersTimeout = 15_000
-  return { server, handler, close: async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await enquiryNotifications.close(); experience.close(); database.close() } }
+  return { server, handler, close: async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await enquiryNotifications.close(); await bookingNotifications.close(); experience.close(); database.close() } }
 }

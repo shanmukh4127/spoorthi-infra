@@ -1,4 +1,9 @@
-// Interface copy. Project descriptions and other client-authored content remain as entered.
+import { teluguEditorial } from './teluguEditorial.js'
+import { teluguNarrative } from './teluguNarrative.js'
+import { teluguLabels } from './teluguLabels.js'
+import { teluguVisible } from './teluguVisible.js'
+
+// Project descriptions and other client-authored content remain as entered.
 export const telugu = Object.freeze({
   'Home': 'హోమ్', 'Projects': 'ప్రాజెక్టులు', 'Contact': 'సంప్రదించండి', 'Menu': 'మెనూ',
   'Shift to Tejes': 'తేజెస్‌కు వెళ్లండి', 'Shift to Spoorthi': 'స్ఫూర్తికి వెళ్లండి',
@@ -79,6 +84,14 @@ export const telugu = Object.freeze({
   'Please select a project type.': 'ప్రాజెక్ట్ రకాన్ని ఎంచుకోండి.', 'Please tell us a little about your project.': 'మీ ప్రాజెక్ట్ గురించి కొంచెం చెప్పండి.',
 })
 
+const copy = { ...teluguNarrative, ...teluguLabels, ...teluguVisible, ...teluguEditorial, ...telugu }
+const byLowerCase = new Map(Object.entries(copy).map(([key, value]) => [key.toLowerCase(), value]))
+
 export function translateInterface(text, language) {
-  return language === 'te' && typeof text === 'string' ? telugu[text] || text : text
+  if (language !== 'te' || typeof text !== 'string') return text
+  const trimmed = text.trim()
+  const prefix = trimmed.match(/^(\d+\s*\/\s*)(.+)$/)
+  const translated = copy[trimmed] || byLowerCase.get(trimmed.toLowerCase()) ||
+    (prefix && (copy[prefix[2]] || byLowerCase.get(prefix[2].toLowerCase())) ? prefix[1] + (copy[prefix[2]] || byLowerCase.get(prefix[2].toLowerCase())) : null)
+  return translated ? text.replace(trimmed, translated) : text
 }

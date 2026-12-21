@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Media from '../common/Media.jsx'
@@ -26,9 +27,9 @@ function SpoorthiProjectGallery({ label, assets = [] }) {
   } : undefined}>
     <Media key={active.src} src={active.src} alt={active.alt} caption={active.caption} aspect={active.aspect} />
     {multiple && <div className="spoorthi-project-gallery__controls">
-      <button type="button" onClick={() => setSlide(activeIndex - 1)} aria-label={`Previous ${label} image`}><ArrowLeft aria-hidden="true" size={18} /><span>Previous</span></button>
+      <button type="button" onClick={() => setSlide(activeIndex - 1)} aria-label={`Previous ${label} image`}><ArrowLeft aria-hidden="true" size={18} /><span><LocalizedText>{"Previous"}</LocalizedText></span></button>
       <span className="spoorthi-project-gallery__count" aria-live="polite" aria-atomic="true">{String(activeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
-      <button type="button" onClick={() => setSlide(activeIndex + 1)} aria-label={`Next ${label} image`}><span>Next</span><ArrowRight aria-hidden="true" size={18} /></button>
+      <button type="button" onClick={() => setSlide(activeIndex + 1)} aria-label={`Next ${label} image`}><span><LocalizedText>{"Next"}</LocalizedText></span><ArrowRight aria-hidden="true" size={18} /></button>
     </div>}
     {multiple && <div className="spoorthi-project-gallery__thumbs" role="group" aria-label={`${label} image selection`}>
       {slides.map((slide, index) => <button key={`${slide.src}-${index}`} type="button" onClick={() => setSlide(index)} aria-label={`Show ${label} image ${index + 1}`} aria-pressed={index === activeIndex}>{index + 1}</button>)}

@@ -1,0 +1,145 @@
+Founder &amp; leadership	spoorthi/SpoorthiHomePage
+Profile awaiting client approval	spoorthi/SpoorthiHomePage
+Selected projects and design studies, from planning to visualization. Concept images are illustrative and do not represent completed client work.	spoorthi/SpoorthiHomePage
+Loading the project journeys…	spoorthi/SpoorthiHomePage, tejes/TejesHomePage
+your next idea.	spoorthi/SpoorthiHomePage
+intention.	spoorthi/CivilConstructionPage
+Architectural construction concept / Illustrative image	spoorthi/CivilConstructionPage
+The design	spoorthi/CivilConstructionPage
+The structure	spoorthi/CivilConstructionPage
+The space	spoorthi/CivilConstructionPage
+A connected process	spoorthi/CivilConstructionPage
+Spoorthi Infra / Design &amp; visualization	spoorthi/Design3DPage
+Design / 3D	spoorthi/Design3DPage
+shaped	spoorthi/Design3DPage
+into	spoorthi/Design3DPage
+spaces.	spoorthi/Design3DPage
+Concept studies	spoorthi/Design3DPage
+Illustrative drawings and an AI-generated render show the design process. These are not construction drawings or completed client work.	spoorthi/Design3DPage
+From lines → to space	spoorthi/Design3DPage
+One idea. Three perspectives.	spoorthi/Design3DPage
+Read layout, circulation, and the relationships between spaces.	spoorthi/Design3DPage
+Explore volume, proportion, and how individual planes meet.	spoorthi/Design3DPage
+Bring form, material, and light into a shared view.	spoorthi/Design3DPage
+AI-generated concept	spoorthi/Design3DPage
+Independent concept studies / The drawings and render illustrate different approaches.	spoorthi/Design3DPage
+See the possibilities.	spoorthi/Design3DPage
+AI-generated architectural concept	spoorthi/Design3DPage
+Every layer adds understanding.	spoorthi/Design3DPage
+Layout	spoorthi/Design3DPage
+Circulation	spoorthi/Design3DPage
+Proportion	spoorthi/Design3DPage
+Volume	spoorthi/Design3DPage
+Structure	spoorthi/Design3DPage
+Spatial relationships	spoorthi/Design3DPage
+Material	spoorthi/Design3DPage
+Surface	spoorthi/Design3DPage
+Light	spoorthi/Design3DPage
+Atmosphere	spoorthi/Design3DPage
+Communicate	spoorthi/Design3DPage
+Refine	spoorthi/Design3DPage
+Understand	spoorthi/Design3DPage
+Your project brief determines the drawings, models and visualizations needed.	spoorthi/Design3DPage
+Facade &amp; material detail / AI-generated concept	spoorthi/Design3DPage
+Connect the plan, the form and the experience of the space. Bring your reference images, site requirements and priorities, and begin a conversation about the direction of your project.	spoorthi/Design3DPage
+Line / Plan / Form / Space / Experience	spoorthi/Design3DPage
+Explore VR experience	spoorthi/Design3DPage
+Discuss a project	spoorthi/Design3DPage, spoorthi/VrPage
+Spoorthi Infra / Spatial experience	spoorthi/VrPage
+A new perspective.	spoorthi/VrPage
+Look closer at the spaces you imagine. Explore an interior concept, from its materials to its connection with the outdoors.	spoorthi/VrPage
+Explore an interior concept	spoorthi/VrPage
+Zoom, then drag to explore. With the image focused, use arrow keys to pan, + / − to zoom, or Home to reset.	spoorthi/VrPage
+shapes the space.	spoorthi/VrPage
+The whole picture	spoorthi/VrPage
+Living &amp; proportion	spoorthi/VrPage
+Material &amp; texture	spoorthi/VrPage
+Light &amp; landscape	spoorthi/VrPage
+AI-generated interior concept / Interactive image study	spoorthi/VrPage
+Browser image exploration. A project-specific 360° or headset tour requires a prepared model.	spoorthi/VrPage
+AI-generated interior study / Not a real project	spoorthi/VrPage
+See it before you build it.	spoorthi/VrPage
+Consider the relationships.	spoorthi/VrPage
+Read the proportions.	spoorthi/VrPage
+Refine the design together.	spoorthi/VrPage
+From design to immersion	spoorthi/VrPage
+Design	spoorthi/VrPage, spoorthi/ContactPage
+Ideas take shape through plans and spatial relationships.	spoorthi/VrPage
+Model	spoorthi/VrPage
+Volume and proportion give the design a spatial form.	spoorthi/VrPage
+Immersion	spoorthi/VrPage
+A spatial perspective helps communicate the intended experience.	spoorthi/VrPage
+Concept studies show the process. Project-specific immersive presentations begin with coordinated drawings and a prepared spatial model.	spoorthi/VrPage
+Your space. A clearer picture.	spoorthi/VrPage
+Explore Design / 3D	spoorthi/VrPage
+Loading project collection	spoorthi/ProjectsPage
+Contact / Spoorthi Infra	spoorthi/ContactPage
+Construction · Infrastructure · Design	spoorthi/ContactPage
+Tell us about your next project.	spoorthi/ContactPage
+aarambh634@gmail.com	spoorthi/ContactPage
+Optional. An early approximation is enough.	spoorthi/ContactPage
+Spoorthi Infra	spoorthi/ContactPage
+Before we begin	spoorthi/ContactPage
+A few details make a better beginning.	spoorthi/ContactPage
+Your vision	spoorthi/ContactPage
+Your starting point	spoorthi/ContactPage
+Your priorities	spoorthi/ContactPage
+Put a few key details together before your project conversation. Add your plan to the enquiry above when you are ready.	spoorthi/ContactPage
+Your next step	spoorthi/ContactPage
+A clear brief is a strong beginning.	spoorthi/ContactPage
+Choose the type of space, the support you need, and its approximate size.	spoorthi/ContactPage
+Let’s make a beginning	spoorthi/ContactPage
+Give your next space a clear starting point.	spoorthi/ContactPage
+Tejes Interiors	tejes/TejesHomePage, tejes/ProjectsPage
+Selected design studies. Follow each space from its planning idea to a three-dimensional view and the final imagined atmosphere.	tejes/TejesHomePage
+like you.	tejes/TejesHomePage, tejes/ContactPage
+Tejes Interiors · Interior design &amp; spatial storytelling	tejes/TejesHomePage
+Tejes Interiors / Design &amp; 3D	tejes/Design3DPage
+See your ideas take shape.	tejes/Design3DPage
+Explore the spatial concept	tejes/Design3DPage
+AI-generated interior concept / Illustrative study	tejes/Design3DPage, tejes/VrPage
+From a floor plan to a shared picture.	tejes/Design3DPage
+Use each view to answer a different question about the space. The drawings and visualizations needed are agreed around your project brief.	tejes/Design3DPage
+Tell us about the interior you have in mind and what you would like it to do for you.	tejes/Design3DPage
+This browser image explorer uses an AI-generated concept. A project-specific 360° or headset tour requires a prepared spatial model.	tejes/VrPage
+Living	tejes/VrPage
+Materials	tejes/VrPage
+Space	tejes/VrPage
+Zoom	tejes/VrPage
+One interior. A connected composition.	tejes/VrPage
+A framed doorway opens onto a bright living area. Consider how the floor, ceiling and garden view draw the individual elements together.	tejes/VrPage
+Our projects	tejes/ProjectsPage
+Spaces shaped around people.	tejes/ProjectsPage
+A collection of interior spaces thoughtfully developed around comfort, functionality, character and the way people live.	tejes/ProjectsPage
+Loading saved project collection…	tejes/ProjectsPage
+More spaces. More stories.	tejes/ProjectsPage
+Illustrative design studies · Project photography and records to be confirmed	tejes/ProjectsPage
+Let’s create something	tejes/ProjectsPage
+Your space deserves its own story.	tejes/ProjectsPage
+Have a space in mind? Let’s explore what it could become.	tejes/ProjectsPage
+Ideas to	tejes/ContactPage
+real spaces	tejes/ContactPage
+Your Space	tejes/ContactPage
+Our Priority	tejes/ContactPage
+A new space, a fresh perspective, or an idea taking shape. Tell us what you have in mind.	tejes/ContactPage
+WhatsApp	tejes/ContactPage
+information	tejes/ContactPage
+Call us	tejes/ContactPage
+Phone number to be confirmed	tejes/ContactPage
+Email us	tejes/ContactPage
+Email address to be confirmed	tejes/ContactPage
+Visit our studio	tejes/ContactPage
+Studio address to be confirmed	tejes/ContactPage
+Studio hours	tejes/ContactPage
+Business hours to be confirmed	tejes/ContactPage
+Confirmed social profiles will be added here.	tejes/ContactPage
+Spaces	tejes/ContactPage
+that feel	tejes/ContactPage
+design studio	tejes/ContactPage
+Studio address awaiting confirmation.	tejes/ContactPage
+Visiting hours will be shared once confirmed.	tejes/ContactPage
+Location details are awaiting confirmation.	tejes/ContactPage
+Let’s create	tejes/ContactPage
+beautiful spaces	tejes/ContactPage
+together	tejes/ContactPage
+towards a home that feels like you.	tejes/ContactPage

@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useRef, useState } from 'react'
 import { Move, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 
@@ -73,7 +74,7 @@ function SpatialPortal({ content }) {
 
   return (
     <figure className="spatial-explorer" aria-label={content.title}>
-      <div className="spatial-explorer__header"><span className="type-label">Interactive concept / 01</span><span><Move size={14} aria-hidden="true" /> Select a detail. Take a closer look.</span></div>
+      <div className="spatial-explorer__header"><span className="type-label"><LocalizedText>{"Interactive concept / 01"}</LocalizedText></span><span><Move size={14} aria-hidden="true" /><LocalizedText>{" Select a detail. Take a closer look."}</LocalizedText></span></div>
       <div className="spatial-explorer__layout">
         <div className="spatial-explorer__canvas">
           <div
@@ -101,21 +102,21 @@ function SpatialPortal({ content }) {
                 aria-pressed={point.id === activeId}
               >{index + 1}</button>)}
             </div>
-            <span className="spatial-explorer__badge">Concept interior</span>
+            <span className="spatial-explorer__badge"><LocalizedText>{"Concept interior"}</LocalizedText></span>
           </div>
           <div className="spatial-explorer__controls" role="group" aria-label="Image navigation">
             <button type="button" aria-label="Zoom out" onClick={() => changeZoom(view.zoom - .25)} disabled={view.zoom === 1}><ZoomOut size={18} aria-hidden="true" /></button>
-            <label className="spatial-explorer__zoom"><span className="sr-only">Zoom level</span><input type="range" min="1" max="2.5" step=".05" value={view.zoom} aria-valuetext={`${Math.round(view.zoom * 100)}% magnification`} onChange={event => changeZoom(Number(event.target.value))} /><output>{Math.round(view.zoom * 100)}%</output></label>
+            <label className="spatial-explorer__zoom"><span className="sr-only"><LocalizedText>{"Zoom level"}</LocalizedText></span><input type="range" min="1" max="2.5" step=".05" value={view.zoom} aria-valuetext={`${Math.round(view.zoom * 100)}% magnification`} onChange={event => changeZoom(Number(event.target.value))} /><output>{Math.round(view.zoom * 100)}%</output></label>
             <button type="button" aria-label="Zoom in" onClick={() => changeZoom(view.zoom + .25)} disabled={view.zoom === 2.5}><ZoomIn size={18} aria-hidden="true" /></button>
-            <button type="button" className="spatial-explorer__reset" aria-label="Reset view" onClick={resetView}><RotateCcw size={16} aria-hidden="true" /><span>Reset view</span></button>
+            <button type="button" className="spatial-explorer__reset" aria-label="Reset view" onClick={resetView}><RotateCcw size={16} aria-hidden="true" /><span><LocalizedText>{"Reset view"}</LocalizedText></span></button>
           </div>
-          <p id="spatial-explorer-instructions" className="spatial-explorer__instructions">Zoom, then drag to explore. With the image focused, use arrow keys to pan, + / − to zoom, or Home to reset.</p>
+          <p id="spatial-explorer-instructions" className="spatial-explorer__instructions"><LocalizedText>{"Zoom, then drag to explore. With the image focused, use arrow keys to pan, + / − to zoom, or Home to reset."}</LocalizedText></p>
         </div>
         <div className="spatial-explorer__panel">
-          <p className="type-label">A different way to see</p>
-          <h3>Every detail<br />shapes the space.</h3>
-          <nav className="spatial-explorer__viewpoints" aria-label="Interior perspectives">{viewpoints.map((point, index) => <button type="button" key={point.id} aria-pressed={point.id === activeId} onClick={() => selectViewpoint(point)}><span>0{index + 1}</span>{point.title}<span aria-hidden="true">↗</span></button>)}</nav>
-          <div className="spatial-explorer__detail" aria-live="polite" aria-atomic="true"><span className="type-label">{activeViewpoint.label}</span><p>{activeViewpoint.description}</p></div>
+          <p className="type-label"><LocalizedText>{"A different way to see"}</LocalizedText></p>
+          <h3><LocalizedText>{"Every detail"}</LocalizedText><br /><LocalizedText>{"shapes the space."}</LocalizedText></h3>
+          <nav className="spatial-explorer__viewpoints" aria-label="Interior perspectives">{viewpoints.map((point, index) => <button type="button" key={point.id} aria-pressed={point.id === activeId} onClick={() => selectViewpoint(point)}><span>0{index + 1}</span><LocalizedText>{point.title}</LocalizedText><span aria-hidden="true">↗</span></button>)}</nav>
+          <div className="spatial-explorer__detail" aria-live="polite" aria-atomic="true"><span className="type-label"><LocalizedText>{activeViewpoint.label}</LocalizedText></span><p><LocalizedText>{activeViewpoint.description}</LocalizedText></p></div>
         </div>
       </div>
       <figcaption><span>{content.caption}</span><span>{content.note}</span></figcaption>

@@ -1,3 +1,4 @@
+import LocalizedText from '../../components/common/LocalizedText.jsx'
 import { ArrowUpRight } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -51,7 +52,7 @@ function ProjectDetailPage() {
     return { ...original, ...detail, number: original?.number ?? detail.number, nextProjectId: original?.nextProjectId ?? null }
   }, [publicProjects, projectId])
   if (status !== 'ready') return <SectionWrapper><PageContainer>{status === 'loading' ? <LoadingState label="Loading project study" /> : <ErrorState title="Project service unavailable" onRetry={() => window.location.reload()} />}</PageContainer></SectionWrapper>
-  if (!project) return <SectionWrapper className="spoorthi-project-detail spoorthi-project-detail--not-found"><PageContainer><SectionHeading as="h1" eyebrow="Spoorthi Infra / Projects" title="This study could not be found." description="Explore the concept collection to find an available study." /><TextLink to={routePaths.spoorthi.projects} variant="arrow">Back to the collection</TextLink></PageContainer></SectionWrapper>
+  if (!project) return <SectionWrapper className="spoorthi-project-detail spoorthi-project-detail--not-found"><PageContainer><SectionHeading as="h1" eyebrow="Spoorthi Infra / Projects" title="This study could not be found." description="Explore the concept collection to find an available study." /><TextLink to={routePaths.spoorthi.projects} variant="arrow"><LocalizedText>{"Back to the collection"}</LocalizedText></TextLink></PageContainer></SectionWrapper>
 
   const story = createProjectStory(project)
   const nextRecord = publicProjects.find(item => item.id === project.nextProjectId && item.brand === 'Spoorthi Infra')
@@ -61,7 +62,7 @@ function ProjectDetailPage() {
     <div className="spoorthi-project-detail">
       <SectionWrapper className="spoorthi-project-detail__opening">
         <PageContainer>
-          <TextLink to={routePaths.spoorthi.projects} className="spoorthi-project-detail__back">← All projects</TextLink>
+          <TextLink to={routePaths.spoorthi.projects} className="spoorthi-project-detail__back"><LocalizedText>{"← All projects"}</LocalizedText></TextLink>
           <div className="spoorthi-project-detail__opening-grid">
             <div>
               <p className="type-label">{project.isConcept ? 'Concept study' : 'Project'} {project.number} / {project.category}</p>
@@ -70,19 +71,19 @@ function ProjectDetailPage() {
             <div className="spoorthi-project-detail__opening-copy">
               <p className="type-body-large">{project.description}</p>
               <dl className="spoorthi-project-detail__metadata">
-                <div><dt>Focus</dt><dd>{project.type}</dd></div>
-                {project.serviceNeeded && <div><dt>Service needed</dt><dd>{project.serviceNeeded}</dd></div>}
-                {project.area && <div><dt>Approx. area</dt><dd>{project.area} sq.ft</dd></div>}
-                {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
-                <div><dt>Collection</dt><dd>{project.isConcept ? 'Illustrative concepts' : 'Spoorthi projects'}</dd></div>
-              </dl><Link className="project-contact-cta" to={routePaths.spoorthi.contact}>Discuss this project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <div><dt><LocalizedText>{"Focus"}</LocalizedText></dt><dd>{project.type}</dd></div>
+                {project.serviceNeeded && <div><dt><LocalizedText>{"Service needed"}</LocalizedText></dt><dd>{project.serviceNeeded}</dd></div>}
+                {project.area && <div><dt><LocalizedText>{"Approx. area"}</LocalizedText></dt><dd>{project.area} sq.ft</dd></div>}
+                {project.location && <div><dt><LocalizedText>{"Location"}</LocalizedText></dt><dd>{project.location}</dd></div>}
+                <div><dt><LocalizedText>{"Collection"}</LocalizedText></dt><dd>{project.isConcept ? 'Illustrative concepts' : 'Spoorthi projects'}</dd></div>
+              </dl><Link className="project-contact-cta" to={routePaths.spoorthi.contact}><LocalizedText>{"Discuss this project "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></Link>
             </div>
           </div>
           {project.heroImage.src && <Media className="spoorthi-project-detail__hero" src={project.heroImage.src} alt={project.heroImage.alt} aspect="wide" loading="eager" caption={project.isConcept ? 'Illustrative concept imagery. This study is not a completed client project.' : 'Project image supplied through the workspace.'} />}
           <nav className="spoorthi-project-detail__index" aria-label="Study sections">
-            <a href="#study-overview"><span>01</span> The idea</a>
-            <a href="#study-gallery"><span>02</span> Visual exploration</a>
-            <a href="#study-conversation"><span>03</span> Your project</a>
+            <a href="#study-overview"><span>01</span><LocalizedText>{" The idea"}</LocalizedText></a>
+            <a href="#study-gallery"><span>02</span><LocalizedText>{" Visual exploration"}</LocalizedText></a>
+            <a href="#study-conversation"><span>03</span><LocalizedText>{" Your project"}</LocalizedText></a>
           </nav>
         </PageContainer>
       </SectionWrapper>
@@ -90,7 +91,7 @@ function ProjectDetailPage() {
       <SectionWrapper id="study-overview" className="spoorthi-project-detail__overview">
         <PageContainer>
           <div className="spoorthi-project-detail__overview-grid">
-            <div><p className="type-label">01 / The idea</p><h2>Thoughtful choices.<br />A clear direction.</h2></div>
+            <div><p className="type-label"><LocalizedText>{"01 / The idea"}</LocalizedText></p><h2><LocalizedText>{"Thoughtful choices."}</LocalizedText><br /><LocalizedText>{"A clear direction."}</LocalizedText></h2></div>
             <div className="spoorthi-project-detail__overview-copy"><p>{project.overview}</p><TextLink variant="arrow" to={project.relatedService.path}>{project.relatedService.label}</TextLink></div>
           </div>
           <ol className="spoorthi-project-detail__principles">
@@ -100,16 +101,16 @@ function ProjectDetailPage() {
       </SectionWrapper>
 
       <section id="study-gallery" className="tfp spoorthi-featured-projects spoorthi-project-detail__story" aria-labelledby="project-story-title">
-        <header className="spoorthi-project-detail__story-heading"><p className="tfp-kicker">02 / Project journey</p><h2 id="project-story-title">From plan to perspective.</h2><p>Follow {project.title} through its 2D drawing, 3D view and final image.</p></header>
+        <header className="spoorthi-project-detail__story-heading"><p className="tfp-kicker"><LocalizedText>{"02 / Project journey"}</LocalizedText></p><h2 id="project-story-title"><LocalizedText>{"From plan to perspective."}</LocalizedText></h2><p><LocalizedText>{"Follow "}</LocalizedText>{project.title}<LocalizedText>{" through its 2D drawing, 3D view and final image."}</LocalizedText></p></header>
         <ProjectScrollStory key={project.id} {...story} index={0} total={1} />
       </section>
 
-      {project.vrArUrl && <SectionWrapper className="spoorthi-project-detail__contact"><PageContainer><div><p className="type-label">Interactive media</p><h2>Step inside the project.</h2><p>Open the connected VR or AR experience to explore the space beyond the still images.</p></div><a className="td-text-link" href={project.vrArUrl} target="_blank" rel="noreferrer">Open VR / AR experience <ArrowUpRight size={16} aria-hidden="true" /></a></PageContainer></SectionWrapper>}
+      {project.vrArUrl && <SectionWrapper className="spoorthi-project-detail__contact"><PageContainer><div><p className="type-label"><LocalizedText>{"Interactive media"}</LocalizedText></p><h2><LocalizedText>{"Step inside the project."}</LocalizedText></h2><p><LocalizedText>{"Open the connected VR or AR experience to explore the space beyond the still images."}</LocalizedText></p></div><a className="td-text-link" href={project.vrArUrl} target="_blank" rel="noreferrer"><LocalizedText>{"Open VR / AR experience "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></a></PageContainer></SectionWrapper>}
 
       <SectionWrapper id="study-conversation" className="spoorthi-project-detail__contact">
         <PageContainer>
-          <div><p className="type-label">03 / Your project</p><h2>What could your space become?</h2><p>Share your brief, your site, or the idea you have in mind. Let’s explore the next step together.</p></div>
-          <TextLink to={routePaths.spoorthi.contact} variant="arrow">Discuss your project</TextLink>
+          <div><p className="type-label"><LocalizedText>{"03 / Your project"}</LocalizedText></p><h2><LocalizedText>{"What could your space become?"}</LocalizedText></h2><p><LocalizedText>{"Share your brief, your site, or the idea you have in mind. Let’s explore the next step together."}</LocalizedText></p></div>
+          <TextLink to={routePaths.spoorthi.contact} variant="arrow"><LocalizedText>{"Discuss your project"}</LocalizedText></TextLink>
         </PageContainer>
       </SectionWrapper>
 
@@ -117,7 +118,7 @@ function ProjectDetailPage() {
         <PageContainer>
           <Link className="spoorthi-project-detail__next-link" to={routePaths.spoorthi.projectDetail(nextProject.id)}>
             <Media src={nextProject.coverImage} alt="" decorative aspect="wide" />
-            <div><p className="type-label">Next concept study / {nextProject.number}</p><h2>{nextProject.title}</h2><p>{nextProject.category}</p><span className="spoorthi-project-detail__next-label">Explore the study <ArrowUpRight aria-hidden="true" size={18} /></span></div>
+            <div><p className="type-label"><LocalizedText>{"Next concept study / "}</LocalizedText>{nextProject.number}</p><h2>{nextProject.title}</h2><p>{nextProject.category}</p><span className="spoorthi-project-detail__next-label"><LocalizedText>{"Explore the study "}</LocalizedText><ArrowUpRight aria-hidden="true" size={18} /></span></div>
           </Link>
         </PageContainer>
       </SectionWrapper>}

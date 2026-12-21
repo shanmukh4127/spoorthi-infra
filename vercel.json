@@ -4,8 +4,25 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/spoorthi/:path*", "destination": "/index.html" },
-    { "source": "/tejes/:path*", "destination": "/index.html" },
-    { "source": "/admin/:path*", "destination": "/index.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://spoorthi-infra.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://spoorthi-infra.onrender.com/uploads/:path*"
+    },
+    {
+      "source": "/spoorthi/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tejes/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { Media, TextLink } from '../common/index.js'
 
 function ProjectPreview({ project, projectRoute, featured = false }) {
@@ -17,7 +18,7 @@ function ProjectPreview({ project, projectRoute, featured = false }) {
           </p>
         )}
         {description && <p className="project-preview__description type-body">{description}</p>}
-        {projectRoute && <TextLink to={projectRoute} variant="arrow">View Projects</TextLink>}
+        {projectRoute && <TextLink to={projectRoute} variant="arrow"><LocalizedText>{"View Projects"}</LocalizedText></TextLink>}
       </div>
     </article>
   )

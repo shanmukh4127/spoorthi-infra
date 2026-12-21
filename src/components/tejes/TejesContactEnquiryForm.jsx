@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useRef, useState } from 'react'
 import { ArrowRight, Download, LockKeyhole } from 'lucide-react'
 import FormField from '../common/FormField.jsx'
@@ -64,7 +65,7 @@ export default function TejesContactEnquiryForm() {
   return <form id="contact-enquiry" className="tc-form" noValidate onSubmit={submit} aria-labelledby="contact-form-title" aria-describedby="contact-submission-note">
     <p className="tc-label">{t('Get in touch')}</p>
     <h2 id="contact-form-title">{t('Tell us about your project')}</h2>
-    <p className="tc-form-intro">A new space, a fresh perspective, or an idea taking shape. Tell us what you have in mind.</p>
+    <p className="tc-form-intro"><LocalizedText>{"A new space, a fresh perspective, or an idea taking shape. Tell us what you have in mind."}</LocalizedText></p>
     <div className="tc-form-fields">
       <FormField id="tc-name" name="name" label="Full name" required autoComplete="name" placeholder="Your name" maxLength={120} value={draft.name} onChange={update('name')} error={errors.name} />
       <FormField id="tc-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile or +country code" maxLength={30} required={draft.contactMethod !== 'Email'} value={draft.phone} onChange={update('phone')} error={errors.phone} />

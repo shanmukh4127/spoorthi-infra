@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { PageContainer, SectionWrapper } from '../layout/index.js'
 import SectionHeading from '../content/SectionHeading.jsx'
 import TextLink from '../common/TextLink.jsx'
@@ -12,7 +13,7 @@ function Design3DSection({ eyebrow, title, description, supporting, cta, brandVa
           <div className="three-d-section__copy">
             <SectionHeading eyebrow={eyebrow} title={title} description={description} />
             {supporting && <p className="three-d-section__supporting type-label">{supporting}</p>}
-            {cta && <TextLink to={cta.path} variant="arrow" className="three-d-section__link">{cta.label}</TextLink>}
+            {cta && <TextLink to={cta.path} variant="arrow" className="three-d-section__link"><LocalizedText>{cta.label}</LocalizedText></TextLink>}
             {children}
           </div>
         </div>

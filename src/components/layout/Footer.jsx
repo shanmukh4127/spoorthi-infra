@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { NavLink, useLocation } from 'react-router-dom'
 import PageContainer from './PageContainer.jsx'
 import BrandIdentity from './BrandIdentity.jsx'
@@ -12,11 +13,11 @@ function Footer({ brand, navigation = [], config }) {
 
   if (brand.id === 'spoorthi') return <footer className="spoorthi-footer"><PageContainer>
     <div className="spoorthi-footer__grid">
-      <div className="spoorthi-footer__about"><NavLink to={brand.routeBase} aria-label="Spoorthi Infra home">{cinematicHome ? <img className="spoorthi-footer__official-logo" src="/assets/spoorthi/brand/official-logo-600.webp" alt="Spoorthi Infra" width="600" height="243" loading="lazy" /> : <BrandIdentity brand={brand} />}</NavLink><p>Thoughtful architecture.<br />Purposeful construction.<br />Spaces for what comes next.</p></div>
-      <nav aria-label="Spoorthi Infra footer navigation"><h2>Explore Spoorthi</h2>{exploreLinks.map(item => <NavLink key={item.path} to={item.path} end={item.end}>{item.label}</NavLink>)}</nav>
-      <div className="spoorthi-footer__contact"><h2>Let’s start a conversation</h2><p>Your next great space starts with an idea.</p>{contactPlaceholder.email && <a className="spoorthi-footer__email" href={`mailto:${contactPlaceholder.email}`}>{contactPlaceholder.email}</a>}<br /><NavLink className="spoorthi-footer__project" to={primaryCta.path}>Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></NavLink></div>
+      <div className="spoorthi-footer__about"><NavLink to={brand.routeBase} aria-label="Spoorthi Infra home">{cinematicHome ? <img className="spoorthi-footer__official-logo" src="/assets/spoorthi/brand/official-logo-600.webp" alt="Spoorthi Infra" width="600" height="243" loading="lazy" /> : <BrandIdentity brand={brand} />}</NavLink><p><LocalizedText>{"Thoughtful architecture."}</LocalizedText><br /><LocalizedText>{"Purposeful construction."}</LocalizedText><br /><LocalizedText>{"Spaces for what comes next."}</LocalizedText></p></div>
+      <nav aria-label="Spoorthi Infra footer navigation"><h2><LocalizedText>{"Explore Spoorthi"}</LocalizedText></h2>{exploreLinks.map(item => <NavLink key={item.path} to={item.path} end={item.end}><LocalizedText>{item.label}</LocalizedText></NavLink>)}</nav>
+      <div className="spoorthi-footer__contact"><h2><LocalizedText>{"Let’s start a conversation"}</LocalizedText></h2><p><LocalizedText>{"Your next great space starts with an idea."}</LocalizedText></p>{contactPlaceholder.email && <a className="spoorthi-footer__email" href={`mailto:${contactPlaceholder.email}`}>{contactPlaceholder.email}</a>}<br /><NavLink className="spoorthi-footer__project" to={primaryCta.path}><LocalizedText>{"Discuss your project "}</LocalizedText><ArrowUpRight size={15} aria-hidden="true" /></NavLink></div>
     </div>
-    <div className="spoorthi-footer__bottom"><span>© {new Date().getFullYear()} Spoorthi Infra. All rights reserved.</span><NavLink to="/tejes">Discover Tejes Interiors <ArrowUpRight size={12} aria-hidden="true" /></NavLink><a href="#main-content">Back to top <ArrowUp size={12} aria-hidden="true" /></a></div>
+    <div className="spoorthi-footer__bottom"><span>© {new Date().getFullYear()}<LocalizedText>{" Spoorthi Infra. All rights reserved."}</LocalizedText></span><NavLink to="/tejes"><LocalizedText>{"Discover Tejes Interiors "}</LocalizedText><ArrowUpRight size={12} aria-hidden="true" /></NavLink><a href="#main-content"><LocalizedText>{"Back to top "}</LocalizedText><ArrowUp size={12} aria-hidden="true" /></a></div>
   </PageContainer></footer>
 
   return (
@@ -27,17 +28,17 @@ function Footer({ brand, navigation = [], config }) {
             <p className="type-label">{brand.name}</p>
             <p className="type-body-large">{config.contactLabel}</p>
           </div>
-          {primaryCta && <NavLink className="ui-button ui-button--secondary" to={primaryCta.path}>{primaryCta.label}</NavLink>}
+          {primaryCta && <NavLink className="ui-button ui-button--secondary" to={primaryCta.path}><LocalizedText>{primaryCta.label}</LocalizedText></NavLink>}
         </div>
         <div className="brand-footer__grid">
           <nav aria-label={`${brand.name} footer navigation`}>
-            <p className="type-label">Explore</p>
-            {exploreLinks.map((item) => <NavLink key={item.path} end={item.end} to={item.path}>{item.label}</NavLink>)}
+            <p className="type-label"><LocalizedText>{"Explore"}</LocalizedText></p>
+            {exploreLinks.map((item) => <NavLink key={item.path} end={item.end} to={item.path}><LocalizedText>{item.label}</LocalizedText></NavLink>)}
           </nav>
           <nav aria-label={`${brand.name} contact navigation`}>
-            <p className="type-label">Contact</p>
-            {primaryCta && <NavLink to={primaryCta.path}>{primaryCta.label}</NavLink>}
-            {config.socialLinks?.filter((item) => item.href).map((item) => <a key={item.href} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>)}
+            <p className="type-label"><LocalizedText>{"Contact"}</LocalizedText></p>
+            {primaryCta && <NavLink to={primaryCta.path}><LocalizedText>{primaryCta.label}</LocalizedText></NavLink>}
+            {config.socialLinks?.filter((item) => item.href).map((item) => <a key={item.href} href={item.href} target="_blank" rel="noreferrer"><LocalizedText>{item.label}</LocalizedText></a>)}
           </nav>
         </div>
         <div className="brand-footer__bottom">

@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import Media from '../common/Media.jsx'
 
 function CivilConstructionVisual({ media }) {
@@ -6,7 +7,7 @@ function CivilConstructionVisual({ media }) {
   return (
     <figure className="civil-study">
       <div className="civil-study__frame">
-        <div className="civil-study__annotation type-label" aria-hidden="true"><span>Form / Spatial study</span><span>Not to scale</span></div>
+        <div className="civil-study__annotation type-label" aria-hidden="true"><span><LocalizedText>{"Form / Spatial study"}</LocalizedText></span><span><LocalizedText>{"Not to scale"}</LocalizedText></span></div>
         <svg className="civil-study__drawing" viewBox="0 0 720 560" fill="none" aria-hidden="true" focusable="false">
           <g className="civil-study__guides">
             <path d="M60 430 370 540 670 365M60 280 370 390 670 215M60 130 370 240 670 65M110 100V465M270 155V520M450 190V495M610 95V400" />
@@ -26,7 +27,7 @@ function CivilConstructionVisual({ media }) {
             <path d="M395 310h70l55 45h65" />
           </g>
         </svg>
-        <p className="civil-study__footnote type-label" aria-hidden="true">Plan <span>→</span> Form <span>→</span> Built intent</p>
+        <p className="civil-study__footnote type-label" aria-hidden="true"><LocalizedText>{"Plan "}</LocalizedText><span>→</span><LocalizedText>{" Form "}</LocalizedText><span>→</span><LocalizedText>{" Built intent"}</LocalizedText></p>
       </div>
       <figcaption>{media.caption}</figcaption>
     </figure>

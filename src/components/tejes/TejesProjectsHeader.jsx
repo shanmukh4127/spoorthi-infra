@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
@@ -20,15 +21,14 @@ export default function TejesProjectsHeader() {
   }, [open])
   return <header className="tp-header">
     <Link to={routePaths.tejes.home} aria-label="Tejes Interiors home"><img className="tp-logo" src="/assets/tejes/brand/wordmark.svg" width="140" height="60" alt="Tejes Interiors" /></Link>
-    <span className="tp-page-indicator">Projects</span>
+    <span className="tp-page-indicator"><LocalizedText>{"Projects"}</LocalizedText></span>
     <div className="tp-menu" ref={container} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-      <button ref={trigger} type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="tejes-projects-menu" onClick={() => setOpen(value => !value)}>
-        Menu <span>{open ? <X size={16} /> : <Menu size={16} />}</span>
+      <button ref={trigger} type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="tejes-projects-menu" onClick={() => setOpen(value => !value)}><LocalizedText>{"Menu "}</LocalizedText><span>{open ? <X size={16} /> : <Menu size={16} />}</span>
       </button>
       <nav id="tejes-projects-menu" aria-label="Projects navigation" hidden={!open}>
         {archive.navigation.map(item => item.path.startsWith('#')
-          ? <a key={item.title} href={item.path} onClick={() => setOpen(false)}>{item.title}</a>
-          : <Link key={item.title} to={item.path} onClick={() => setOpen(false)}>{item.title}</Link>)}
+          ? <a key={item.title} href={item.path} onClick={() => setOpen(false)}><LocalizedText>{item.title}</LocalizedText></a>
+          : <Link key={item.title} to={item.path} onClick={() => setOpen(false)}><LocalizedText>{item.title}</LocalizedText></Link>)}
       </nav>
     </div>
   </header>

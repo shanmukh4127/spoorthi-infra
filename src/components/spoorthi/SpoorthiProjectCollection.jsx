@@ -1,3 +1,4 @@
+import LocalizedText from '../common/LocalizedText.jsx'
 import { useState } from 'react'
 import { PageContainer, SectionWrapper } from '../layout/index.js'
 import EmptyState from '../states/EmptyState.jsx'
@@ -24,10 +25,10 @@ function SpoorthiProjectCollection({ projects = [], approvedIds = [], presentati
       <PageContainer>
         <header className="spoorthi-project-collection__heading">
           <div>
-            <p className="type-label">{content.label}</p>
-            <h2>{content.title}</h2>
+            <p className="type-label"><LocalizedText>{content.label}</LocalizedText></p>
+            <h2><LocalizedText>{content.title}</LocalizedText></h2>
           </div>
-          <p>{content.description}</p>
+          <p><LocalizedText>{content.description}</LocalizedText></p>
         </header>
         {published.length > 0 && <div className="spoorthi-project-collection__toolbar">
           <div className="spoorthi-project-collection__filters" role="group" aria-label="Filter projects by category">

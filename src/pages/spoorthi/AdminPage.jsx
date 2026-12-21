@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BarChart3, Bell, BriefcaseBusiness, CheckCircle2, ChevronRight, CirclePlus, ClipboardList, Edit3, LayoutDashboard, Mail, MoreHorizontal, PanelsTopLeft, Search, Settings2, Trash2, UsersRound } from 'lucide-react'
+import { Bell, BriefcaseBusiness, CheckCircle2, ChevronRight, CirclePlus, ClipboardList, Edit3, LayoutDashboard, Mail, MoreHorizontal, PanelsTopLeft, Search, Settings2, Trash2, UsersRound, CalendarDays } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageContainer } from '../../components/layout/index.js'
 import useAdminSession from '../../data/useAdminSession.js'
@@ -10,6 +10,8 @@ import AdminEnquiryInbox from '../../components/spoorthi/AdminEnquiryInbox.jsx'
 import AdminWorkspaceFeatures from '../../components/spoorthi/AdminWorkspaceFeatures.jsx'
 import AdminPricingSettings from '../../components/spoorthi/AdminPricingSettings.jsx'
 import AdminExperienceSettings from '../../components/spoorthi/AdminExperienceSettings.jsx'
+import AdminPipelineOverview from '../../components/spoorthi/AdminPipelineOverview.jsx'
+import { leadStageUpdate, pipelineSummary } from '../../data/shared/leadPipeline.js'
 import '../../styles/admin-feature-settings.css'
 import { newEnquiries, workspaceNotifications } from '../../data/adminNotifications.js'
 import '../../styles/spoorthi-admin.css'
@@ -253,7 +255,10 @@ function AdminPage() {
   }
   function toggleProjectStatus(id) { setProjectItems(projectItems.map((project) => project.id === id ? { ...project, status: (project.status || 'Published') === 'Published' ? 'Draft' : 'Published' } : project)) }
   function toggleService(name) { setServiceItems(serviceItems.map((service) => service.name === name ? { ...service, status: service.status === 'Published' ? 'Draft' : 'Published' } : service)) }
-  function cycleEnquiryStatus(identity) { const statuses = ['New', 'In review', 'Replied']; setEnquiryItems(enquiryItems.map((enquiry) => { if ((enquiry.id || enquiry.name) !== identity) return enquiry; const next = statuses[(statuses.indexOf(enquiry.status) + 1) % statuses.length]; return { ...enquiry, status: next } })) }
+  function changeLeadStage(identity, stage) {
+    const update = leadStageUpdate(stage)
+    if (update) setEnquiryItems(previous => previous.map(item => (item.id || item.name) === identity ? { ...item, ...update } : item))
+  }
 
   if (checking) return <div className="spoorthi-admin"><PageContainer><p role="status">Checking administrator session…</p></PageContainer></div>
 
@@ -293,8 +298,10 @@ function AdminPage() {
             <Metric label="Active projects" value={String(projectItems.filter(project => !project.deleted).length).padStart(2, '0')} detail="Saved in project data" icon={PanelsTopLeft} tone="green" />
             <Metric label="Open enquiries" value={String(enquiryItems.filter((enquiry) => enquiry.status !== 'Replied').length).padStart(2, '0')} detail="Click a status to update" icon={Mail} tone="blue" />
             <Metric label="Published services" value={String(serviceItems.filter((service) => service.status === 'Published').length).padStart(2, '0')} detail="Click status to toggle" icon={BriefcaseBusiness} tone="sand" />
-            <Metric label="Profile views" value="—" detail="Analytics not connected" icon={BarChart3} tone="lavender" />
+            <Metric label="Upcoming consultations" value={String(pipelineSummary(enquiryItems).upcoming.length).padStart(2, '0')} detail="Requests and confirmations" icon={CalendarDays} tone="lavender" />
           </section>
+
+          <AdminPipelineOverview enquiries={enquiryItems} onReview={() => jumpTo('enquiries')} />
 
           <section className="admin-section" id="admin-projects" aria-labelledby="admin-projects-title">
             <div className="admin-section__head"><div><p className="admin-kicker">Content library</p><h2 id="admin-projects-title">Projects</h2></div><button className="admin-primary-button" type="button" onClick={() => { setShowProjectForm(!showProjectForm); setEditingProjectId(null); setProjectFormError(''); setProjectDraft({ title: '', category: '', brand: 'Spoorthi Infra', area: '', serviceNeeded: '', location: '', description: '', coverImage: '', twoDImage: '', threeDImage: '', finalOutputImage: '', vrArUrl: '', showOnHomepage: false }) }}><CirclePlus size={16} aria-hidden="true" />{showProjectForm ? 'Close form' : 'Add project'}</button></div>
@@ -306,7 +313,7 @@ function AdminPage() {
           <div className="admin-content-grid">
             <section className="admin-section admin-section--compact" id="admin-services" aria-labelledby="admin-services-title"><div className="admin-section__head"><div><p className="admin-kicker">Offerings</p><h2 id="admin-services-title">Services</h2></div><button type="button" className="admin-link-button" onClick={() => jumpTo('services')}>Manage all <ChevronRight size={15} aria-hidden="true" /></button></div><div className="admin-service-list">{serviceItems.map((service) => <article className="admin-service-row" key={service.name}><span className={`admin-service-row__icon admin-service-row__icon--${service.color}`}><BriefcaseBusiness size={16} aria-hidden="true" /></span><div><strong>{service.name}</strong><span>{service.type} · {service.enquiries} enquiries</span></div><button type="button" className={`admin-status ${service.status === 'Draft' ? 'admin-status--draft' : 'admin-status--published'}`} onClick={() => toggleService(service.name)}>{service.status}</button><button type="button" className="admin-more" aria-label={`Toggle ${service.name} status`} onClick={() => toggleService(service.name)}><MoreHorizontal size={18} aria-hidden="true" /></button></article>)}</div></section>
 
-            <AdminEnquiryInbox enquiries={enquiryItems} onStatusChange={cycleEnquiryStatus} onUpdate={(identity, changes) => setEnquiryItems(previous => previous.map(item => (item.id || item.name) === identity ? { ...item, ...changes } : item))} onDelete={identity => setEnquiryItems(previous => previous.filter(item => (item.id || item.name) !== identity))} />
+            <AdminEnquiryInbox enquiries={enquiryItems} onStageChange={changeLeadStage} onUpdate={(identity, changes) => setEnquiryItems(previous => previous.map(item => (item.id || item.name) === identity ? { ...item, ...changes } : item))} onDelete={identity => setEnquiryItems(previous => previous.filter(item => (item.id || item.name) !== identity))} />
           </div>
 
           <section className="admin-quick-actions" aria-label="Quick actions"><div><UsersRound size={22} aria-hidden="true" /><div><strong>Keep the workspace moving</strong><span>Review new enquiries, refresh the project library, or prepare your next service story.</span></div></div><div className="admin-quick-actions__actions"><button type="button" className="admin-secondary-button" onClick={() => jumpTo('enquiries')}>Review enquiries</button><button type="button" className="admin-primary-button" onClick={() => jumpTo('projects')}>Open project library</button><Link className="admin-secondary-button" to={routePaths.spoorthi.projects}>View public library</Link></div></section>

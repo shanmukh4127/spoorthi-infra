@@ -2,3 +2,15 @@
 .admin-metric-table { max-width: 100%; overflow-x: auto; }
 .admin-metric-table table { width: 100%; border-collapse: collapse; }
 .admin-metric-table th, .admin-metric-table td { padding: .6rem; text-align: left; border-bottom: 1px solid #d9dfdc; }
+.admin-pipeline { margin-bottom: 1.2rem; }
+.admin-pipeline-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
+.admin-pipeline-grid > div { min-width: 0; border: 1px solid #d9dfdc; border-radius: .7rem; padding: 1rem; }
+.admin-pipeline-grid h3 { font-size: 1rem; }
+.admin-pipeline-grid p, .admin-upcoming-list, .admin-chart-list { font-size: .78rem; color: #52665b; }
+.admin-chart-list, .admin-upcoming-list { list-style: none; padding: 0; margin: .8rem 0 0; }
+.admin-chart-list li { display: grid; grid-template-columns: 5.8rem minmax(0,1fr) 2rem; gap: .5rem; align-items: center; margin: .45rem 0; }
+.admin-chart-track { background: #e1e9e3; height: .6rem; border-radius: 1rem; overflow: hidden; }
+.admin-chart-track i { display: block; height: 100%; background: #507c61; border-radius: inherit; }
+.admin-upcoming-list li { display: grid; gap: .2rem; padding: .45rem 0; border-bottom: 1px solid #d9dfdc; }
+.admin-stage-select { max-width: 9rem; padding: .4rem; border: 1px solid #b9b5aa; border-radius: .4rem; color: #25392e; background: #fff; font: inherit; font-size: .75rem; }
+@media(max-width: 760px) { .admin-pipeline-grid { grid-template-columns: 1fr; } }
