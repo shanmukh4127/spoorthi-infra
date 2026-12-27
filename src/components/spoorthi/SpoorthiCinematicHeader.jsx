@@ -58,7 +58,7 @@ export default function SpoorthiCinematicHeader({ inFlow = false }) {
     requestAnimationFrame(() => links[index]?.focus())
   }
   return <header ref={header} className={`si-cinematic-header${inFlow ? ' si-cinematic-header--in-flow' : ''}${overScene ? ' si-cinematic-header--over-scene' : ''}`}>
-    <Link className="si-official-logo" to={routePaths.spoorthi.home} aria-label="Spoorthy Infra home"><BrandIdentity brandId="spoorthi" /></Link>
+    <Link className="si-official-logo" to={routePaths.spoorthi.home} aria-label="Spoorthy Infra home"><BrandIdentity brandId="spoorthi" onDark /></Link>
     <div className="language-actions"><LanguageSwitch /><div className="si-menu" ref={menu} onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
       <button className="si-menu-trigger" ref={trigger} type="button" onClick={() => setOpen(value => !value)} aria-label={open ? 'Close Spoorthy navigation' : 'Open Spoorthy navigation'} aria-expanded={open} aria-controls={id}><span>{t('Menu')}</span><i>{open ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}</i></button>
       <nav id={id} className="si-menu-panel" aria-label="Spoorthy navigation" hidden={!open} inert={!open}>

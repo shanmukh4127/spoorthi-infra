@@ -2,7 +2,7 @@
 .si-cinematic-header { position:fixed; inset:0 0 auto; z-index:30; height:76px; display:flex; align-items:center; justify-content:space-between; padding:8px 4.4%; background:#faf8f1; border:0; border-bottom:1px solid #d9d5cb; transition:background .3s,border-color .3s; pointer-events:none; }
 .si-cinematic-header--in-flow { position:sticky; }
 .si-cinematic-header > * { pointer-events:auto; }
-.si-official-logo { display:grid; align-items:center; flex-shrink:0; width:136px; min-height:44px; padding:5px 7px; border-radius:4px; background:#faf8f1; }
+.si-official-logo { display:grid; align-items:center; flex-shrink:0; width:136px; min-height:44px; }
 .si-official-logo img { display:block; width:100%; height:auto; }
 .si-menu { position:relative; }
 .si-menu-trigger { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:48px; padding:0; background:transparent; color:#202326; border:0; cursor:pointer; }

@@ -72,7 +72,7 @@
   background: var(--brand-bg-primary);
 }
 .tejes-static-home .tfp-closing h2 { font-size: clamp(2.2rem, 4.9vw, 4.5rem); }
-.tejes-static-home .tfp-card { border-radius: 16px 5px 5px 5px; box-shadow: 0 24px 48px -24px #33272260; }
+.tejes-static-home .tfp-card { box-shadow: 0 24px 48px -24px #33272260; }
 .tejes-static-home .tfp .tfp-link { min-height: 44px; font-size: .8rem; }
 .tejes-static-home .tfp-closing { margin-block: clamp(1.75rem, 4vw, 3.5rem); padding: clamp(2rem, 5vw, 4.5rem) 1.25rem 1.5rem; background: var(--brand-bg-primary); border: 1px solid var(--brand-border); border-radius: 5px; }
 .tejes-static-home .tfp-closing h2 { margin: 1rem 0 1.25rem; }

@@ -13,7 +13,7 @@
 .tfp .tfp-link{display:inline-flex;align-items:center;gap:28px;font-size:11px;color:var(--tfp-plum);border-bottom:1px solid var(--tfp-strong);padding:9px 0}.tfp .tfp-concept{font-size:9px;line-height:1.7;color:var(--tfp-muted);max-width:310px;margin-top:25px}
 .tfp-media-sequence{min-width:0;position:relative;height:min(70svh,660px);perspective:1400px;perspective-origin:50% 45%;z-index:2}
 .tfp-stage{position:absolute;inset:0;transform-origin:50% 65%;opacity:0;visibility:hidden;pointer-events:none;backface-visibility:hidden}.tfp-stage:first-child{opacity:1;visibility:visible}.tfp-project--animated .tfp-stage{will-change:transform,opacity}
-.tfp-card{height:100%;display:flex;flex-direction:column;background:var(--tfp-surface);border:1px solid var(--tfp-line);box-shadow:0 30px 65px -25px #1e0f1e55;overflow:hidden}
+.tfp-card{height:100%;display:flex;flex-direction:column;background:var(--tfp-surface);border:1px solid var(--tfp-line);border-radius:16px;box-shadow:0 30px 65px -25px #1e0f1e55;overflow:hidden}
 .tfp-card-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 22px;font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:var(--tfp-plum);flex-shrink:0}.tfp-card-heading>span:last-child{color:var(--tfp-muted);font-size:8px;letter-spacing:.06em;text-align:right;max-width:60%}
 .tfp-image{flex:1;min-height:0;overflow:hidden;background:var(--tfp-alternate)}.tfp-image img{width:100%;height:100%;display:block;object-fit:cover}.tfp-image--plan{background:var(--tfp-surface)}.tfp-image--plan img{object-fit:contain;padding:16px}
 .tfp-card figcaption{padding:22px;flex-shrink:0}.tfp h4{font:400 clamp(21px,2vw,30px)/1.2 Georgia,'Times New Roman',serif;letter-spacing:-.025em}.tfp-card figcaption>p{font-size:9px;line-height:1.7;color:var(--tfp-muted);margin-top:10px;max-width:400px}
@@ -93,7 +93,7 @@
 /* Desktop stories use an uninterrupted image surface with softly rounded edges. */
 @media (min-width: 901px) {
   .tfp-project--animated .tfp-media-sequence { height: auto; aspect-ratio: 8 / 5; max-height: 70svh; }
-  .tfp .tfp-card { padding: 0; border: 0; border-radius: 24px; }
+  .tfp .tfp-card { padding: 0; border: 0; }
   .tfp .tfp-card-heading, .tfp .tfp-card figcaption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tfp .tfp-image { border-radius: inherit; }
   .tfp .tfp-image img { padding: 0; object-fit: cover; }
