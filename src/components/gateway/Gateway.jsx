@@ -19,7 +19,7 @@ function Gateway() {
     <div className="gateway__panels">{gatewayBrands.map(brand => <BrandPanel key={brand.id} brand={brand} />)}</div>
     <div className="gateway__divider" aria-hidden="true" />
     <div className="gateway__scroll gateway__scroll--desktop" aria-hidden="true"><ScrollMark /></div>
-    <a className="gateway__scroll gateway__scroll--mobile" href="#gateway-tejes" aria-label="Scroll to Tejes Interiors"><ScrollMark /></a>
+    <a className="gateway__scroll gateway__scroll--mobile" href="#gateway-tejes" aria-label="Scroll to Tejas Interiors"><ScrollMark /></a>
   </main>
 }
 export default Gateway

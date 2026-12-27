@@ -133,6 +133,8 @@
 .brand-footer--tejes {
   background: var(--tejes-bg-secondary, var(--brand-bg-secondary));
 }
+.brand-footer__logo { display:block; width:136px; max-width:100%; height:auto; }
+.brand-footer--tejes .brand-footer__logo { width:112px; margin-bottom:.65rem; }
 
 .brand-footer--tejes .brand-footer__grid {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);

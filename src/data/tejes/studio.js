@@ -11,7 +11,7 @@ export const tejesConceptStudies = Object.freeze([
 
 export const tejesServicePages = Object.freeze({
   interiors: {
-    eyebrow: 'Tejes Interiors / Interior design', title: 'Designed around your life.', description: 'Bring the way you live into the design of your space. Layout, storage, materials and lighting work together to make each room feel considered.',
+    eyebrow: 'Tejas Interiors / Interior design', title: 'Designed around your life.', description: 'Bring the way you live into the design of your space. Layout, storage, materials and lighting work together to make each room feel considered.',
     heading: 'A place for every part of your day.', supporting: 'Discuss one room, an existing home or a complete interior. Your brief shapes the approach and the scope.',
     items: [
       ['Space planning', 'Review the room dimensions, furniture arrangement and everyday movement before refining the details.'],
@@ -22,7 +22,7 @@ export const tejesServicePages = Object.freeze({
     secondLink: { label: 'Explore design & 3D', path: routePaths.tejes.design3d },
   },
   development: {
-    eyebrow: 'Tejes Interiors / Design & 3D', title: 'See your ideas take shape.', description: 'Turn a brief into a clear spatial direction. Drawings and visual studies help connect the layout, proportions, materials and experience of an interior.',
+    eyebrow: 'Tejas Interiors / Design & 3D', title: 'See your ideas take shape.', description: 'Turn a brief into a clear spatial direction. Drawings and visual studies help connect the layout, proportions, materials and experience of an interior.',
     heading: 'From a floor plan to a shared picture.', supporting: 'Use each view to answer a different question about the space. The drawings and visualizations needed are agreed around your project brief.',
     items: [
       ['01 / Understand the plan', 'Read the layout, openings and relationship between rooms. Make circulation and furniture placement easier to discuss.'],

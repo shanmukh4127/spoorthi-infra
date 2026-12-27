@@ -24,7 +24,7 @@ export default function AdminPricingSettings({ settings, onSave }) {
     setMessage('Pricing settings queued for saving.')
   }
   return <form className="admin-section admin-feature-settings" onSubmit={save}>
-    <div className="admin-section__head"><div><p className="admin-kicker">Spoorthi Infra</p><h2>Approved planning rates</h2></div></div>
+    <div className="admin-section__head"><div><p className="admin-kicker">Spoorthy Infra</p><h2>Approved planning rates</h2></div></div>
     <p>Enter approved indicative rates in INR per sq.ft. Leave unknown combinations empty.</p>
     {pricingConfig.projectTypes.map(type => <fieldset key={type.value}><legend>{type.label}</legend>{pricingConfig.scopes.map(scope => <div className="admin-feature-fields" key={scope.value}>
       <span>{scope.label}</span>{['min', 'max'].map(field => <label key={field}>{field === 'min' ? 'Minimum' : 'Maximum'}<input type="number" min="0.01" max="1000000" step="any" value={rates[type.value]?.[scope.value]?.base?.[field] ?? ''} onChange={event => change(type.value, scope.value, field, event.target.value)} /></label>)}

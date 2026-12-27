@@ -11,7 +11,7 @@ export default function TejesHomePage() {
   return <div className="tejes-static-home">
     <section className="tsh-hero" aria-labelledby="tejes-static-title">
       <div className="tsh-hero__copy">
-        <p className="tsh-eyebrow"><LocalizedText>{"Tejes Interiors / Considered spaces"}</LocalizedText></p>
+        <p className="tsh-eyebrow"><LocalizedText>{"Tejas Interiors / Considered spaces"}</LocalizedText></p>
         <h1 id="tejes-static-title">{t('A feeling.')}<br /><em>{t('Before a word.')}</em></h1>
         <p>{t('Explore interiors shaped by proportion, material and light.')}</p>
         <div className="tsh-actions"><a className="tsh-button" href="#tejes-featured-projects">{t('Explore projects')} <ArrowDown size={16} aria-hidden="true" /></a><Link className="tsh-link" to={routePaths.tejes.contact}>{t('Discuss your space')} <ArrowUpRight size={16} aria-hidden="true" /></Link></div>

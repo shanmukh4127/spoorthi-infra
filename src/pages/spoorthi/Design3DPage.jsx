@@ -41,7 +41,7 @@ function Design3DPage() {
         <div className="design-intent__copy"><SectionHeading eyebrow={intent.eyebrow} title={intent.title} /><p><LocalizedText>{intent.description}</LocalizedText></p><p className="type-label"><LocalizedText>{intent.supporting}</LocalizedText></p></div>
         <div className="design-intent__sketch" aria-hidden="true"><DesignDrawing /></div>
       </div>
-      <nav className="design-continuation__actions" aria-label="Continue exploring Spoorthi">{continuation.links.map(link => <TextLink key={link.path} variant="arrow" to={link.path}><LocalizedText>{link.label}</LocalizedText></TextLink>)}</nav>
+      <nav className="design-continuation__actions" aria-label="Continue exploring Spoorthy">{continuation.links.map(link => <TextLink key={link.path} variant="arrow" to={link.path}><LocalizedText>{link.label}</LocalizedText></TextLink>)}</nav>
     </PageContainer></SectionWrapper>
   </div>
 }

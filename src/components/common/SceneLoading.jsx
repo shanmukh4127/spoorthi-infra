@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
+import BrandIdentity from '../layout/BrandIdentity.jsx'
 import '../../styles/scene-loading.css'
 
 export default function SceneLoading({ brand, onContinue }) {
   const isSpoorthi = brand === 'spoorthi'
-  const name = isSpoorthi ? 'Spoorthi Infra' : 'Tejes Interiors'
-  const logo = isSpoorthi ? '/assets/spoorthi/brand/official-logo-600.webp' : '/assets/tejes/brand/wordmark.svg'
+  const name = isSpoorthi ? 'Spoorthy Infra' : 'Tejas Interiors'
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -19,7 +19,7 @@ export default function SceneLoading({ brand, onContinue }) {
   if (typeof document === 'undefined') return null
   return createPortal(<div className="scene-loading" role="status" aria-label={`Loading ${name} animation. Press Escape to continue without animation.`}>
     <div className="scene-loading__logo" aria-hidden="true">
-      <img src={logo} alt="" width={isSpoorthi ? 600 : 700} height={isSpoorthi ? 243 : 300} />
+      <BrandIdentity brandId={brand} alt="" />
       <span className="scene-loading__sweep" />
     </div>
   </div>, document.body)

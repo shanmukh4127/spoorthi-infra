@@ -2,8 +2,8 @@ import { createProjectStory } from './projectStory.js'
 
 // Only the projects already selected before the setting existed are migrated on.
 const legacySelections = {
-  'Spoorthi Infra': new Set(['demo-courtyard-residence', 'demo-urban-framework', 'demo-garden-pavilion']),
-  'Tejes Interiors': new Set(['signature-residence', 'harmony-home', 'serenity-villa']),
+  'Spoorthy Infra': new Set(['demo-courtyard-residence', 'demo-urban-framework', 'demo-garden-pavilion']),
+  'Tejas Interiors': new Set(['signature-residence', 'harmony-home', 'serenity-villa']),
 }
 
 export function isHomepageProject(project) {

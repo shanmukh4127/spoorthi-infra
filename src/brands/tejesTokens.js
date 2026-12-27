@@ -1,4 +1,4 @@
-// Tejes color values are exposed through scoped CSS variables in
+// Tejas color values are exposed through scoped CSS variables in
 // styles/brandThemes.css. These references keep JS consumers semantic.
 export const tejesTokens = Object.freeze({
   colors: Object.freeze({

@@ -1,7 +1,7 @@
 const image = (src, alt) => ({ image: { src, width: 1600, height: 1000, focalPoint: '50% 50%' }, alt })
 const demo = ({ id, title, category, description, plan, model, final, copy }) => ({
   id, title, category, description,
-  brand: 'Spoorthi Infra', status: 'Published', isConcept: true, isShowcaseDemo: true,
+  brand: 'Spoorthy Infra', status: 'Published', isConcept: true, isShowcaseDemo: true,
   projectType: category, summary: description,
   overview: `${description} This is an illustrative demo, not completed client work. The diagram, massing study and reference visualization explain a design process rather than a coordinated construction set.`,
   coverImage: final.src, coverAlt: final.alt,

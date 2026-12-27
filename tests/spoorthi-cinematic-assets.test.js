@@ -11,7 +11,8 @@ const manifest = JSON.parse(await fs.readFile(path.join(root, 'asset-manifest.js
 
 test('distributed visual assets match their audit manifest and carry source licenses', async () => {
   for (const item of manifest.files) {
-    const bytes = await fs.readFile(path.join(root, item.file))
+    const file = await fs.readFile(path.join(root, item.file))
+    const bytes = /^CET200-.*\.txt$/.test(item.file) ? Buffer.from(file.toString('utf8').replace(/\r\n/g, '\n')) : file
     assert.equal(bytes.length, item.bytes, item.file)
     assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256, item.file)
   }

@@ -42,10 +42,10 @@ export default function TejesContactEnquiryForm() {
     setStatus('Sending your enquiry…')
     try {
       const context = [`Project: ${payload.projectType}`, payload.propertyType && `Property: ${payload.propertyType}`, payload.location && `Location: ${payload.location}`, payload.phone && `Phone: ${payload.phone}`, `Contact: ${payload.contactMethod}`, payload.services.length && `Services: ${payload.services.join(', ')}`].filter(Boolean).join(' / ').slice(0, 500)
-      const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: payload.name, email: payload.email, type: 'interior', area: '', message: payload.message, context, brand: 'Tejes Interiors', submissionId: submission.current }), signal: AbortSignal.timeout(20000) })
+      const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: payload.name, email: payload.email, type: 'interior', area: '', message: payload.message, context, brand: 'Tejas Interiors', submissionId: submission.current }), signal: AbortSignal.timeout(20000) })
       const result = await response.json()
       if (!response.ok || !result.ok) throw new Error(result.error || 'Your enquiry could not be sent.')
-      setStatus('Your enquiry was received by Tejes Interiors. Download a copy for your records.')
+      setStatus('Your enquiry was received by Tejas Interiors. Download a copy for your records.')
     } catch (error) {
       setStatus(`${error.message || 'Your enquiry could not be sent.'} Your details are still here. Please try again.`)
     } finally {
@@ -77,7 +77,7 @@ export default function TejesContactEnquiryForm() {
       <FormField id="tc-method" name="contactMethod" className="tc-full-width" label="Preferred contact method" as="select" value={draft.contactMethod} onChange={update('contactMethod')} error={errors.contactMethod}>{contactMethods.map(method => <option key={method}>{method}</option>)}</FormField>
       <FormField id="tc-message" name="message" className="tc-full-width" label="Tell us about your project" as="textarea" required rows={4} placeholder="Your space, ideas, priorities and what you would like to change…" maxLength={3000} value={draft.message} onChange={update('message')} error={errors.message} />
     </div>
-    <p id="contact-submission-note" className="tc-submission-note">{t('Send your project details to the Tejes Interiors team.')}</p>
+    <p id="contact-submission-note" className="tc-submission-note">{t('Send your project details to the Tejas Interiors team.')}</p>
     <button className="tc-button tc-submit" type="submit" disabled={sending}>{t(sending ? 'Sending…' : 'Send enquiry')} <ArrowRight size={15} aria-hidden="true" /></button>
     <p className="tc-privacy"><LockKeyhole size={12} aria-hidden="true" /> {t('Your details are sent when you submit the form.')}</p>
     {status && <div className={`tc-feedback${prepared ? ' is-prepared' : ''}`} ref={feedbackRef} tabIndex={-1} role="status"><p>{t(status)}</p>{prepared && <button type="button" className="tc-download" onClick={download}><Download size={15} aria-hidden="true" /> {t('Download enquiry')}</button>}</div>}

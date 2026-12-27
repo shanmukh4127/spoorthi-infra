@@ -4,7 +4,7 @@ import { routePaths } from '../data/routePaths.js'
 
 export const spoorthiBrand = createBrandConfig({
   id: 'spoorthi',
-  name: 'Spoorthi Infra',
+  name: 'Spoorthy Infra',
   shortDescription: 'Considered architecture, clear planning, and confident construction.',
   industry: 'Construction / Civil Engineering / Infrastructure',
   routeBase: routePaths.spoorthi.home,
@@ -18,7 +18,7 @@ export const spoorthiBrand = createBrandConfig({
   tokens: spoorthiTokens,
   gateway: {
     descriptor: 'Construction · Infrastructure · Engineering',
-    cta: 'Enter Spoorthi Infra',
+    cta: 'Enter Spoorthy Infra',
   },
   homeSections: [
     'hero',

@@ -13,7 +13,7 @@ import '../../styles/spoorthi-projects.css'
 function ProjectsPage() {
   const { intro, collection, closing, approvedProjectIds, presentationById } = spoorthiProjectsPage
   const { projects: allProjects, status } = usePublicProjects()
-  const projects = useMemo(() => allProjects.filter(project => project.brand === 'Spoorthi Infra'), [allProjects])
+  const projects = useMemo(() => allProjects.filter(project => project.brand === 'Spoorthy Infra'), [allProjects])
   const publicApprovedIds = useMemo(() => [...new Set([...approvedProjectIds, ...projects.map((project) => project.id)])], [approvedProjectIds, projects])
   const publicPresentation = useMemo(() => Object.fromEntries(projects.map((project) => [project.id, presentationById[project.id] ?? { cover: { alt: project.coverAlt ?? `${project.title} concept study` } }])), [presentationById, projects])
 

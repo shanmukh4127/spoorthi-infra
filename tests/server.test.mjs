@@ -47,12 +47,12 @@ test('server authentication, published reads, uploads, conflicts and persistence
     await t.test('writes require both matching origin and session CSRF token', async () => {
       assert.equal((await request('/api/admin/database', 'PUT', workspace, { Origin: 'https://untrusted.invalid' })).status, 403)
       assert.equal((await request('/api/admin/database', 'PUT', workspace, { 'X-CSRF-Token': '' })).status, 403)
-      const invalid = { ...workspace, projects: [...workspace.projects, { id: 'bad-url', title: 'Invalid', category: 'Test', brand: 'Spoorthi Infra', status: 'Draft', vrArUrl: 'javascript:alert(1)' }] }
+      const invalid = { ...workspace, projects: [...workspace.projects, { id: 'bad-url', title: 'Invalid', category: 'Test', brand: 'Spoorthy Infra', status: 'Draft', vrArUrl: 'javascript:alert(1)' }] }
       assert.equal((await request('/api/admin/database', 'PUT', invalid)).status, 400)
     })
     await t.test('Draft overrides and deleted static records never appear in anonymous responses', async () => {
       workspace.projects = workspace.projects.map(record => record.id === 'residential-concept' || record.id === 'signature-residence' ? { ...record, status: 'Draft', description: 'PRIVATE-DRAFT-CONTENT' } : record.id === 'construction-planning' ? { ...record, status: 'Draft', deleted: true } : record)
-      workspace.projects.push({ id: 'shared-published-record', title: 'Published test record', category: 'Test', brand: 'Spoorthi Infra', status: 'Published' })
+      workspace.projects.push({ id: 'shared-published-record', title: 'Published test record', category: 'Test', brand: 'Spoorthy Infra', status: 'Published' })
       const saved = await request('/api/admin/database', 'PUT', workspace)
       assert.equal(saved.status, 200)
       assert.equal((await request('/api/admin/database', 'PUT', workspace)).status, 409)
@@ -109,7 +109,7 @@ test('server authentication, published reads, uploads, conflicts and persistence
     assert.equal(createHash('sha256').update(await readFile('src/data/adminDatabase.json')).digest('hex'), seedHash)
     await t.test('local public viewing works without admin credentials and still hides drafts', async () => {
       const localSeed = JSON.parse(originalSeed)
-      localSeed.projects.push({ id: 'residential-concept', title: 'Private local draft', category: 'Residential', brand: 'Spoorthi Infra', status: 'Draft' })
+      localSeed.projects.push({ id: 'residential-concept', title: 'Private local draft', category: 'Residential', brand: 'Spoorthy Infra', status: 'Draft' })
       const localSeedPath = path.join(directory, 'local-seed.json')
       await writeFile(localSeedPath, JSON.stringify(localSeed))
       const local = await createApp({ ...options, dataDirectory: path.join(directory, 'local-public-data'), seedPath: localSeedPath, adminUsername: undefined, passwordHash: undefined, allowUnconfiguredAdmin: true, developmentOrigins: () => ['http://localhost:5181'] })

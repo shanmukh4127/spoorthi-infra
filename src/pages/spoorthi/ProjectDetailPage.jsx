@@ -46,17 +46,17 @@ function ProjectDetailPage() {
   const { projectId } = useParams()
   const { projects: publicProjects, status } = usePublicProjects()
   const project = useMemo(() => {
-    const record = publicProjects.find(item => item.id === projectId && item.brand === 'Spoorthi Infra')
+    const record = publicProjects.find(item => item.id === projectId && item.brand === 'Spoorthy Infra')
     if (!record) return null
     const detail = createPersistedProjectDetail(record)
     const original = getSpoorthiProject(projectId)
     return { ...original, ...detail, number: original?.number ?? detail.number, nextProjectId: original?.nextProjectId ?? null }
   }, [publicProjects, projectId])
   if (status !== 'ready') return <SectionWrapper><PageContainer>{status === 'loading' ? <LoadingState label="Loading project study" /> : <ErrorState title="Project service unavailable" onRetry={() => window.location.reload()} />}</PageContainer></SectionWrapper>
-  if (!project) return <SectionWrapper className="spoorthi-project-detail spoorthi-project-detail--not-found"><PageContainer><SectionHeading as="h1" eyebrow="Spoorthi Infra / Projects" title="This study could not be found." description="Explore the concept collection to find an available study." /><TextLink to={routePaths.spoorthi.projects} variant="arrow"><LocalizedText>{"Back to the collection"}</LocalizedText></TextLink></PageContainer></SectionWrapper>
+  if (!project) return <SectionWrapper className="spoorthi-project-detail spoorthi-project-detail--not-found"><PageContainer><SectionHeading as="h1" eyebrow="Spoorthy Infra / Projects" title="This study could not be found." description="Explore the concept collection to find an available study." /><TextLink to={routePaths.spoorthi.projects} variant="arrow"><LocalizedText>{"Back to the collection"}</LocalizedText></TextLink></PageContainer></SectionWrapper>
 
   const story = createProjectStory(project)
-  const nextRecord = publicProjects.find(item => item.id === project.nextProjectId && item.brand === 'Spoorthi Infra')
+  const nextRecord = publicProjects.find(item => item.id === project.nextProjectId && item.brand === 'Spoorthy Infra')
   const nextProject = nextRecord ? { ...getSpoorthiProject(nextRecord.id), ...nextRecord } : null
 
   return (
@@ -76,7 +76,7 @@ function ProjectDetailPage() {
                 {project.serviceNeeded && <div><dt><LocalizedText>{"Service needed"}</LocalizedText></dt><dd>{project.serviceNeeded}</dd></div>}
                 {project.area && <div><dt><LocalizedText>{"Approx. area"}</LocalizedText></dt><dd>{project.area} sq.ft</dd></div>}
                 {project.location && <div><dt><LocalizedText>{"Location"}</LocalizedText></dt><dd>{project.location}</dd></div>}
-                <div><dt><LocalizedText>{"Collection"}</LocalizedText></dt><dd>{project.isConcept ? 'Illustrative concepts' : 'Spoorthi projects'}</dd></div>
+                <div><dt><LocalizedText>{"Collection"}</LocalizedText></dt><dd>{project.isConcept ? 'Illustrative concepts' : 'Spoorthy projects'}</dd></div>
               </dl>
               <div className="project-detail-actions">
                 <Link className="project-contact-cta" to={routePaths.spoorthi.contact}><LocalizedText>{"Discuss this project "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -127,7 +127,7 @@ function ProjectDetailPage() {
           </Link>
         </PageContainer>
       </SectionWrapper>}
-      <ShortlistPrompt projects={publicProjects.filter(record => record.brand === 'Spoorthi Infra')} collectionPath={routePaths.spoorthi.projects} />
+      <ShortlistPrompt projects={publicProjects.filter(record => record.brand === 'Spoorthy Infra')} collectionPath={routePaths.spoorthi.projects} />
     </div>
   )
 }

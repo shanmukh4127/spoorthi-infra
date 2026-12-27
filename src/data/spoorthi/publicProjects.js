@@ -1,15 +1,16 @@
 import { spoorthiProjectCollection } from './projectsPage.js'
 import { signatureProject, selectedProjects } from '../tejes/projectArchive.js'
 import { isHomepageProject } from '../shared/homepageProjects.js'
+import { brandNames, withCanonicalBrand } from '../shared/brandNames.js'
 
 // Legacy static studies have no publication status; saved Draft records must
 // override them before filtering, rather than allowing a static fallback through.
 export function getWorkspaceProjects(savedProjects = []) {
   const catalog = [
-    ...spoorthiProjectCollection.map(project => ({ ...project, brand: 'Spoorthi Infra', status: 'Published' })),
-    ...[signatureProject, ...selectedProjects].map(project => ({ ...project, brand: 'Tejes Interiors', status: 'Published', category: project.category || 'Interior design', coverImage: project.image.src, isConcept: true })),
+    ...spoorthiProjectCollection.map(project => ({ ...project, brand: 'Spoorthy Infra', status: 'Published' })),
+    ...[signatureProject, ...selectedProjects].map(project => ({ ...project, brand: 'Tejas Interiors', status: 'Published', category: project.category || 'Interior design', coverImage: project.image.src, isConcept: true })),
   ]
-  const saved = (Array.isArray(savedProjects) ? savedProjects : []).filter(project => project && ['Spoorthi Infra', 'Tejes Interiors'].includes(project.brand))
+  const saved = (Array.isArray(savedProjects) ? savedProjects : []).map(withCanonicalBrand).filter(project => brandNames.includes(project?.brand))
   const savedById = new Map(saved.map(project => [project.id, project]))
   const staticIds = new Set(catalog.map(project => project.id))
   return [
@@ -23,5 +24,5 @@ export function getPublicProjects(savedProjects = []) {
 }
 
 export function getPublicSpoorthiProjects(savedProjects = []) {
-  return getPublicProjects(savedProjects).filter(project => project.brand === 'Spoorthi Infra')
+  return getPublicProjects(savedProjects).filter(project => project.brand === 'Spoorthy Infra')
 }

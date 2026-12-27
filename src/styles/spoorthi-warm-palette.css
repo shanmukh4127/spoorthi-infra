@@ -11,5 +11,4 @@
 .brand-layout--spoorthi .spoorthi-footer h2 { color:var(--brand-accent); }
 .brand-layout--spoorthi .spoorthi-footer :is(p,.spoorthi-footer__bottom) { color:var(--brand-text-secondary); }
 .brand-layout--spoorthi .spoorthi-footer :is(.spoorthi-footer__bottom,.spoorthi-footer__project) { border-color:var(--brand-border); }
-.brand-layout--spoorthi .spoorthi-footer :is(a:hover,.spoorthi-identity) { color:var(--brand-accent); }
-.brand-layout--spoorthi .spoorthi-footer .spoorthi-identity__mark { color:var(--brand-accent); border-color:var(--brand-border-strong); }
+.brand-layout--spoorthi .spoorthi-footer a:hover { color:var(--brand-accent); }

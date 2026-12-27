@@ -4,8 +4,8 @@ import { routePaths } from '../data/routePaths.js'
 
 export const tejesBrand = createBrandConfig({
   id: 'tejes',
-  name: 'Tejes Interiors',
-  shortDescription: '[Tejes short description]',
+  name: 'Tejas Interiors',
+  shortDescription: '[Tejas short description]',
   industry: 'Interior Design / Spatial Design',
   routeBase: routePaths.tejes.home,
   logo: null,
@@ -18,7 +18,7 @@ export const tejesBrand = createBrandConfig({
   tokens: tejesTokens,
   gateway: {
     descriptor: 'Interior Design · Spatial Design · Luxury',
-    cta: 'Enter Tejes Interiors',
+    cta: 'Enter Tejas Interiors',
   },
   homeSections: [
     'hero',

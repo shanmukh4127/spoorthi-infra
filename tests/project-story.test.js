@@ -5,14 +5,14 @@ import { getPublicProjects } from '../src/data/spoorthi/publicProjects.js'
 import { publicTejesProject } from '../src/data/tejes/publicProjectDetail.js'
 
 test('both brands use each published admin project’s exact stage media and keep drafts private', () => {
-  const records = ['Spoorthi Infra', 'Tejes Interiors'].flatMap((brand, index) => [
+  const records = ['Spoorthy Infra', 'Tejas Interiors'].flatMap((brand, index) => [
     { id: `uploaded-${index}`, brand, status: 'Published', title: `Uploaded project ${index}`, category: 'Residential', description: 'A supplied project brief.', twoDImage: `/uploads/${index}-plan.png`, threeDImage: `/uploads/${index}-model.webp`, finalOutputImage: `/uploads/${index}-final.jpg` },
     { id: `private-${index}`, brand, status: 'Draft', title: 'Private study', category: 'Residential', twoDImage: '/uploads/private.png' },
   ])
   const published = getPublicProjects(records)
   for (const record of records.filter(item => item.status === 'Published')) {
     assert.ok(published.some(item => item.id === record.id))
-    const story = createProjectStory(record.brand === 'Tejes Interiors' ? publicTejesProject(record) : record)
+    const story = createProjectStory(record.brand === 'Tejas Interiors' ? publicTejesProject(record) : record)
     assert.equal(story.project.twoDImages[0].image.src, record.twoDImage)
     assert.equal(story.project.threeDImages[0].image.src, record.threeDImage)
     assert.equal(story.project.visualizationImages[0].image.src, record.finalOutputImage)

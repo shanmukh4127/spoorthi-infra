@@ -1,4 +1,4 @@
-// Spoorthi color values are exposed through scoped CSS variables in
+// Spoorthy color values are exposed through scoped CSS variables in
 // styles/brandThemes.css. These references keep JS consumers semantic.
 export const spoorthiTokens = Object.freeze({
   colors: Object.freeze({

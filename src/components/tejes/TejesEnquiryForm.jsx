@@ -33,7 +33,7 @@ function TejesEnquiryForm() {
       setStatus('Please check the highlighted details.')
       return
     }
-    const prepared = ['Interior enquiry — Tejes Interiors', '', `Name: ${draft.name.trim()}`, `Email: ${draft.email.trim()}`, `Project: ${draft.type}`, `Location: ${draft.location.trim() || 'To be discussed'}`, '', 'My requirements:', draft.message.trim()].join('\n')
+    const prepared = ['Interior enquiry — Tejas Interiors', '', `Name: ${draft.name.trim()}`, `Email: ${draft.email.trim()}`, `Project: ${draft.type}`, `Location: ${draft.location.trim() || 'To be discussed'}`, '', 'My requirements:', draft.message.trim()].join('\n')
     setBrief(prepared)
     setStatus('Your enquiry is ready. Open an email draft below, review it and send it from your email app.')
   }
@@ -41,7 +41,7 @@ function TejesEnquiryForm() {
   async function copyBrief() {
     try {
       await navigator.clipboard.writeText(brief)
-      setStatus('Enquiry copied. Paste it into an email to Tejes Interiors.')
+      setStatus('Enquiry copied. Paste it into an email to Tejas Interiors.')
     } catch {
       briefRef.current?.focus()
       briefRef.current?.select()
@@ -58,7 +58,7 @@ function TejesEnquiryForm() {
     link.click()
     link.remove()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setStatus('Your enquiry download is ready. Send the brief to Tejes Interiors when you are ready.')
+    setStatus('Your enquiry download is ready. Send the brief to Tejas Interiors when you are ready.')
   }
 
   function clearDraft() {
@@ -80,7 +80,7 @@ function TejesEnquiryForm() {
     </div>
     <div className="tejes-enquiry__actions"><Button type="submit"><LocalizedText>{"Prepare enquiry"}</LocalizedText></Button><Button variant="secondary" onClick={clearDraft}><LocalizedText>{"Clear details"}</LocalizedText></Button></div>
     {status && <p className="tejes-detail-note" role="status">{status}</p>}
-    {brief && <div className="tejes-enquiry__preview"><label className="type-label" htmlFor="tejes-enquiry-brief"><LocalizedText>{"Your enquiry brief"}</LocalizedText></label><textarea id="tejes-enquiry-brief" ref={briefRef} readOnly value={brief} /><nav className="tejes-detail-actions" aria-label="Send your enquiry"><a className="ui-button ui-button--primary" href={`mailto:${tejesContactEmail}?subject=${encodeURIComponent('Interior enquiry — Tejes Interiors')}&body=${encodeURIComponent(brief)}`}><LocalizedText>{"Open email draft"}</LocalizedText></a><Button variant="secondary" onClick={copyBrief}><LocalizedText>{"Copy brief"}</LocalizedText></Button><Button variant="secondary" onClick={downloadBrief}><LocalizedText>{"Download brief"}</LocalizedText></Button></nav></div>}
+    {brief && <div className="tejes-enquiry__preview"><label className="type-label" htmlFor="tejes-enquiry-brief"><LocalizedText>{"Your enquiry brief"}</LocalizedText></label><textarea id="tejes-enquiry-brief" ref={briefRef} readOnly value={brief} /><nav className="tejes-detail-actions" aria-label="Send your enquiry"><a className="ui-button ui-button--primary" href={`mailto:${tejesContactEmail}?subject=${encodeURIComponent('Interior enquiry — Tejas Interiors')}&body=${encodeURIComponent(brief)}`}><LocalizedText>{"Open email draft"}</LocalizedText></a><Button variant="secondary" onClick={copyBrief}><LocalizedText>{"Copy brief"}</LocalizedText></Button><Button variant="secondary" onClick={downloadBrief}><LocalizedText>{"Download brief"}</LocalizedText></Button></nav></div>}
   </form>
 }
 export default TejesEnquiryForm

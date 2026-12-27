@@ -5,17 +5,18 @@ import { routePaths } from '../../data/routePaths.js'
 import '../../styles/tejes-shared-header.css'
 import { LanguageSwitch } from '../common/LanguageProvider.jsx'
 import { useLanguage } from '../common/languageContext.js'
+import BrandIdentity from '../layout/BrandIdentity.jsx'
 
 const items = [
   ['Home', routePaths.tejes.home], ['Projects', routePaths.tejes.projects],
-  ['Contact', routePaths.tejes.contact], ['Shift to Spoorthi', routePaths.spoorthi.home],
+  ['Contact', routePaths.tejes.contact], ['Shift to Spoorthy', routePaths.spoorthi.home],
 ]
 
 export function TejesWordmark() {
-  return <Link to={routePaths.tejes.home} className="th-wordmark" aria-label="Tejes Interiors home"><img src="/assets/tejes/brand/wordmark.svg" alt="Tejes Interiors" width="700" height="300" /></Link>
+  return <Link to={routePaths.tejes.home} className="th-wordmark" aria-label="Tejas Interiors home"><BrandIdentity brandId="tejes" /></Link>
 }
 
-export default function TejesHomeMenu({ initialOpen = false, navigationItems = items, navigationLabel = 'Tejes navigation' }) {
+export default function TejesHomeMenu({ initialOpen = false, navigationItems = items, navigationLabel = 'Tejas navigation' }) {
   const { t } = useLanguage()
   const [open, setOpen] = useState(initialOpen)
   const trigger = useRef(null), menu = useRef(null)
@@ -39,7 +40,7 @@ export default function TejesHomeMenu({ initialOpen = false, navigationItems = i
   return <header className="th-header tejes-shared-header">
     <TejesWordmark />
     <div className="language-actions"><LanguageSwitch /><div ref={menu} className="th-menu" onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-      <button ref={trigger} type="button" className="th-menu-trigger" aria-label={open ? 'Close Tejes navigation' : 'Open Tejes navigation'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>{t('Menu')}</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
+      <button ref={trigger} type="button" className="th-menu-trigger" aria-label={open ? 'Close Tejas navigation' : 'Open Tejas navigation'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>{t('Menu')}</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
       <nav id={id} className="th-menu-panel" aria-label={navigationLabel} hidden={!open} inert={!open}>
         {navigationItems.map(([label, path]) => <NavLink key={label} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}
       </nav>

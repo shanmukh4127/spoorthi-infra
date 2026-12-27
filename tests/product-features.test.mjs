@@ -37,8 +37,8 @@ test('pricing and testimonials publish only approved usable records', () => {
   assert.equal(publicPricing({ pricingRates }), null)
   assert.deepEqual(publicPricing({ pricingApproved: true, pricingRates }), pricingRates)
   assert.equal(publicPricing({ pricingApproved: true, pricingRates: { [type]: { [scope]: { base: { min: 150, max: 100 } } } } }), null)
-  const testimonials = [{ brand: 'Spoorthi Infra', author: 'A', quote: 'A quote', approved: true }, { brand: 'Spoorthi Infra', author: 'B', quote: 'Draft', approved: false }, { brand: 'Tejes Interiors', author: 'C', quote: 'Another', approved: true }]
-  assert.deepEqual(publicTestimonials({ testimonials }, 'Spoorthi Infra'), [testimonials[0]])
+  const testimonials = [{ brand: 'Spoorthy Infra', author: 'A', quote: 'A quote', approved: true }, { brand: 'Spoorthy Infra', author: 'B', quote: 'Draft', approved: false }, { brand: 'Tejas Interiors', author: 'C', quote: 'Another', approved: true }]
+  assert.deepEqual(publicTestimonials({ testimonials }, 'Spoorthy Infra'), [testimonials[0]])
 })
 
 test('shortlists stay bounded and interface translations have a fallback', () => {
@@ -51,7 +51,7 @@ test('shortlists stay bounded and interface translations have a fallback', () =>
 })
 
 test('page metadata and sitemap use the public origin and omit workspace pages', () => {
-  const projects = [{ id: 'sample-study', brand: 'Spoorthi Infra', title: 'Study & plan', description: 'A study' }]
+  const projects = [{ id: 'sample-study', brand: 'Spoorthy Infra', title: 'Study & plan', description: 'A study' }]
   const xml = sitemapXml('https://example.test', projects)
   assert.match(xml, /https:\/\/example\.test\/spoorthi\/projects\/sample-study/)
   assert.doesNotMatch(xml, /\/admin/)
@@ -83,7 +83,7 @@ test('public business flows persist enquiries and reserve consultation times', a
     const distDirectory = path.join(directory, 'dist')
     await mkdir(distDirectory)
     await writeFile(path.join(distDirectory, 'index.html'), '<html><head><title>Site</title><meta name="description" content="Site" /></head><body></body></html>')
-    await writeFile(seedPath, JSON.stringify({ projects: [], services: [], enquiries: [], settings: { consultation: { enabled: true, weekdays: [0, 1, 2, 3, 4, 5, 6], start: '00:00', end: '23:59', duration: 15 }, testimonials: [{ brand: 'Tejes Interiors', author: 'Example', quote: 'Approved example', approved: true }, { brand: 'Tejes Interiors', author: 'Draft', quote: 'Draft', approved: false }] } }))
+    await writeFile(seedPath, JSON.stringify({ projects: [], services: [], enquiries: [], settings: { consultation: { enabled: true, weekdays: [0, 1, 2, 3, 4, 5, 6], start: '00:00', end: '23:59', duration: 15 }, testimonials: [{ brand: 'Tejas Interiors', author: 'Example', quote: 'Approved example', approved: true }, { brand: 'Tejas Interiors', author: 'Draft', quote: 'Draft', approved: false }] } }))
     const sent = []
     const origin = 'http://localhost:5173'
     app = await createApp({ dataDirectory: path.join(directory, 'data'), distDirectory, seedPath, origin, secureCookies: false, allowUnconfiguredAdmin: true, notifications: { from: 'from@example.test', to: 'to@example.test', deliver: async message => { sent.push(message) } } })
@@ -96,7 +96,7 @@ test('public business flows persist enquiries and reserve consultation times', a
     assert.equal((await (await fetch(`${base}/api/public/experience`)).json()).enabled, false)
     const { slots } = await (await fetch(`${base}/api/public/consultations`)).json()
     assert.ok(slots.length)
-    const body = { name: 'Example Client', email: 'client@example.test', type: 'interior', area: '', message: 'Discuss the interior project.', brand: 'Tejes Interiors', bookingSlot: slots[0], submissionId: randomUUID() }
+    const body = { name: 'Example Client', email: 'client@example.test', type: 'interior', area: '', message: 'Discuss the interior project.', brand: 'Tejas Interiors', bookingSlot: slots[0], submissionId: randomUUID() }
     const submit = data => fetch(`${base}/api/public/enquiries`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify(data) })
     assert.equal((await submit(body)).status, 201)
     assert.equal((await submit(body)).status, 200)
@@ -104,9 +104,9 @@ test('public business flows persist enquiries and reserve consultation times', a
     const updated = await (await fetch(`${base}/api/public/consultations`)).json()
     assert.ok(!updated.slots.includes(slots[0]))
     const page = await (await fetch(`${base}/spoorthi/contact`)).text()
-    assert.match(page, /Contact Spoorthi Infra/)
+    assert.match(page, /Contact Spoorthy Infra/)
     assert.equal(sent.length, 1)
-    assert.match(sent[0].subject, /Tejes Interiors/)
+    assert.match(sent[0].subject, /Tejas Interiors/)
   } finally {
     if (app) await app.close()
     await rm(directory, { recursive: true, force: true })

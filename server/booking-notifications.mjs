@@ -1,4 +1,5 @@
 import { formatConsultation } from '../src/data/shared/consultation.js'
+import { canonicalBrandName } from '../src/data/shared/brandNames.js'
 
 export function createBookingNotifications(database, config = {}) {
   database.exec('CREATE TABLE IF NOT EXISTS booking_notifications (id TEXT PRIMARY KEY, recipient TEXT, brand TEXT NOT NULL, slot TEXT NOT NULL, status TEXT NOT NULL, language TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, next_attempt INTEGER NOT NULL DEFAULT 0, delivered INTEGER NOT NULL DEFAULT 0)')
@@ -8,8 +9,9 @@ export function createBookingNotifications(database, config = {}) {
   async function deliver(row) {
     const time = formatConsultation(row.slot, row.language === 'te' ? 'te-IN' : 'en-IN')
     const confirmed = row.status === 'Confirmed'
-    const subject = row.language === 'te' ? `${row.brand} — ${confirmed ? 'సంప్రదింపు నిర్ధారణ' : 'సంప్రదింపు రద్దు'}` : `${row.brand} — Consultation ${confirmed ? 'confirmed' : 'cancelled'}`
-    const text = row.language === 'te' ? `మీ సంప్రదింపు ${confirmed ? 'నిర్ధారించబడింది' : 'రద్దు చేయబడింది'}.\n${time} IST\n${row.brand}` : `Your consultation has been ${confirmed ? 'confirmed' : 'cancelled'}.\n${time} IST\n${row.brand}`
+    const brand = canonicalBrandName(row.brand)
+    const subject = row.language === 'te' ? `${brand} — ${confirmed ? 'సంప్రదింపు నిర్ధారణ' : 'సంప్రదింపు రద్దు'}` : `${brand} — Consultation ${confirmed ? 'confirmed' : 'cancelled'}`
+    const text = row.language === 'te' ? `మీ సంప్రదింపు ${confirmed ? 'నిర్ధారించబడింది' : 'రద్దు చేయబడింది'}.\n${time} IST\n${brand}` : `Your consultation has been ${confirmed ? 'confirmed' : 'cancelled'}.\n${time} IST\n${brand}`
     const message = { from: config.from, to: [row.recipient], subject, text }
     if (config.deliver) return config.deliver(message)
     const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${config.apiKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify(message), signal: AbortSignal.timeout(10000) })

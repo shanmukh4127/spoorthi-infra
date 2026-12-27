@@ -1,6 +1,6 @@
 // These environments illustrate construction stages, never verified client work.
 export const homeJourney = Object.freeze({
-  label: 'Spoorthi Infra / From ground to skyline',
+  label: 'Spoorthy Infra / From ground to skyline',
   notice: 'Construction concept · Illustrative 3D environment',
   stages: [
     { label: 'The site entrance', title: 'A world of possibility.', emphasis: 'possibility.', text: 'Beyond the site gates, a new space begins. Follow the journey from open ground to considered architecture.', detail: '01 / Arrival · Site & setting' },
@@ -14,7 +14,7 @@ export const homeJourney = Object.freeze({
     { label: 'The building envelope', title: 'Character in the making.', emphasis: 'making.', text: 'Scaffolding follows the facade. Stone panels, glazing and shaded openings begin to turn the frame into architecture.', detail: '09 / Envelope · Facade installation' },
     { label: 'Architectural finishing', title: 'Every surface considered.', emphasis: 'considered.', text: 'Recessed joints, metal screens and carefully resolved edges bring depth and texture to the exterior.', detail: '10 / Finishing · Material & proportion' },
     { label: 'The arrival landscape', title: 'A place comes together.', emphasis: 'together.', text: 'Paths meet entrances. Planting softens the edge of the building. The surrounding spaces complete the experience of arrival.', detail: '11 / Setting · Landscape & approach' },
-    { label: 'The completed vision', title: 'A vision, made tangible.', emphasis: 'tangible.', text: 'From the first excavation to the final facade, each stage has shaped the whole. Explore the Spoorthi approach and architectural concept collection.', detail: '12 / Architecture · The completed concept' },
+    { label: 'The completed vision', title: 'A vision, made tangible.', emphasis: 'tangible.', text: 'From the first excavation to the final facade, each stage has shaped the whole. Explore the Spoorthy approach and architectural concept collection.', detail: '12 / Architecture · The completed concept' },
     { label: 'Site infrastructure & utilities', title: 'Connections beneath it all.', emphasis: 'beneath it all.', text: 'Beyond the first building, an open service corridor reveals drainage runs, inspection chambers and protected utility conduits.', detail: '13 / Infrastructure · Drainage & utilities' },
     { label: 'Roof structure development', title: 'A framework for shelter.', emphasis: 'shelter.', text: 'Steel trusses span the new pavilion. Purlins, bracing and a partly installed roof deck reveal how the final overhead plane is assembled.', detail: '14 / Roof structure · Trusses & decking' },
     { label: 'Exterior wall development', title: 'Walls with purpose.', emphasis: 'purpose.', text: 'Masonry rises between concrete frames. Openings, lintels and wall ties establish the shape of the building envelope.', detail: '15 / Exterior walls · Masonry & openings' },
@@ -22,6 +22,6 @@ export const homeJourney = Object.freeze({
     { label: 'Building services & MEP', title: 'The systems behind the space.', emphasis: 'space.', text: 'Ventilation ducts, pipework and cable trays meet in a service court. Access clearances and coordinated routes give each system its place.', detail: '17 / Building services · Mechanical, electrical & plumbing' },
     { label: 'Exterior materials & detailing', title: 'Materials, resolved.', emphasis: 'resolved.', text: 'Stone courses, timber screens and metal flashings meet at the facade workshop. Joints and edges connect the material palette to the build.', detail: '18 / Materials · Stone, timber & metal' },
     { label: 'Final architectural transformation', title: 'From assembly to architecture.', emphasis: 'architecture.', text: 'The work areas fall behind as a finished courtyard building comes into view. Shaded terraces, deep reveals and a planted approach bring the composition together.', detail: '19 / Transformation · Form, shade & arrival' },
-    { label: 'Completed building reveal', title: 'The whole vision, revealed.', emphasis: 'revealed.', text: 'One continuous journey, from the ground beneath us to the spaces ahead. Continue into the Spoorthi story and discover the thinking behind the architecture.', detail: '20 / Completed concept · Continue to Spoorthi' },
+    { label: 'Completed building reveal', title: 'The whole vision, revealed.', emphasis: 'revealed.', text: 'One continuous journey, from the ground beneath us to the spaces ahead. Continue into the Spoorthy story and discover the thinking behind the architecture.', detail: '20 / Completed concept · Continue to Spoorthy' },
   ],
 })

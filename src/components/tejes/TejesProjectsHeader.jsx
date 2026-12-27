@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { archive } from '../../data/tejes/projectArchive.js'
 import { routePaths } from '../../data/routePaths.js'
+import BrandIdentity from '../layout/BrandIdentity.jsx'
 
 export default function TejesProjectsHeader() {
   const [open, setOpen] = useState(false)
@@ -20,7 +21,7 @@ export default function TejesProjectsHeader() {
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', outside) }
   }, [open])
   return <header className="tp-header">
-    <Link to={routePaths.tejes.home} aria-label="Tejes Interiors home"><img className="tp-logo" src="/assets/tejes/brand/wordmark.svg" width="140" height="60" alt="Tejes Interiors" /></Link>
+    <Link to={routePaths.tejes.home} aria-label="Tejas Interiors home"><BrandIdentity brandId="tejes" className="tp-logo" /></Link>
     <span className="tp-page-indicator"><LocalizedText>{"Projects"}</LocalizedText></span>
     <div className="tp-menu" ref={container} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
       <button ref={trigger} type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="tejes-projects-menu" onClick={() => setOpen(value => !value)}><LocalizedText>{"Menu "}</LocalizedText><span>{open ? <X size={16} /> : <Menu size={16} />}</span>

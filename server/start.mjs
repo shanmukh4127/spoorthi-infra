@@ -18,7 +18,7 @@ try {
     allowUnconfiguredAdmin: !production,
     notifications: notificationConfig(),
   })
-  app.server.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Spoorthi server listening on port ${port}.`))
+  app.server.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Spoorthy server listening on port ${port}.`))
   const stop = async () => { await app.close(); process.exit(0) }
   process.once('SIGINT', stop)
   process.once('SIGTERM', stop)

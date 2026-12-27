@@ -35,7 +35,7 @@ export default function ContactPage() {
       <span className="tc-hero-index" aria-hidden="true">01<br />—</span>
     </section>
 
-    <ConsultationRequest brand="Tejes Interiors" />
+    <ConsultationRequest brand="Tejas Interiors" />
     <section className="tc-enquiry-section" aria-label="Enquiry and contact information">
       <TejesContactEnquiryForm />
       <aside className="tc-information" aria-labelledby="contact-information-title"><p className="tc-label"><LocalizedText>{"Reach us"}</LocalizedText></p><h2 id="contact-information-title"><LocalizedText>{"Contact"}</LocalizedText><br /><LocalizedText>{"information"}</LocalizedText></h2><span className="tc-short-rule" />
@@ -43,7 +43,7 @@ export default function ContactPage() {
         <ContactInfoRow icon={Mail} label="Email us" value={details.email} href={details.email ? `mailto:${details.email}` : null} pending="Email address to be confirmed" />
         <ContactInfoRow icon={MapPin} label="Visit our studio" value={details.address} pending="Studio address to be confirmed" />
         <ContactInfoRow icon={Clock3} label="Studio hours" value={details.hours} pending="Business hours to be confirmed" />
-        <div className="tc-social"><span className="tc-short-rule" /><p className="tc-label"><LocalizedText>{"Follow us"}</LocalizedText></p>{socials.length ? <nav aria-label="Tejes social profiles">{socials.map(item => <a key={item.label} href={safeExternalUrl(item.url)} target="_blank" rel="noopener noreferrer"><LocalizedText>{item.label}</LocalizedText> <ArrowRight size={12} aria-hidden="true" /></a>)}</nav> : <p><LocalizedText>{"Confirmed social profiles will be added here."}</LocalizedText></p>}</div>
+        <div className="tc-social"><span className="tc-short-rule" /><p className="tc-label"><LocalizedText>{"Follow us"}</LocalizedText></p>{socials.length ? <nav aria-label="Tejas social profiles">{socials.map(item => <a key={item.label} href={safeExternalUrl(item.url)} target="_blank" rel="noopener noreferrer"><LocalizedText>{item.label}</LocalizedText> <ArrowRight size={12} aria-hidden="true" /></a>)}</nav> : <p><LocalizedText>{"Confirmed social profiles will be added here."}</LocalizedText></p>}</div>
       </aside>
       <div className="tc-editorial"><ContactPhoto media={contactPageMedia.detail} sizes="(max-width: 600px) 100vw, 26vw" /><blockquote><LocalizedText>{"Spaces"}</LocalizedText><br /><LocalizedText>{"that feel"}</LocalizedText><br /><LocalizedText>{"like you."}</LocalizedText><span /></blockquote></div>
     </section>

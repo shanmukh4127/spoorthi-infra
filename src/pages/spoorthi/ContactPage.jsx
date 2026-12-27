@@ -83,7 +83,7 @@ function ContactPage() {
             <aside className="contact-information">
               <p className="type-label"><LocalizedText>{"A considered beginning"}</LocalizedText></p><h2><LocalizedText>{contactPage.enquiry.title}</LocalizedText></h2><p><LocalizedText>{contactPage.enquiry.description}</LocalizedText></p>
               {contactReady && <dl>{details.email && <div><dt><LocalizedText>{"Email"}</LocalizedText></dt><dd><a href={`mailto:${details.email}`}>{details.email}</a></dd></div>}{details.phone && <div><dt><LocalizedText>{"Phone"}</LocalizedText></dt><dd><a href={`tel:${details.phone.replace(/[^+\d]/g, '')}`}>{details.phone}</a></dd></div>}{details.address && <div><dt><LocalizedText>{"Address"}</LocalizedText></dt><dd>{details.address}</dd></div>}</dl>}
-              <div className="contact-information__guide"><ClipboardList size={22} strokeWidth={1.4} aria-hidden="true" /><div><h3><LocalizedText>{"Start with a simple brief."}</LocalizedText></h3><p><LocalizedText>{"Send your project details using the form. Your enquiry goes directly to the Spoorthi team’s inbox."}</LocalizedText></p></div></div>
+              <div className="contact-information__guide"><ClipboardList size={22} strokeWidth={1.4} aria-hidden="true" /><div><h3><LocalizedText>{"Start with a simple brief."}</LocalizedText></h3><p><LocalizedText>{"Send your project details using the form. Your enquiry goes directly to the Spoorthy team’s inbox."}</LocalizedText></p></div></div>
               {!contactReady && <p className="contact-information__pending"><LocalizedText>{"Direct contact details are currently unavailable. You can still prepare and keep your project enquiry here."}</LocalizedText></p>}
               <TextLink to={routePaths.spoorthi.projects} variant="arrow"><LocalizedText>{"Find inspiration in our work"}</LocalizedText></TextLink>
             </aside>
@@ -100,7 +100,7 @@ function ContactPage() {
       <SectionWrapper id="project-planner" className="contact-estimate-section">
         <PageContainer><SectionHeading eyebrow={estimateCopy.eyebrow} title={estimateCopy.title} description={estimateCopy.introduction} /><SpoorthiEstimator onRequest={requestQuote} /></PageContainer>
       </SectionWrapper>
-      <ConsultationRequest brand="Spoorthi Infra" />
+      <ConsultationRequest brand="Spoorthy Infra" />
       <SectionWrapper className="contact-closing">
         <PageContainer><div className="contact-closing__layout"><div><PenTool size={28} strokeWidth={1.2} aria-hidden="true" /><SectionHeading eyebrow="Let’s make a beginning" title={contactPage.closing.title} /></div><nav aria-label="Continue from Contact"><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}><LocalizedText>{"Prepare an enquiry"}</LocalizedText></TextLink><TextLink to={routePaths.spoorthi.civilConstruction} variant="arrow"><LocalizedText>{"Explore construction"}</LocalizedText></TextLink></nav><ArrowUpRight className="contact-closing__arrow" size={74} strokeWidth={0.8} aria-hidden="true" /></div></PageContainer>
       </SectionWrapper>

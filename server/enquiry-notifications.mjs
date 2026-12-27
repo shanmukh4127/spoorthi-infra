@@ -1,3 +1,5 @@
+import { canonicalBrandName } from '../src/data/shared/brandNames.js'
+
 // Notifications contain a reference and brand only. The full brief stays in the inbox.
 export function createEnquiryNotifications(database, config = {}, origin) {
   database.exec('CREATE TABLE IF NOT EXISTS enquiry_notifications (id TEXT PRIMARY KEY, brand TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, next_attempt INTEGER NOT NULL DEFAULT 0, delivered INTEGER NOT NULL DEFAULT 0)')
@@ -5,7 +7,8 @@ export function createEnquiryNotifications(database, config = {}, origin) {
   let running = null
   let stopped = false
   async function deliver(row) {
-    const message = { from: config.from, to: [config.to], subject: `New ${row.brand} enquiry`, text: `A new enquiry has been received for ${row.brand}.\nReference: ${row.id}\nOpen the workspace: ${origin}/admin` }
+    const brand = canonicalBrandName(row.brand)
+    const message = { from: config.from, to: [config.to], subject: `New ${brand} enquiry`, text: `A new enquiry has been received for ${brand}.\nReference: ${row.id}\nOpen the workspace: ${origin}/admin` }
     if (config.deliver) return config.deliver(message)
     const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${config.apiKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify(message), signal: AbortSignal.timeout(10000) })
     if (!response.ok) throw new Error('Notification delivery failed')

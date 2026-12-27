@@ -1,6 +1,26 @@
-# Shared Spoorthi / Tejes server
+# Shared Spoorthy / Tejas server
 
 The repository includes a self-hosted Node.js server. Adding the code does **not** deploy it to the internet. Static-only hosting cannot run the database or upload endpoints.
+
+## Render-only deployment
+
+Use the existing Render web service to serve both brand sites, the shared admin dashboard, APIs, uploads, and SEO files from a single origin.
+
+| Render setting | Value |
+| --- | --- |
+| Build command | `npm ci --include=dev && npm run build` |
+| Start command | `npm start` |
+| Health check path | `/healthz` |
+| Public origin before the domain purchase | `PUBLIC_ORIGIN=https://spoorthi-infra.onrender.com` |
+| Node bind address | `HOST=0.0.0.0` |
+| Production mode | `NODE_ENV=production` |
+| SQLite and uploads | Set `SPOORTHI_DATA_DIR` to the existing persistent disk mount. For a new mount, use `/var/data` for both settings. |
+
+Keep the production admin credentials in Render's environment. Render supplies `PORT`. Verify the disk and data directory before deploying. If changing storage, back up the current database and uploads and restore them together at the target mount. Attaching a disk or saving environment changes can trigger a deploy. A fresh empty directory loads the site seed and contains none of the existing live enquiries or uploads.
+
+After deploying, test both public contact pages under the Render hostname. Confirm one labeled submission for each brand in the authenticated inbox. Verify an uploaded test image and both enquiry records after an authorized restart, then check `/healthz`, `/robots.txt`, `/sitemap.xml`, and canonical project URLs. Verify a backup by restoring a copy in a separate directory.
+
+When the client buys the domain, configure it under Render Custom Domains, verify HTTPS, and update `PUBLIC_ORIGIN` to the final HTTPS origin. Recheck admin sign-in, forms, SEO URLs, and uploads from that domain.
 
 ## Local setup
 
@@ -67,25 +87,23 @@ Contact forms submit to the shared enquiry inbox. Optional email notifications, 
 
 The frontend can be served by Vercel, but `server/start.mjs` must run separately on a Node-capable host with persistent storage. Vercel's static Vite output does not run the local Vite API plugin. Without a backend connection, `/api/public/projects` returns an error and the public project lists correctly remain unavailable. Do not replace that response with a static catalog: it would bypass saved Draft/deleted publication overrides.
 
-The committed `vercel.json` restores direct links under `/spoorthi`, `/tejes`, and `/admin`. It intentionally does not rewrite `/api`, `/uploads`, or missing assets to HTML. The backend HTTPS address has not been supplied, so API/upload proxy rules are not yet configured.
+The committed `vercel.json` sends page HTML, the matching JavaScript and CSS bundles, API calls, uploads, and SEO endpoints to the Render backend. Keeping the page and its bundles on one origin avoids version mismatches during independent deploys. Vercel serves static portfolio media.
 
-Once the real backend is hosted, prepare its connection **before** committing or deploying. In PowerShell, set `SPOORTHI_BACKEND_ORIGIN` to that backend's actual HTTPS origin (no path, credentials, query, or fragment), then run:
+To change the backend connection, set `SPOORTHI_BACKEND_ORIGIN` to the new backend's HTTPS origin (no path, credentials, query, or fragment), then run:
 
 ```powershell
 node scripts/configure-vercel-backend.mjs
 ```
 
-Alternatively pass the real HTTPS origin as the script's first argument. The script writes explicit external rewrites for `/api/:path*` and `/uploads/:path*` ahead of SPA routes. Review the resulting `vercel.json`; no push or deployment is performed by the script. Vercel reads this configuration before its build, so running the script inside `npm run build` would be too late. Setting an environment variable on Vercel alone does not generate those rewrites.
+Alternatively pass the HTTPS origin as the script's first argument. The script generates the proxy routes in `vercel.json`. Review and commit the configuration before deploying.
 
-Use Vercel's Vite preset, build command `npm run build`, and output `dist`. On the separate Node host, configure production credentials, persistent `SPOORTHI_DATA_DIR`, and `PUBLIC_ORIGIN` to the exact public Vercel frontend origin. Keep the existing Origin and CSRF checks enabled. API calls and uploads stay on the frontend origin through external rewrites; the existing host-only Secure session cookies do not require browser CORS changes. Preserve request Origin, cookies, CSRF headers, and response Set-Cookie in any additional backend reverse proxy. The backend must send its existing `Cache-Control: no-store` on public project and admin responses so publication changes are not served from a stale cache.
+Use Vercel's Vite preset, build command `npm run build`, and output `dist`. Build and deploy the same revision on Render so the Node server can serve the HTML and its bundles from `dist`. Configure production credentials, persistent `SPOORTHI_DATA_DIR`, and `PUBLIC_ORIGIN` as the exact public frontend origin. Keep Origin and CSRF checks enabled. Preserve request Origin, cookies, CSRF headers, and response Set-Cookie in any additional proxy. Public project and admin responses use `Cache-Control: no-store` so they reflect publication changes.
 
 Migrate the local SQLite workspace and `uploads/` together if existing locally added projects must appear online. Do not commit storage or copy administrator/enquiry data into a public JSON snapshot. Keep required legacy `public/assets/projects/` assets with the frontend build. The initial source seed is used only for a new empty backend database; it is not the same as the current local SQLite workspace.
 
 After a separately approved deployment, verify:
 
-- Direct navigation and refresh on a project detail route return the SPA, while nonexistent API/assets remain errors.
+- Direct navigation and refresh on a published project return that project's metadata. Check the public `/sitemap.xml`, `/robots.txt`, and `/healthz`. Missing routes and assets should return errors.
 - `/api/public/projects` returns JSON with the intended published records; Draft/deleted and homepage-disabled projects stay excluded from their intended surfaces.
 - Every selected homepage project has its own 2D, 3D, and final-output scroll story at phone and desktop widths. Reduced-motion mode exposes the reading view.
 - Uploaded images load through `/uploads`, and admin login/save/upload/logout retain session, CSRF, and publication behavior.
-
-No backend address, hosting account, persistent disk, credentials, push, or deployment has been created by this preparation.

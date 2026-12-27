@@ -9,10 +9,11 @@ import { availableConsultations } from '../src/data/shared/consultation.js'
 import { publicTestimonials } from '../src/data/shared/testimonials.js'
 import { publicPricing } from '../src/data/shared/publicPricing.js'
 import { createEnquiryNotifications } from './enquiry-notifications.mjs'
-import { renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
+import { findPageMetadata, renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
 import { createExperienceStore } from './experience-metrics.mjs'
 import { createBookingNotifications } from './booking-notifications.mjs'
 import { bookingNotice } from '../src/data/shared/leadPipeline.js'
+import { brandNames, canonicalBrandName, spoorthyName, tejasName, withCanonicalBrand } from '../src/data/shared/brandNames.js'
 
 const SESSION_SECONDS = 8 * 60 * 60
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -33,14 +34,22 @@ function verifyPassword(password, encoded) {
   return actual.length === expected.length && timingSafeEqual(actual, expected)
 }
 
+function normalizeWorkspaceBrands(workspace) {
+  const { defaultBrand, testimonials } = workspace.settings
+  const settings = { ...workspace.settings }
+  if (defaultBrand) settings.defaultBrand = canonicalBrandName(defaultBrand)
+  if (Array.isArray(testimonials)) settings.testimonials = testimonials.map(withCanonicalBrand)
+  return { ...workspace, projects: workspace.projects.map(withCanonicalBrand), enquiries: workspace.enquiries.map(withCanonicalBrand), settings }
+}
+
 function validateDatabase(value) {
   if (!value || !Array.isArray(value.projects) || value.projects.length > 1000 || !Array.isArray(value.services) || value.services.length > 100 || !Array.isArray(value.enquiries) || value.enquiries.length > 1000 || !value.settings || typeof value.settings !== 'object') throw new Error('Invalid workspace data.')
   if (value.services.some(item => !item || typeof item.name !== 'string' || !['Published', 'Draft'].includes(item.status)) || value.enquiries.some(item => !item || typeof item.name !== 'string' || typeof item.subject !== 'string' || !['New', 'In review', 'Replied'].includes(item.status))) throw new Error('Invalid service or enquiry record.')
-  if (!['all', 'Spoorthi Infra', 'Tejes Interiors'].includes(value.settings.defaultBrand || 'all')) throw new Error('Invalid workspace preference.')
+  const workspace = normalizeWorkspaceBrands(value)
+  if (!['all', ...brandNames].includes(workspace.settings.defaultBrand || 'all')) throw new Error('Invalid workspace preference.')
   const ids = new Set()
-  const allowedBrands = ['Spoorthi Infra', 'Tejes Interiors']
-  for (const project of value.projects) {
-    if (!project || typeof project.id !== 'string' || !/^[a-z0-9-]{1,100}$/i.test(project.id) || ids.has(project.id) || typeof project.title !== 'string' || !project.title.trim() || project.title.length > 200 || typeof project.category !== 'string' || project.category.length > 200 || !allowedBrands.includes(project.brand) || !['Published', 'Draft'].includes(project.status || 'Published')) throw new Error('Invalid project record.')
+  for (const project of workspace.projects) {
+    if (!project || typeof project.id !== 'string' || !/^[a-z0-9-]{1,100}$/i.test(project.id) || ids.has(project.id) || typeof project.title !== 'string' || !project.title.trim() || project.title.length > 200 || typeof project.category !== 'string' || project.category.length > 200 || !brandNames.includes(project.brand) || !['Published', 'Draft'].includes(project.status || 'Published')) throw new Error('Invalid project record.')
     for (const key of ['description', 'location', 'serviceNeeded', 'area']) if (project[key] != null && (typeof project[key] !== 'string' || project[key].length > 4000)) throw new Error('Invalid project details.')
     if (project.showOnHomepage != null && typeof project.showOnHomepage !== 'boolean') throw new Error('Homepage selection must be true or false.')
     ids.add(project.id)
@@ -49,7 +58,7 @@ function validateDatabase(value) {
     }
   }
   if (JSON.stringify(value).length > 2 * 1024 * 1024) throw new Error('Workspace data is too large.')
-  return { projects: value.projects, services: value.services, enquiries: value.enquiries, settings: value.settings, initialized: true }
+  return { projects: workspace.projects, services: workspace.services, enquiries: workspace.enquiries, settings: workspace.settings, initialized: true }
 }
 
 async function readJson(request, maxBytes = MAX_BODY_BYTES) {
@@ -96,7 +105,11 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const enquiryAttempts = new Map()
   const developmentSessions = new Set()
   const localAccess = request => !secureCookies && localDevelopmentAccess?.(request) === true
-  const readWorkspace = () => { const row = database.prepare('SELECT revision,payload FROM workspace WHERE id=1').get(); const payload = JSON.parse(row.payload); return { ...payload, projects: getWorkspaceProjects(payload.projects), revision: row.revision } }
+  const readWorkspace = () => {
+    const row = database.prepare('SELECT revision,payload FROM workspace WHERE id=1').get()
+    const payload = normalizeWorkspaceBrands(JSON.parse(row.payload))
+    return { ...payload, projects: getWorkspaceProjects(payload.projects), revision: row.revision }
+  }
   const sessionFor = request => {
     const token = (request.headers.cookie || '').split(';').map(part => part.trim()).find(part => part.startsWith('spoorthi_session='))?.slice('spoorthi_session='.length)
     if (!token || !/^[a-f0-9]{64}$/.test(token)) return null
@@ -129,7 +142,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         if (pathname === '/api/public/projects' && request.method === 'GET') {
           const workspace = readWorkspace()
           // Include Draft overrides while merging; never send their content publicly.
-          return send(response, 200, { projects: getPublicProjects(workspace.projects), services: workspace.services.filter(service => service.status === 'Published'), testimonials: [...publicTestimonials(workspace.settings, 'Spoorthi Infra'), ...publicTestimonials(workspace.settings, 'Tejes Interiors')] })
+          return send(response, 200, { projects: getPublicProjects(workspace.projects), services: workspace.services.filter(service => service.status === 'Published'), testimonials: [...publicTestimonials(workspace.settings, 'Spoorthy Infra'), ...publicTestimonials(workspace.settings, 'Tejas Interiors')] })
         }
         if (pathname === '/api/public/consultations' && request.method === 'GET') {
           const workspace = readWorkspace()
@@ -157,7 +170,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
           const workspace = readWorkspace()
           const id = `enquiry-${body.submissionId}`
           if (workspace.enquiries.some(item => item.id === id)) return send(response, 200, { ok: true })
-          const brand = body.brand === 'Tejes Interiors' ? 'Tejes Interiors' : 'Spoorthi Infra'
+          const brand = canonicalBrandName(body.brand) === tejasName ? tejasName : spoorthyName
           const bookingSlot = body.bookingSlot || ''
           if (bookingSlot && !availableConsultations(workspace.settings.consultation, workspace.enquiries).includes(bookingSlot)) return send(response, 409, { error: 'That consultation time is no longer available. Please choose another.' })
           const now = Date.now()
@@ -246,7 +259,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
       if (!['GET', 'HEAD'].includes(request.method)) return send(response, 405, { error: 'Method not allowed.' })
       if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
         const content = pathname === '/sitemap.xml' ? sitemapXml(origin, getPublicProjects(readWorkspace().projects)) : robotsText(origin)
-        response.writeHead(200, { 'Content-Type': pathname === '/sitemap.xml' ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8' })
+        response.writeHead(200, { 'Content-Type': pathname === '/sitemap.xml' ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' })
         return response.end(request.method === 'HEAD' ? undefined : content)
       }
       const isUpload = pathname.startsWith('/uploads/')
@@ -260,11 +273,19 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         filename = path.join(root, 'index.html')
       }
       let bytes = await readFile(filename)
-      if (filename === path.join(root, 'index.html') && !isUpload) bytes = Buffer.from(renderPageMetadata(bytes.toString('utf8'), pathname === '/index.html' ? '/' : pathname, origin, getPublicProjects(readWorkspace().projects)))
-      response.writeHead(200, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': isUpload ? 'public, max-age=31536000, immutable' : 'no-cache', ...(isUpload ? { 'Content-Security-Policy': "default-src 'none'; sandbox" } : {}) })
+      let status = 200
+      if (filename === path.join(root, 'index.html') && !isUpload) {
+        const pagePath = pathname === '/index.html' ? '/' : pathname
+        const projects = getPublicProjects(readWorkspace().projects)
+        const metadata = findPageMetadata(pagePath, projects)
+        if (!metadata) status = 404
+        bytes = Buffer.from(renderPageMetadata(bytes.toString('utf8'), pagePath, origin, projects, metadata))
+      }
+      const versionedBundle = /^\/assets\/[^/]+-[\w-]{8}\.(js|css)$/.test(pathname)
+      response.writeHead(status, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': isUpload || versionedBundle ? 'public, max-age=31536000, immutable' : 'no-cache', ...(isUpload ? { 'Content-Security-Policy': "default-src 'none'; sandbox" } : {}) })
       response.end(request.method === 'HEAD' ? undefined : bytes)
     } catch (error) {
-      send(response, error.status || (error instanceof SyntaxError || /^Invalid |^Project media|^Workspace/.test(error.message) ? 400 : 500), { error: error.status || /^Invalid |^Project media|^Workspace/.test(error.message) ? error.message : 'The server could not complete this request.' })
+      send(response, error.status || (error instanceof SyntaxError || error instanceof URIError || /^Invalid |^Project media|^Workspace/.test(error.message) ? 400 : 500), { error: error.status || /^Invalid |^Project media|^Workspace/.test(error.message) ? error.message : 'The server could not complete this request.' })
     }
   }
   const server = http.createServer(handler)

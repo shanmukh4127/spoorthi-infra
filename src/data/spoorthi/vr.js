@@ -6,7 +6,7 @@ const spatialMedia = {
   width: 1536, height: 1024, objectPosition: 'center', isDemo: true,
 }
 export const spoorthiVr = Object.freeze({
-  intro: { eyebrow: 'Spoorthi Infra / Spatial experience', title: 'A new perspective.', description: 'Look closer at the spaces you imagine. Explore an interior concept, from its materials to its connection with the outdoors.' },
+  intro: { eyebrow: 'Spoorthy Infra / Spatial experience', title: 'A new perspective.', description: 'Look closer at the spaces you imagine. Explore an interior concept, from its materials to its connection with the outdoors.' },
   portal: {
     title: 'Explore an interior concept',
     media: spatialMedia,

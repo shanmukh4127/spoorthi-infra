@@ -19,8 +19,8 @@ export const homeSectionRegistry = Object.freeze({
   'vr-experience': { component: 'VrExperienceSection', purpose: 'Immersive experience offering' },
   projects: { component: 'ProjectsSection', purpose: 'Selected work preview' },
   process: { component: 'ProcessSection', purpose: 'Working process' },
-  'why-spoorthi': { component: 'WhyChooseUsSection', purpose: 'Spoorthi differentiators' },
-  'why-tejes': { component: 'WhyChooseUsSection', purpose: 'Tejes differentiators' },
+  'why-spoorthi': { component: 'WhyChooseUsSection', purpose: 'Spoorthy differentiators' },
+  'why-tejes': { component: 'WhyChooseUsSection', purpose: 'Tejas differentiators' },
   cta: { component: 'CTASection', purpose: 'Conversion and inquiry prompt' },
   footer: { component: 'Footer', purpose: 'Site footer' },
 })

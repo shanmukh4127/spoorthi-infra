@@ -128,7 +128,7 @@ export default function SpoorthiHomeJourney({ background = false }) {
     </div>
   </div>
 
-  return <section ref={sectionRef} style={{ '--journey-chapters': homeJourney.stages.length }} className={`si-journey${fallback ? ' si-journey--static' : ''}`} aria-label="Spoorthi construction journey" data-chapter={active + 1} data-scene-status={fallback ? (status === 'error' ? 'error' : 'static') : status}>
+  return <section ref={sectionRef} style={{ '--journey-chapters': homeJourney.stages.length }} className={`si-journey${fallback ? ' si-journey--static' : ''}`} aria-label="Spoorthy construction journey" data-chapter={active + 1} data-scene-status={fallback ? (status === 'error' ? 'error' : 'static') : status}>
     <div className="si-journey__viewport" ref={viewportRef}>
       <div className="si-journey__scene" ref={sceneRef} aria-hidden="true" />
       <div className="si-journey__poster" aria-hidden="true"><img src="/assets/spoorthi/cinematic/construction-reference-1600.webp" srcSet="/assets/spoorthi/cinematic/construction-reference-640.webp 640w, /assets/spoorthi/cinematic/construction-reference-960.webp 960w, /assets/spoorthi/cinematic/construction-reference-1600.webp 1600w, /assets/spoorthi/cinematic/construction-reference-2560.webp 2560w" sizes={fallback ? '90vw' : '100vw'} alt="" width="5408" height="3600" loading="eager" fetchPriority="high" /></div>
@@ -139,13 +139,13 @@ export default function SpoorthiHomeJourney({ background = false }) {
           <p className="si-journey__label"><span>{number(index + 1)}</span><LocalizedText>{step.label}</LocalizedText></p>
           <h2>{step.title.slice(0, step.title.indexOf(step.emphasis))}<em>{step.emphasis}</em>{step.title.slice(step.title.indexOf(step.emphasis) + step.emphasis.length)}</h2><p className="si-journey__description"><LocalizedText>{step.text}</LocalizedText></p>
           <span className="si-journey__detail"><LocalizedText>{step.detail}</LocalizedText></span>
-          {index === homeJourney.stages.length - 1 && <a href="#spoorthi-home-content" tabIndex={!fallback && active !== index ? -1 : undefined} className="si-journey__continue"><LocalizedText>{"Discover Spoorthi "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>}
+          {index === homeJourney.stages.length - 1 && <a href="#spoorthi-home-content" tabIndex={!fallback && active !== index ? -1 : undefined} className="si-journey__continue"><LocalizedText>{"Discover Spoorthy "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>}
         </article>)}
       </div>
-      {!fallback && <a className="si-journey__mobile-cta" href="#spoorthi-home-content"><LocalizedText>{"Discover Spoorthi "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>}
+      {!fallback && <a className="si-journey__mobile-cta" href="#spoorthi-home-content"><LocalizedText>{"Discover Spoorthy "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>}
       <div className="si-journey__foot">
         <div className="si-journey__scroll"><ArrowDown size={16} aria-hidden="true" /><span><LocalizedText>{"Scroll to explore"}</LocalizedText><br /><small><LocalizedText>{"Reverse to retrace the journey"}</LocalizedText></small></span></div>
-        <p className="si-journey__notice">{fallback ? 'Reference photograph · Not a Spoorthi project' : homeJourney.notice}</p>
+        <p className="si-journey__notice">{fallback ? 'Reference photograph · Not a Spoorthy project' : homeJourney.notice}</p>
         <div className="si-journey__progress" ref={progressRef} aria-label={`Chapter ${active + 1} of ${homeJourney.stages.length}`}><span>{number(active + 1)}</span><i aria-hidden="true"><b /></i><span>{number(homeJourney.stages.length)}</span></div>
       </div>
       {!fallback && status === 'loading' && <SceneLoading brand="spoorthi" progress={loadProgress} onContinue={readIntroduction} />}

@@ -1,5 +1,5 @@
 {
-  "purpose": "Illustrative civil construction scene, never a verified Spoorthi project",
+  "purpose": "Illustrative civil construction scene, never a verified Spoorthy project",
   "assetSources": [
     {
       "id": "concrete_slab_wall",
@@ -172,8 +172,8 @@
     },
     {
       "file": "CET200-LICENSE.txt",
-      "bytes": 11560,
-      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
       "file": "CET200-MODIFICATIONS.txt",
@@ -182,8 +182,8 @@
     },
     {
       "file": "CET200-NOTICE.txt",
-      "bytes": 141,
-      "sha256": "c752a8cf2d456b9f6de2e6fb506a9e81ea86ac4c21a0d961d762288d037161e9"
+      "bytes": 137,
+      "sha256": "2f022717dc83fa49c15a270b3e79cea77e3f9e942990c66f0ea60550f52ec31c"
     },
     {
       "file": "construction-reference-1600.webp",

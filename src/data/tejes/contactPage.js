@@ -51,7 +51,7 @@ export function createContactEnquiryPayload(draft) {
 }
 
 export function formatContactEnquiry(payload) {
-  return ['TEJES INTERIORS — PROJECT ENQUIRY', 'Enquiry details', '',
+  return ['TEJAS INTERIORS — PROJECT ENQUIRY', 'Enquiry details', '',
     `Name: ${payload.name}`, `Email: ${payload.email}`, `Phone: ${payload.phone || 'Not provided'}`,
     `Project type: ${payload.projectType}`, `Property type: ${payload.propertyType || 'To discuss'}`,
     `Approximate location: ${payload.location || 'To discuss'}`, `Services: ${payload.services.join(', ') || 'To discuss'}`,

@@ -14,7 +14,7 @@ import { createFoliageTexture } from './foliageTexture.js'
 import { addFinalConstructionStages } from './finalConstructionStages.js'
 
 // One continuous civil-construction environment, in metres. This remains an
-// illustrative model, not a representation of a verified Spoorthi client site.
+// illustrative model, not a representation of a verified Spoorthy client site.
 // The existing renderer, on-demand drawing and scroll camera architecture stay.
 export async function createArchitecturalScene(host, onProgress, { signal } = {}) {
   const compact = window.matchMedia('(max-width: 767px)').matches
@@ -69,7 +69,7 @@ export async function createArchitecturalScene(host, onProgress, { signal } = {}
     const servicePipe = applyWorldUv(material({ ...metalMaps, map: null, color: '#718489', metalness: .28, roughness: .58 }), .65, { variation: .025, grain: .015, minRoughness: .42 })
     const steel = applyWorldUv(material({ ...metalMaps, map: null, color: '#929d9e', metalness: .94, roughness: .5 }), 1.3, { variation: .04, grain: .015, minRoughness: .32 })
     const rebar = applyWorldUv(material({ ...metalMaps, color: '#9e8c77', metalness: .68, roughness: .88 }), 1.2, { variation: .09, grain: .02, weathering: .2, minRoughness: .66 })
-    // Facet colours sampled from the official supplied Spoorthi logo.
+    // Facet colours sampled from the official supplied Spoorthy logo.
     const amber = applyWorldUv(material({ ...metalMaps, map: null, color: '#c99539', metalness: .07, roughness: .58 }), .8, { variation: .04, grain: .015, weathering: .14, minRoughness: .46 })
     const orange = applyWorldUv(material({ ...metalMaps, map: null, color: '#bc783f', metalness: .06, roughness: .66 }), .8, { variation: .04, grain: .015, weathering: .15, minRoughness: .5 })
     const red = material({ color: '#d92927', roughness: .65 })

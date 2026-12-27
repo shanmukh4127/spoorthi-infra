@@ -16,7 +16,7 @@ export function bookingNotice(previous, next) {
   if (!previous?.id || !previous.bookingSlot || previous.bookingStatus === next?.bookingStatus) return null
   const allowed = previous.bookingStatus === 'Requested' ? ['Confirmed', 'Cancelled'] : previous.bookingStatus === 'Confirmed' ? ['Cancelled'] : []
   if (!allowed.includes(next.bookingStatus) || typeof previous.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(previous.email)) return null
-  return { id: `${previous.id}:${next.bookingStatus}`, recipient: previous.email, brand: previous.brand || 'Spoorthi Infra', slot: previous.bookingSlot, status: next.bookingStatus, language: previous.language === 'te' ? 'te' : 'en' }
+  return { id: `${previous.id}:${next.bookingStatus}`, recipient: previous.email, brand: previous.brand || 'Spoorthy Infra', slot: previous.bookingSlot, status: next.bookingStatus, language: previous.language === 'te' ? 'te' : 'en' }
 }
 
 export function pipelineSummary(enquiries, now = Date.now()) {

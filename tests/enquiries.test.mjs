@@ -32,12 +32,16 @@ test('public enquiries validate, persist, remain private and appear in the authe
     const stale = await (await fetch(`${base}/api/admin/database`, { headers: auth })).json()
     assert.equal((await post(draft)).status, 201)
     assert.equal((await post(draft)).status, 200)
-    assert.equal((await post({ ...draft, submissionId: randomUUID() })).status, 201)
+    const tejesDraft = { ...draft, brand: 'Tejes Interiors', type: 'interior', message: 'Tejas interior planning test', submissionId: randomUUID() }
+    assert.equal((await post(tejesDraft)).status, 201)
     const inbox = await (await fetch(`${base}/api/admin/database`, { headers: auth })).json()
     assert.equal(inbox.enquiries.length, 2)
-    assert.equal(inbox.enquiries[0].message, draft.message)
-    assert.equal(inbox.enquiries[0].email, draft.email)
-    assert.equal(inbox.enquiries[0].status, 'New')
+    for (const [brand, message] of [['Spoorthy Infra', draft.message], ['Tejas Interiors', tejesDraft.message]]) {
+      const entry = inbox.enquiries.find(enquiry => enquiry.brand === brand)
+      assert.equal(entry?.message, message)
+      assert.equal(entry.email, draft.email)
+      assert.equal(entry.status, 'New')
+    }
     assert.notEqual(inbox.enquiries[0].id, inbox.enquiries[1].id)
     const publicData = await (await fetch(`${base}/api/public/projects`)).json()
     assert.equal(publicData.enquiries, undefined)

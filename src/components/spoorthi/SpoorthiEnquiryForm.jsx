@@ -58,7 +58,7 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
       const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...draft, context: estimateContext || '', submissionId: submission.current.id }), signal: AbortSignal.timeout(20000) })
       const result = await response.json()
       if (!response.ok || result.ok !== true) { if (result.errors) setErrors(result.errors); throw new Error(result.error || 'Your enquiry could not be sent.') }
-      setStatus('Your enquiry has been sent to Spoorthi Infra. The team can now review it in their inbox.', 'success')
+      setStatus('Your enquiry has been sent to Spoorthy Infra. The team can now review it in their inbox.', 'success')
       successDialog.current?.showModal()
     } catch (error) {
       setStatus(`${error.name === 'TimeoutError' ? 'The request timed out. Please try again.' : error.message || 'Your enquiry could not be sent. Please try again.'} Your details are still here.`, 'error')
@@ -89,7 +89,7 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
     link.click()
     link.remove()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setStatus('Your enquiry download is ready. It has not been sent to Spoorthi Infra.')
+    setStatus('Your enquiry download is ready. It has not been sent to Spoorthy Infra.')
   }
 
   function clearDraft() {
@@ -125,9 +125,9 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
       <p className={`contact-enquiry__status${status && feedback.kind ? ` contact-enquiry__status--${feedback.kind}` : ''}`} role={feedback.kind === 'error' ? 'alert' : 'status'} aria-live="polite">{t(status)}</p>
       <dialog className="enquiry-confirmation" ref={successDialog} aria-labelledby="enquiry-confirmation-title" aria-describedby="enquiry-confirmation-description">
         <div className="enquiry-confirmation__icon"><Check size={36} strokeWidth={1.8} aria-hidden="true" /></div>
-        <p className="enquiry-confirmation__eyebrow"><LocalizedText>{"Spoorthi Infra"}</LocalizedText></p>
+        <p className="enquiry-confirmation__eyebrow"><LocalizedText>{"Spoorthy Infra"}</LocalizedText></p>
         <h2 id="enquiry-confirmation-title">{t('Enquiry sent successfully')}</h2>
-        <p id="enquiry-confirmation-description">{t('Thank you for getting in touch. Your project details have been received by the Spoorthi team.')}</p>
+        <p id="enquiry-confirmation-description">{t('Thank you for getting in touch. Your project details have been received by the Spoorthy team.')}</p>
         <Button onClick={() => successDialog.current?.close()}><LocalizedText>{"Done "}</LocalizedText><Check size={17} aria-hidden="true" /></Button>
       </dialog>
       {brief && (
@@ -138,7 +138,7 @@ function SpoorthiEnquiryForm({ draft, setDraft, nameRef, estimateContext, onClea
           <div className="contact-enquiry__actions">
             <Button variant="secondary" onClick={downloadBrief}><Download size={16} aria-hidden="true" /><LocalizedText>{" Download enquiry"}</LocalizedText></Button>
             <Button variant="text" loading={copying} onClick={copyBrief}><Copy size={16} aria-hidden="true" /><LocalizedText>{" Copy enquiry"}</LocalizedText></Button>
-            {contactPage.details.email && <a className="ui-link" href={`mailto:${contactPage.details.email}?subject=${encodeURIComponent('Project enquiry — Spoorthi Infra')}&body=${encodeURIComponent(brief)}`}><LocalizedText>{"Open in email "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {contactPage.details.email && <a className="ui-link" href={`mailto:${contactPage.details.email}?subject=${encodeURIComponent('Project enquiry — Spoorthy Infra')}&body=${encodeURIComponent(brief)}`}><LocalizedText>{"Open in email "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
         </div>
       )}

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { defaultConsultation, validConsultation } from '../../data/shared/consultation.js'
 
 const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const brands = ['Spoorthi Infra', 'Tejes Interiors']
+const brands = ['Spoorthy Infra', 'Tejas Interiors']
 
 export default function AdminWorkspaceFeatures({ settings, onSave }) {
   const [consultation, setConsultation] = useState(() => ({ ...defaultConsultation, ...settings.consultation }))

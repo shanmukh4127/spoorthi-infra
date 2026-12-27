@@ -74,7 +74,7 @@ function MediaViewer({ viewer, onClose, onStep, closeRef, dialogRef }) {
 export default function ProjectDetailPage() {
   const { projectId } = useParams()
   const { projects, status } = usePublicProjects()
-  const project = useMemo(() => { const record = projects.find(item => item.id === projectId && item.brand === 'Tejes Interiors'); return record ? publicTejesProject({ ...record, coverImage: record.coverImage || record.finalOutputImage || record.threeDImage || record.twoDImage }) : null }, [projects, projectId])
+  const project = useMemo(() => { const record = projects.find(item => item.id === projectId && item.brand === 'Tejas Interiors'); return record ? publicTejesProject({ ...record, coverImage: record.coverImage || record.finalOutputImage || record.threeDImage || record.twoDImage }) : null }, [projects, projectId])
   const [activeStage, setActiveStage] = useState('stage-2d')
   const [viewer, setViewer] = useState(null)
   const closeRef = useRef(null)
@@ -172,7 +172,7 @@ export default function ProjectDetailPage() {
       <section className="tp-closing td-closing" aria-labelledby="detail-closing-title"><div><p className="tp-kicker"><LocalizedText>{"Let’s create together"}</LocalizedText></p><h2 id="detail-closing-title"><LocalizedText>{"Your space deserves its own story."}</LocalizedText></h2></div><p><LocalizedText>{"Have a space in mind? Let’s explore what it could become."}</LocalizedText></p><Link className="tp-start" to={routePaths.tejes.contact}><LocalizedText>{"Start a project "}</LocalizedText><ArrowRight size={13} aria-hidden="true" /></Link></section>
     </main>
     <TejesProjectsFooter />
-    <ShortlistPrompt projects={projects.filter(record => record.brand === 'Tejes Interiors')} collectionPath={routePaths.tejes.projects} />
+    <ShortlistPrompt projects={projects.filter(record => record.brand === 'Tejas Interiors')} collectionPath={routePaths.tejes.projects} />
     <MediaViewer viewer={viewer} onClose={() => setViewer(null)} onStep={stepViewer} closeRef={closeRef} dialogRef={dialogRef} />
   </div>
 }

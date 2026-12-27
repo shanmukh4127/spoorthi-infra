@@ -12,21 +12,19 @@ test('company story preserves section order and publishes only approved leadersh
     const { companyStory } = await server.ssrLoadModule('/src/data/spoorthi/companyStory.js')
     const render = () => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Home)))
     const baseline = render()
-    assert.ok(baseline.indexOf('id="spoorthi-home-content"') < baseline.indexOf('id="spoorthi-demo-projects"'))
-    assert.ok(baseline.indexOf('id="spoorthi-demo-projects"') < baseline.indexOf('id="our-approach"'))
-    assert.deepEqual([...baseline.matchAll(/data-story-section="([^"]+)"/g)].map(m => m[1]), ['leadership', 'about', 'purpose', 'milestones', 'projects', 'capabilities', 'contact'])
-    assert.match(baseline, /Pending client confirmation/)
-    assert.match(baseline, /not completed Spoorthi client projects/)
+    const projectsPosition = baseline.indexOf('id="spoorthi-demo-projects"')
+    assert.ok(projectsPosition >= 0 && projectsPosition < baseline.indexOf('id="spoorthi-home-content"'))
+    assert.deepEqual([...baseline.matchAll(/data-story-section="([^"]+)"/g)].map(m => m[1]), ['leadership', 'about', 'milestones', 'capabilities', 'contact'])
+    assert.match(baseline, /following client confirmation/)
+    assert.match(baseline, /do not represent completed client work/)
     assert.match(baseline, /href="\/spoorthi\/contact"/)
     companyStory.founder = { approved: false, name: 'UNAPPROVED_PERSON', role: 'UNAPPROVED_ROLE', biography: 'UNAPPROVED_BIO' }
-    companyStory.vision = { approved: false, text: 'UNAPPROVED_VISION' }
     companyStory.milestones = [{ approved: false, title: 'UNAPPROVED_AWARD' }]
     assert.doesNotMatch(render(), /UNAPPROVED_/)
     companyStory.founder = { approved: true, name: 'Approved test name', role: 'Approved test role', biography: 'Approved test biography' }
-    companyStory.vision = { approved: true, text: 'Approved test vision' }
     companyStory.milestones.push({ approved: true, date: 'Approved test date', title: 'Approved test milestone', description: 'Approved test context' })
     const approved = render()
-    for (const text of ['Approved test name', 'Approved test biography', 'Approved test vision', 'Approved test milestone']) assert.ok(approved.includes(text))
+    for (const text of ['Approved test name', 'Approved test biography', 'Approved test milestone']) assert.ok(approved.includes(text), text)
     assert.doesNotMatch(approved, /UNAPPROVED_/)
   } finally {
     await server.close()

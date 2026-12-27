@@ -59,10 +59,16 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
     const stackedLayout = window.matchMedia(stackedQuery)
     let frame = 0
     let descriptionTravel = 164
-    const measureDescriptions = () => {
+    let scrollTravel
+    let stickyTop
+    let lastProgress
+    const measure = () => {
       const height = Math.max(...descriptions.map(description => description.offsetHeight))
       descriptionStack.style.height = `${height}px`
       descriptionTravel = height + 24
+      scrollTravel = Math.max(1, element.offsetHeight - pin.offsetHeight)
+      stickyTop = parseFloat(getComputedStyle(pin).top) || 0
+      lastProgress = undefined
       if (stackedLayout.matches) {
         // Fit long descriptions and enlarged text without hiding the stage image.
         const chromeHeight = Math.max(...cards.map(card => card.querySelector('.tfp-card-heading').offsetHeight + card.querySelector('figcaption').offsetHeight))
@@ -76,10 +82,12 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
       if (bounds.bottom < 0 || bounds.top > height) return
       const stacked = stackedLayout.matches
       // Settled holds bracket each exchange before the sticky viewport releases.
-      const stickyTop = parseFloat(getComputedStyle(element).getPropertyValue('--tfp-header-offset')) || 0
-      const progress = clamp((stickyTop - bounds.top) / Math.max(1, element.offsetHeight - pin.offsetHeight))
-      const first = ease((progress - (stacked ? .1 : .16)) / .22)
-      const second = ease((progress - (stacked ? .54 : .58)) / .22)
+      const progress = clamp((stickyTop - bounds.top) / scrollTravel)
+      if (progress === lastProgress) return
+      lastProgress = progress
+      const transitionLength = stacked ? .16 : .22
+      const first = ease((progress - (stacked ? .14 : .16)) / transitionLength)
+      const second = ease((progress - (stacked ? .55 : .58)) / transitionLength)
       const nearest = first < .5 ? 0 : second < .5 ? 1 : 2
       hint.style.opacity = (first > 0 && first < 1) || (second > 0 && second < 1) ? 0 : 1
       element.dataset.progress = progress.toFixed(3)
@@ -106,15 +114,15 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
       setActive(previous => previous === nearest ? previous : nearest)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
-    const observer = new ResizeObserver(() => { measureDescriptions(); schedule() })
+    const observer = new ResizeObserver(() => { measure(); schedule() })
+    observer.observe(element)
+    observer.observe(pin)
     descriptions.forEach(description => observer.observe(description))
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    measureDescriptions()
+    measure()
     update()
     return () => {
       window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
       observer.disconnect()
       cancelAnimationFrame(frame)
       delete element.dataset.progress
@@ -124,7 +132,7 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
   }, [animated, stages])
 
   return <article className={`tfp-project ${animated ? 'tfp-project--animated' : 'tfp-project--static'}`} id={`featured-${project.id}`} ref={root} aria-label={project.title}>
-    {animated && stages.map((stage, i) => <span key={stage.key} className="tfp-stage-anchor" id={`featured-${project.id}-${i}`} style={{ top: `${stageStops[i] * 300}svh` }} aria-hidden="true" />)}
+    {animated && stages.map((stage, i) => <span key={stage.key} className="tfp-stage-anchor" id={`featured-${project.id}-${i}`} style={{ top: `calc(var(--tfp-scroll-travel) * ${stageStops[i]})` }} aria-hidden="true" />)}
     <div className="tfp-project-pin">
     {animated && <div className="tfp-project-side">
       <div className="tfp-project-copy">

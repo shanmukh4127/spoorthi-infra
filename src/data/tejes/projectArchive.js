@@ -7,7 +7,7 @@ const media = (key, alt, title, description) => ({ image: images[key], alt, titl
 const planMedia = { image: planStudy, alt: 'Illustrative residential floor-plan study, not an approved client drawing', title: 'Furnished concept plan', description: 'Furniture placement and room relationships · Not an approved drawing', status: 'Illustrative planning study' }
 const flowMedia = { image: flowStudy, alt: 'Illustrative spatial-flow diagram, not an approved client drawing', title: 'Spatial flow study', description: 'Conceptual circulation and room relationships · Not to scale', status: 'Illustrative planning study' }
 
-// Visual studies model the approved layout. Null fields await Tejes project records.
+// Visual studies model the approved layout. Null fields await Tejas project records.
 const project = ({ id, number, title, label, description, image, alt, featured = false, detail }) => ({
   id, number, title, label, description, image, alt, featured,
   projectType: null, designScope: null, spaces: null,
@@ -94,7 +94,7 @@ export const projectsPage = {
     description: 'Have a space in mind? Let’s explore what it could become.',
   },
   menu: [
-    ['About Tejes', `${routePaths.tejes.home}#tejes-about`],
+    ['About Tejas', `${routePaths.tejes.home}#tejes-about`],
     ['Our Approach', `${routePaths.tejes.home}#tejes-approach`],
     ['Services', routePaths.tejes.interiorDesign],
     ['Projects', routePaths.tejes.projects],

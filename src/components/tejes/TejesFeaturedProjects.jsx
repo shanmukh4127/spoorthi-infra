@@ -38,7 +38,7 @@ const featuredCopy = {
 
 export default function TejesFeaturedProjects() {
   const { projects: publicProjects, testimonials, status } = usePublicProjects()
-  const visibleProjects = getHomepageProjects(publicProjects, 'Tejes Interiors').map(record => {
+  const visibleProjects = getHomepageProjects(publicProjects, 'Tejas Interiors').map(record => {
     const story = createHomepageStory({ ...publicTejesProject(record), showcaseCopy: record.showcaseCopy || featuredCopy[record.id] })
     return { ...story.project, homepageCopy: story.copy, homepageStages: featuredCopy[record.id] ? stages : story.stages }
   })
@@ -48,6 +48,6 @@ export default function TejesFeaturedProjects() {
     <HomepageProjectIndex projects={visibleProjects} />
     <p className="tfp-home-projects__note"><LocalizedText>{"Selected design studies. Follow each space from its planning idea to a three-dimensional view and the final imagined atmosphere."}</LocalizedText></p>
     <div className="tejes-project-stories">{visibleProjects.map((project, index) => <ProjectScrollStory key={`${project.id}-${scrollStoryRevision}`} project={project} index={index} total={visibleProjects.length} stages={project.homepageStages} copy={project.homepageCopy} projectLinkLabel="Explore project" />)}</div>
-    <footer className="tfp-closing"><p className="tfp-kicker"><LocalizedText>{"Your next chapter"}</LocalizedText></p><h2><LocalizedText>{"A space that feels"}</LocalizedText><br /><em><LocalizedText>{"like you."}</LocalizedText></em></h2><div><Link className="tfp-link" to={routePaths.tejes.contact}><LocalizedText>{"Start a conversation "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link><Link className="tfp-link" to={routePaths.tejes.projects}><LocalizedText>{"View all projects "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link></div><p className="tfp-concept"><LocalizedText>{"Tejes Interiors · Interior design & spatial storytelling"}</LocalizedText></p></footer>
-  </section><ClientTestimonials testimonials={testimonials} brand="Tejes Interiors" /></>
+    <footer className="tfp-closing"><p className="tfp-kicker"><LocalizedText>{"Your next chapter"}</LocalizedText></p><h2><LocalizedText>{"A space that feels"}</LocalizedText><br /><em><LocalizedText>{"like you."}</LocalizedText></em></h2><div><Link className="tfp-link" to={routePaths.tejes.contact}><LocalizedText>{"Start a conversation "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link><Link className="tfp-link" to={routePaths.tejes.projects}><LocalizedText>{"View all projects "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link></div><p className="tfp-concept"><LocalizedText>{"Tejas Interiors · Interior design & spatial storytelling"}</LocalizedText></p></footer>
+  </section><ClientTestimonials testimonials={testimonials} brand="Tejas Interiors" /></>
 }

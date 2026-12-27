@@ -33,12 +33,12 @@ test('the no-motion reading view exposes every stage and a working detail link',
   } finally { await server.close() }
 })
 
-test('Spoorthi renders one complete story per published homepage project on every screen', async () => {
+test('Spoorthy renders one complete story per published homepage project on every screen', async () => {
   const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { default: Featured } = await server.ssrLoadModule('/src/components/spoorthi/SpoorthiFeaturedProjects.jsx')
     const { spoorthiDemoProjects } = await server.ssrLoadModule('/src/data/spoorthi/demoShowcase.js')
-    const uploaded = { id: 'new-homepage-project', title: 'New homepage project', brand: 'Spoorthi Infra', status: 'Published', showOnHomepage: true, twoDImage: '/uploads/new-plan.png', threeDImage: '/uploads/new-model.png', finalOutputImage: '/uploads/new-final.png' }
+    const uploaded = { id: 'new-homepage-project', title: 'New homepage project', brand: 'Spoorthy Infra', status: 'Published', showOnHomepage: true, twoDImage: '/uploads/new-plan.png', threeDImage: '/uploads/new-model.png', finalOutputImage: '/uploads/new-final.png' }
     const excluded = [{ ...uploaded, id: 'draft-homepage-project', status: 'Draft' }, { ...uploaded, id: 'homepage-disabled-project', showOnHomepage: false }]
     const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Featured, { projects: [...spoorthiDemoProjects, uploaded, ...excluded], status: 'ready' })))
     for (const project of excluded) assert.ok(!html.includes(project.id))

@@ -4,7 +4,7 @@ const placeholder = (label, aspect = 'landscape') => ({ label, aspect, src: null
 
 export const civilConstruction = Object.freeze({
   intro: {
-    eyebrow: 'Spoorthi Infra / 01',
+    eyebrow: 'Spoorthy Infra / 01',
     title: 'Civil Construction',
     statement: 'From drawing to physical form.',
     description: 'Civil construction brings your plans into the real world. Connect the layout, structure and architectural details with a clear direction for the space you want to create.',

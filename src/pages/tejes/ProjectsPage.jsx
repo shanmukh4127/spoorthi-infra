@@ -35,8 +35,8 @@ function ProjectLink({ project }) {
 export function TejesProjectsFooter({ activePage = 'projects' }) {
   return <footer className="th-section th-footer tp-footer">
     <TejesWordmark />
-    <nav aria-label="Tejes footer"><Link to={`${routePaths.tejes.home}#tejes-about`}><LocalizedText>{"About"}</LocalizedText></Link><Link to={routePaths.tejes.interiorDesign}><LocalizedText>{"Services"}</LocalizedText></Link><Link to={routePaths.tejes.projects} aria-current={activePage === 'projects' ? 'page' : undefined}><LocalizedText>{"Projects"}</LocalizedText></Link><Link to={routePaths.tejes.contact} aria-current={activePage === 'contact' ? 'page' : undefined}><LocalizedText>{"Contact"}</LocalizedText></Link></nav>
-    <div><p><LocalizedText>{"Interior design "}</LocalizedText><span>|</span><LocalizedText>{" Spatial design "}</LocalizedText><span>|</span><LocalizedText>{" 3D visualization "}</LocalizedText><span>|</span><LocalizedText>{" Materials "}</LocalizedText><span>|</span><LocalizedText>{" Execution"}</LocalizedText></p><small>© {new Date().getFullYear()}<LocalizedText>{" Tejes Interiors. All rights reserved."}</LocalizedText></small></div>
+    <nav aria-label="Tejas footer"><Link to={`${routePaths.tejes.home}#tejes-about`}><LocalizedText>{"About"}</LocalizedText></Link><Link to={routePaths.tejes.interiorDesign}><LocalizedText>{"Services"}</LocalizedText></Link><Link to={routePaths.tejes.projects} aria-current={activePage === 'projects' ? 'page' : undefined}><LocalizedText>{"Projects"}</LocalizedText></Link><Link to={routePaths.tejes.contact} aria-current={activePage === 'contact' ? 'page' : undefined}><LocalizedText>{"Contact"}</LocalizedText></Link></nav>
+    <div><p><LocalizedText>{"Interior design "}</LocalizedText><span>|</span><LocalizedText>{" Spatial design "}</LocalizedText><span>|</span><LocalizedText>{" 3D visualization "}</LocalizedText><span>|</span><LocalizedText>{" Materials "}</LocalizedText><span>|</span><LocalizedText>{" Execution"}</LocalizedText></p><small>© {new Date().getFullYear()}<LocalizedText>{" Tejas Interiors. All rights reserved."}</LocalizedText></small></div>
   </footer>
 }
 
@@ -49,14 +49,14 @@ function ProjectCard({ project }) {
 
 export default function ProjectsPage() {
   const { projects, status } = usePublicProjects()
-  const visible = projects.filter(project => project.brand === 'Tejes Interiors').map(record => publicTejesProject({ ...record, coverImage: record.coverImage || record.finalOutputImage || record.threeDImage || record.twoDImage }))
+  const visible = projects.filter(project => project.brand === 'Tejas Interiors').map(record => publicTejesProject({ ...record, coverImage: record.coverImage || record.finalOutputImage || record.threeDImage || record.twoDImage }))
   return <div className="th-home tp-page">
     
 
     <section className="tp-hero" aria-labelledby="projects-title">
       <ProjectPhoto image={projectsPage.hero.image} alt={projectsPage.hero.alt} className="tp-hero-photo" eager sizes="(max-width: 600px) 100vw, 67vw" />
       <div className="tp-hero-veil" aria-hidden="true" />
-      <div className="tp-hero-copy"><p className="tp-kicker">{projectsPage.hero.eyebrow}</p><h1 id="projects-title">{projectsPage.hero.title}</h1><p>{projectsPage.hero.introduction}</p><div className="tp-hero-meta"><span><LocalizedText>{"Selected work"}</LocalizedText></span><span><LocalizedText>{"Tejes Interiors"}</LocalizedText></span></div></div>
+      <div className="tp-hero-copy"><p className="tp-kicker">{projectsPage.hero.eyebrow}</p><h1 id="projects-title">{projectsPage.hero.title}</h1><p>{projectsPage.hero.introduction}</p><div className="tp-hero-meta"><span><LocalizedText>{"Selected work"}</LocalizedText></span><span><LocalizedText>{"Tejas Interiors"}</LocalizedText></span></div></div>
     </section>
 
     {status !== 'ready' && <section className="tp-selected"><p role="status">{status === 'loading' ? 'Loading saved project collection…' : 'The project collection is temporarily unavailable. Please try again shortly.'}</p></section>}

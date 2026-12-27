@@ -1,7 +1,7 @@
 export const teluguNarrative = {
   'A coordinated plan considers the order of work alongside design decisions.': 'సమన్వయ ప్రణాళికలో డిజైన్ నిర్ణయాలతో పాటు పనుల క్రమాన్ని కూడా పరిశీలిస్తారు.',
-  'A curated preview of verified Spoorthi Infra work will appear here when real project material is available.': 'నిజమైన ప్రాజెక్ట్ వివరాలు అందినప్పుడు ధృవీకరించిన స్ఫూర్తి ఇన్‌ఫ్రా పనులను ఇక్కడ చూడవచ్చు.',
-  'A curated preview of verified Tejes Interiors work will appear here when real project material is available.': 'నిజమైన ప్రాజెక్ట్ వివరాలు అందినప్పుడు ధృవీకరించిన తేజెస్ ఇంటీరియర్స్ పనులను ఇక్కడ చూడవచ్చు.',
+  'A curated preview of verified Spoorthy Infra work will appear here when real project material is available.': 'నిజమైన ప్రాజెక్ట్ వివరాలు అందినప్పుడు ధృవీకరించిన స్ఫూర్తి ఇన్‌ఫ్రా పనులను ఇక్కడ చూడవచ్చు.',
+  'A curated preview of verified Tejas Interiors work will appear here when real project material is available.': 'నిజమైన ప్రాజెక్ట్ వివరాలు అందినప్పుడు ధృవీకరించిన తేజస్ ఇంటీరియర్స్ పనులను ఇక్కడ చూడవచ్చు.',
   'A framed entrance creates a clear transition while preserving the view through to the living area and garden.': 'ఫ్రేమ్ చేసిన ప్రవేశం స్పష్టమైన మార్గాన్ని ఏర్పరుస్తూ, లివింగ్ ఏరియా, తోట కనిపించేలా ఉంచుతుంది.',
   'A framed entrance leads into a garden-facing living room. Notice how the doorway, ceiling and floor create a continuous visual rhythm.': 'ఫ్రేమ్ చేసిన ప్రవేశం తోట వైపు ఉన్న లివింగ్ రూమ్‌కు దారి తీస్తుంది. తలుపు, పైకప్పు, నేల ఒకే దృశ్య లయను ఎలా సృష్టిస్తాయో గమనించండి.',
   'A home imagined around a planted courtyard, generous shared spaces and a warm architectural palette.': 'మొక్కలతో కూడిన ప్రాంగణం, విశాలమైన ఉమ్మడి స్థలాలు, ఆత్మీయమైన పదార్థాలతో ఊహించిన ఇల్లు.',
@@ -51,7 +51,7 @@ export const teluguNarrative = {
   'Every space has a story. Thoughtful planning, a coherent material palette and careful detail can bring that story to life.': 'ప్రతి స్థలానికి ఒక కథ ఉంది. ఆలోచనాత్మక ప్రణాళిక, సరైన పదార్థాల ఎంపిక, జాగ్రత్తైన వివరాలతో ఆ కథకు రూపం ఇవ్వవచ్చు.',
   'Explore the thinking behind thoughtful buildings, from a first design idea to the experience of a space.': 'తొలి డిజైన్ ఆలోచన నుంచి స్థల అనుభవం వరకు భవనాల రూపకల్పన వెనుక ఉన్న ఆలోచనలను తెలుసుకోండి.',
   'From a line on paper to a space you can understand. See how layout, form and materials come together before the next decision.': 'కాగితంపై గీత నుంచి అర్థమయ్యే స్థలం వరకు. తదుపరి నిర్ణయానికి ముందు లేఅవుట్, ఆకృతి, పదార్థాలు ఎలా కలుస్తాయో చూడండి.',
-  'From the first excavation to the final facade, each stage has shaped the whole. Explore the Spoorthi approach and architectural concept collection.': 'తొలి తవ్వకం నుంచి చివరి ముఖభాగం వరకు ప్రతి దశ మొత్తం నిర్మాణాన్ని తీర్చిదిద్దింది. స్ఫూర్తి విధానం, ఆర్కిటెక్చర్ నమూనాలను చూడండి.',
+  'From the first excavation to the final facade, each stage has shaped the whole. Explore the Spoorthy approach and architectural concept collection.': 'తొలి తవ్వకం నుంచి చివరి ముఖభాగం వరకు ప్రతి దశ మొత్తం నిర్మాణాన్ని తీర్చిదిద్దింది. స్ఫూర్తి విధానం, ఆర్కిటెక్చర్ నమూనాలను చూడండి.',
   'Have a site, a brief, or simply a question? We can help you find a direction.': 'మీ దగ్గర సైట్, ప్రాజెక్ట్ వివరాలు లేదా ప్రశ్న ఉందా? సరైన దిశను గుర్తించడంలో మేము సహాయం చేస్తాం.',
   'Home concepts shaped around personal routines, comfort and a sense of belonging.': 'వ్యక్తిగత దినచర్య, సౌకర్యం, ఇంటి అనుభూతికి అనుగుణంగా రూపొందించిన గృహ నమూనాలు.',
   'Ideas for practical storage, considered joinery and a coherent material palette.': 'ఉపయోగకరమైన స్టోరేజ్, జాయినరీ, సమన్వయమైన పదార్థాల ఎంపిక కోసం ఆలోచనలు.',

@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { createServer } from 'vite'
 import react from '@vitejs/plugin-react'
 
-test('Spoorthi homepage uses a static hero and readable header without mounting the background scene', async () => {
+test('Spoorthy homepage uses a static hero and readable header without mounting the background scene', async () => {
   const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { default: Home } = await server.ssrLoadModule('/src/pages/spoorthi/SpoorthiHomePage.jsx')
@@ -18,18 +18,18 @@ test('Spoorthi homepage uses a static hero and readable header without mounting 
     assert.match(html, /id="sh-hero-title"/)
     assert.match(html, /href="#spoorthi-demo-projects"/)
     assert.match(html, /href="\/spoorthi\/contact"/)
-    assert.match(html, /Open Spoorthi navigation/)
+    assert.match(html, /Open Spoorthy navigation/)
     assert.match(html, /id="spoorthi-demo-projects"/)
     const headerHtml = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Header)))
     const navigation = headerHtml.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1]
     assert.ok(navigation)
     assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/spoorthi', '/spoorthi/projects', '/spoorthi/contact', '/tejes'])
-    assert.doesNotMatch(headerHtml, /<dialog|si-menu-overlay|Explore Spoorthi|Building|Infrastructure|Engineering/)
+    assert.doesNotMatch(headerHtml, /<dialog|si-menu-overlay|Explore Spoorthy|Building|Infrastructure|Engineering/)
     assert.match(headerHtml, /class="si-menu-panel"[^>]*hidden/)
   } finally { await server.close() }
 })
 
-test('every Spoorthi route retains one compact header instead of horizontal or duplicate navigation', async () => {
+test('every Spoorthy route retains one compact header instead of horizontal or duplicate navigation', async () => {
   const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { default: Layout } = await server.ssrLoadModule('/src/components/layout/SpoorthiLayout.jsx')

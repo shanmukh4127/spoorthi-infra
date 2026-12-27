@@ -2,7 +2,7 @@ import { routePaths } from '../routePaths.js'
 
 const render = { src: '/assets/spoorthi/architecture.webp', alt: 'AI-generated architectural concept of a two-storey concrete and timber residence in warm daylight.', isDemo: true, aspect: 'wide', objectPosition: 'center', width: 1536, height: 1024 }
 export const spoorthiDesign3d = Object.freeze({
-  intro: { eyebrow: 'Spoorthi Infra / Design & visualization', title: 'Design / 3D', description: 'From a line on paper to a space you can understand. See how layout, form and materials come together before the next decision.', notice: 'Concept studies', note: 'Illustrative drawings and an AI-generated render show the design process. These are not construction drawings or completed client work.' },
+  intro: { eyebrow: 'Spoorthy Infra / Design & visualization', title: 'Design / 3D', description: 'From a line on paper to a space you can understand. See how layout, form and materials come together before the next decision.', notice: 'Concept studies', note: 'Illustrative drawings and an AI-generated render show the design process. These are not construction drawings or completed client work.' },
   development: { eyebrow: 'From lines → to space', title: 'One idea. Three perspectives.', stages: [
     { id: 'plan', number: '01', label: '2D Plan', description: 'Read layout, circulation, and the relationships between spaces.', media: null },
     { id: 'model', number: '02', label: '3D Model', description: 'Explore volume, proportion, and how individual planes meet.', media: null },

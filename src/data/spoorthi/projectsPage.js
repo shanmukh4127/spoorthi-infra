@@ -79,7 +79,7 @@ export const spoorthiProjectCollection = Object.freeze([
 export const spoorthiProjectsPage = Object.freeze({
   conceptStudies: spoorthiProjectCollection,
   intro: Object.freeze({
-    eyebrow: 'Spoorthi Infra / Design perspective',
+    eyebrow: 'Spoorthy Infra / Design perspective',
     title: 'Ideas made tangible.',
     description: 'Explore the thinking behind thoughtful buildings, from a first design idea to the experience of a space.',
     statement: 'Architecture. Structure. Experience.',

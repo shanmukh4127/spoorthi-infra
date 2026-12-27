@@ -30,7 +30,7 @@ export function localWorkspacePlugin(environment, root) {
     vite.watcher?.unwatch(dataDirectory)
     vite.middlewares.use((request, response, next) => {
       const pathname = (request.url || '').split('?')[0]
-      if (pathname.startsWith('/api/') || pathname.startsWith('/uploads/') || pathname === '/sitemap.xml' || pathname === '/healthz') return app.handler(request, response)
+      if (pathname.startsWith('/api/') || pathname.startsWith('/uploads/') || ['/sitemap.xml', '/robots.txt', '/healthz'].includes(pathname)) return app.handler(request, response)
       next()
     })
     vite.httpServer.once('close', () => { void app.close() })

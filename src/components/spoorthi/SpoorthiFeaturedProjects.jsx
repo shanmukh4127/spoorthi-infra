@@ -11,7 +11,7 @@ if (import.meta.hot) import.meta.hot.data.projectRevision = scrollStoryRevision
 
 export default function SpoorthiFeaturedProjects({ projects, status }) {
   // Only use the published server response. A static demo cannot bypass a saved Draft.
-  const visible = getHomepageProjects(projects, 'Spoorthi Infra').map(record => {
+  const visible = getHomepageProjects(projects, 'Spoorthy Infra').map(record => {
     const story = createHomepageStory(record)
     return { ...story.project, detailRoute: routePaths.spoorthi.projectDetail(record.id), homepageStages: record.isShowcaseDemo ? spoorthiShowcaseStages : story.stages, homepageCopy: story.copy }
   })

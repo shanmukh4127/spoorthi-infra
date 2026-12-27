@@ -8,7 +8,7 @@ import './consultation.css'
 export default function ConsultationRequest({ brand }) {
   const { t, language } = useLanguage()
   const [slots, setSlots] = useState(null)
-  const [draft, setDraft] = useState({ name: '', email: '', type: brand === 'Tejes Interiors' ? 'interior' : '', slot: '', note: '' })
+  const [draft, setDraft] = useState({ name: '', email: '', type: brand === 'Tejas Interiors' ? 'interior' : '', slot: '', note: '' })
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
   const submission = useRef(null)
@@ -48,7 +48,7 @@ export default function ConsultationRequest({ brand }) {
     <form onSubmit={submit}>
       <FormField id="consult-name" name="name" label="Your name" autoComplete="name" required maxLength={120} value={draft.name} onChange={update('name')} />
       <FormField id="consult-email" name="email" label="Email address" type="email" autoComplete="email" required maxLength={254} value={draft.email} onChange={update('email')} />
-      {brand !== 'Tejes Interiors' && <FormField id="consult-type" name="type" label="Project type" as="select" required value={draft.type} onChange={update('type')}><option value="">Select project type</option>{projectTypes.map(type => <option key={type.value} value={type.value}>{type.label}</option>)}</FormField>}
+      {brand !== 'Tejas Interiors' && <FormField id="consult-type" name="type" label="Project type" as="select" required value={draft.type} onChange={update('type')}><option value="">Select project type</option>{projectTypes.map(type => <option key={type.value} value={type.value}>{type.label}</option>)}</FormField>}
       <FormField id="consult-slot" name="slot" label="Available time (IST)" as="select" required value={draft.slot} onChange={update('slot')}><option value="">Select a time</option>{slots?.map(slot => <option key={slot} value={slot}>{formatConsultation(slot, language === 'te' ? 'te-IN' : 'en-IN')}</option>)}</FormField>
       <FormField id="consult-note" name="note" label="What would you like to discuss?" as="textarea" rows={3} maxLength={1000} value={draft.note} onChange={update('note')} />
       <button type="submit" disabled={sending || !slots?.length}>{t(sending ? 'Requesting…' : 'Request consultation')}</button>

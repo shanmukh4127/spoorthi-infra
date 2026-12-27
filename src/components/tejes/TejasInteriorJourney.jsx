@@ -6,6 +6,7 @@ import { tejasChapters } from '../../data/tejes/cinematicJourney.js'
 import { houseChapterAt as chapterAt, houseChapterProgress } from '../../data/tejes/houseWalkthrough.js'
 import { routePaths } from '../../data/routePaths.js'
 import SceneLoading from '../common/SceneLoading.jsx'
+import BrandIdentity from '../layout/BrandIdentity.jsx'
 import TejasHouseStill from './TejasHouseStill.jsx'
 import '../../styles/tejas-cinematic.css'
 
@@ -123,7 +124,7 @@ export default function TejasInteriorJourney() {
       <div className="tj-scene" ref={host} aria-hidden="true" />
       {!reading && status === 'loading' && <div className="tj-poster" aria-hidden="true"><TejasHouseStill index={0} priority decorative /></div>}
       <header className="tj-header">
-        <Link to={routePaths.tejes.home} className="tj-logo" aria-label="Tejas Interiors home"><img src="/assets/tejes/brand/wordmark.svg" width="700" height="300" alt="Tejas Interiors" /></Link>
+        <Link to={routePaths.tejes.home} className="tj-logo" aria-label="Tejas Interiors home"><BrandIdentity brandId="tejes" /></Link>
         <span className="tj-edition"><LocalizedText>{"The interior collection "}</LocalizedText><i /><LocalizedText>{" A spatial journey"}</LocalizedText></span>
         <button className="tj-menu-trigger" ref={trigger} aria-expanded={menu} aria-controls="tejas-menu" onClick={() => setMenu(value => !value)}><LocalizedText>{"Menu "}</LocalizedText><Menu size={18} strokeWidth={1.2} /></button>
       </header>
