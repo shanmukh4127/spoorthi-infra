@@ -1,5 +1,5 @@
 import LocalizedText from '../../components/common/LocalizedText.jsx'
-import { ArrowRight, ArrowUpRight, Image as ImageIcon } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageContainer, SectionWrapper } from '../../components/layout/index.js'
 import { routePaths } from '../../data/routePaths.js'
@@ -38,17 +38,18 @@ function SpoorthiHomePage() {
   const visibleServices = status === 'ready' ? services.filter(service => publishedServices.some(saved => saved.name.toLowerCase() === service.title.toLowerCase())) : []
   const founder = companyStory.founder
   const founderReady = founder.approved && founder.name && founder.role && founder.biography
+  const founderPortrait = founderReady && founder.portrait
   const milestones = companyStory.milestones.filter(item => item.approved && item.title)
 
   return <div className="spoorthi-home">
     <section className="sh-hero" aria-labelledby="sh-hero-title">
-      <PageContainer>
+      <PageContainer fullWidth>
         <div className="sh-hero__grid">
           <div className="sh-hero__copy">
             <Eyebrow><LocalizedText>{"Spoorthi Infra / Architecture & construction"}</LocalizedText></Eyebrow>
             <h1 id="sh-hero-title">{t('A vision for space.')}<br /><em>{t('Built around you.')}</em></h1>
-            <p>{t('From the first plan to a new perspective. Explore thoughtful design, construction and spatial possibilities with Spoorthi Infra.')}</p>
-            <div className="sh-hero__actions"><HomeLink to={paths.contact}><LocalizedText>{"Discuss your project"}</LocalizedText></HomeLink><a href="#spoorthi-demo-projects" className="sh-text-link">{t('Explore projects')} <ArrowRight size={17} aria-hidden="true" /></a></div>
+            <p>{t('Architecture, construction and spatial design, from the first plan to a new perspective.')}</p>
+            <div className="sh-hero__actions"><a href="#spoorthi-demo-projects" className="sh-button">{t('Explore projects')} <ArrowRight size={17} aria-hidden="true" /></a><Link to={paths.contact} className="sh-text-link">{t('Discuss your project')}</Link></div>
           </div>
           <figure className="sh-hero__visual">
             <div className="sh-hero__image"><img src="/assets/spoorthi/architecture.webp" width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" /></div>
@@ -57,16 +58,18 @@ function SpoorthiHomePage() {
         </div>
       </PageContainer>
     </section>
+    <SpoorthiFeaturedProjects projects={allProjects} status={status} />
     <div className="sh-story">
       <section id="spoorthi-home-content" tabIndex="-1" className="sh-founder" data-story-section="leadership" aria-labelledby="leadership-title">
         <PageContainer>
           <div className="sh-story-opening"><span><LocalizedText>{"Spoorthi Infra / The company story"}</LocalizedText></span><a href="#our-approach"><LocalizedText>{"From vision to built form "}</LocalizedText><ArrowRight size={14} aria-hidden="true" /></a></div>
-          <div className="sh-founder__grid">
-            <figure className="sh-founder__portrait">
-              {founderReady && founder.portrait ? <img src={founder.portrait} alt={founder.portraitAlt || founder.name} width="800" height="1000" loading="lazy" /> : <div className="sh-portrait-pending"><ImageIcon size={30} strokeWidth={1} aria-hidden="true" /><span><LocalizedText>{"Leadership portrait"}</LocalizedText></span><small><LocalizedText>{"Approved photograph pending"}</LocalizedText></small></div>}
-              <figcaption>{founderReady ? founder.name : 'Founder & leadership'}<span>{founderReady ? founder.role : 'Profile awaiting client approval'}</span></figcaption>
-            </figure>
-            <div className="sh-founder__copy"><h2 id="leadership-title">{founderReady ? founder.name : <><LocalizedText>{"The people behind"}</LocalizedText><br /><em><LocalizedText>{"the vision."}</LocalizedText></em></>}</h2>
+          <div className={`sh-founder__grid${founderPortrait ? ' sh-founder__grid--with-portrait' : ''}`}>
+            {founderPortrait && <figure className="sh-founder__portrait">
+              <img src={founderPortrait} alt={founder.portraitAlt || founder.name} width="800" height="1000" loading="lazy" />
+              <figcaption>{founder.name}<span>{founder.role}</span></figcaption>
+            </figure>}
+            <h2 id="leadership-title">{founderReady ? founder.name : <><LocalizedText>{"The people behind"}</LocalizedText><br /><em><LocalizedText>{"the vision."}</LocalizedText></em></>}</h2>
+            <div className="sh-founder__copy">
               {founderReady ? <><p className="sh-lead">{founder.role}</p><p>{founder.biography}</p></> : <><p className="sh-lead"><LocalizedText>{"Every company story begins with its people."}</LocalizedText></p><p><LocalizedText>{"The founder’s name, role and biography will be introduced here following client confirmation, alongside an approved portrait."}</LocalizedText></p></>}
               <a className="sh-text-link" href="#our-approach"><LocalizedText>{"Discover the Spoorthi approach "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></a>
             </div>
@@ -75,7 +78,6 @@ function SpoorthiHomePage() {
       </section>
 
     </div>
-    <SpoorthiFeaturedProjects projects={allProjects} status={status} />
     <ClientTestimonials testimonials={testimonials} brand="Spoorthi Infra" />
     <div className="sh-story">
       <SectionWrapper id="our-approach" className="sh-about"><PageContainer>

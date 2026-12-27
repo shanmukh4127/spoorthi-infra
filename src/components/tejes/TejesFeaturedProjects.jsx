@@ -1,11 +1,12 @@
 import LocalizedText from '../common/LocalizedText.jsx'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { createHomepageStory, getHomepageProjects } from '../../data/shared/homepageProjects.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
 import { publicTejesProject } from '../../data/tejes/publicProjectDetail.js'
 import { routePaths } from '../../data/routePaths.js'
 import ProjectScrollStory from '../common/ProjectScrollStory.jsx'
+import HomepageProjectIndex from '../common/HomepageProjectIndex.jsx'
 import ClientTestimonials from '../common/ClientTestimonials.jsx'
 
 const scrollStoryRevision = import.meta.hot ? (import.meta.hot.data.projectRevision ?? 0) + 1 : 0
@@ -41,9 +42,11 @@ export default function TejesFeaturedProjects() {
     const story = createHomepageStory({ ...publicTejesProject(record), showcaseCopy: record.showcaseCopy || featuredCopy[record.id] })
     return { ...story.project, homepageCopy: story.copy, homepageStages: featuredCopy[record.id] ? stages : story.stages }
   })
-  return <><section className="tfp" id="tejes-featured-projects" aria-labelledby="tejes-featured-title">
-    <header className="tfp-intro"><p className="tfp-kicker"><LocalizedText>{"Tejes Interiors "}</LocalizedText><span><LocalizedText>{"A closer look"}</LocalizedText></span></p><div><h2 id="tejes-featured-title"><LocalizedText>{"From a first line."}</LocalizedText><br /><em><LocalizedText>{"To a lasting feeling."}</LocalizedText></em></h2><p><LocalizedText>{"Selected design studies. Follow each space from its planning idea to a three-dimensional view and the final imagined atmosphere."}</LocalizedText></p></div>{visibleProjects.length > 0 && <a className="tfp-intro-scroll" href={`#featured-${visibleProjects[0].id}`}><LocalizedText>{"Discover the collection "}</LocalizedText><ArrowDown size={17} aria-hidden="true" /></a>}</header>
+  return <><section className="tfp tfp-home-projects" id="tejes-featured-projects" aria-labelledby="tejes-featured-title">
+    <header className="tfp-home-projects__intro"><h2 id="tejes-featured-title"><LocalizedText>{"Projects"}</LocalizedText></h2></header>
     {status !== 'ready' && <p className="tejes-project-status" role="status">{status === 'loading' ? 'Loading the project journeys…' : 'The project journeys are temporarily unavailable.'}</p>}
+    <HomepageProjectIndex projects={visibleProjects} />
+    <p className="tfp-home-projects__note"><LocalizedText>{"Selected design studies. Follow each space from its planning idea to a three-dimensional view and the final imagined atmosphere."}</LocalizedText></p>
     <div className="tejes-project-stories">{visibleProjects.map((project, index) => <ProjectScrollStory key={`${project.id}-${scrollStoryRevision}`} project={project} index={index} total={visibleProjects.length} stages={project.homepageStages} copy={project.homepageCopy} projectLinkLabel="Explore project" />)}</div>
     <footer className="tfp-closing"><p className="tfp-kicker"><LocalizedText>{"Your next chapter"}</LocalizedText></p><h2><LocalizedText>{"A space that feels"}</LocalizedText><br /><em><LocalizedText>{"like you."}</LocalizedText></em></h2><div><Link className="tfp-link" to={routePaths.tejes.contact}><LocalizedText>{"Start a conversation "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link><Link className="tfp-link" to={routePaths.tejes.projects}><LocalizedText>{"View all projects "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link></div><p className="tfp-concept"><LocalizedText>{"Tejes Interiors · Interior design & spatial storytelling"}</LocalizedText></p></footer>
   </section><ClientTestimonials testimonials={testimonials} brand="Tejes Interiors" /></>

@@ -11,7 +11,20 @@ import ExperienceMetrics from './components/common/ExperienceMetrics.jsx'
 function App() {
   const routes = useRoutes(appRoutes)
   const { pathname } = useLocation()
-  return <LanguageProvider><RouteMetadata><ExperienceMetrics /><RouteFocusManager /><PageErrorBoundary key={pathname}><Suspense fallback={<p className="route-loading" role="status">Loading page…</p>}><PageTransition>{routes}</PageTransition></Suspense></PageErrorBoundary></RouteMetadata></LanguageProvider>
+
+  return (
+    <LanguageProvider>
+      <ExperienceMetrics />
+      <Suspense fallback={<p className="route-loading" role="status">Loading page…</p>}>
+        <RouteMetadata>
+          <RouteFocusManager />
+          <PageErrorBoundary key={pathname}>
+            <PageTransition>{routes}</PageTransition>
+          </PageErrorBoundary>
+        </RouteMetadata>
+      </Suspense>
+    </LanguageProvider>
+  )
 }
 
 export default App

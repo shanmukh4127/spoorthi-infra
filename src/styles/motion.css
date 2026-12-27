@@ -119,6 +119,36 @@
   animation: page-enter var(--brand-motion-duration-slow) var(--brand-motion-ease-enter) both;
 }
 
+.page-transition:has(.spoorthi-home, .tejes-static-home) {
+  animation: none;
+}
+
+.page-shell__main:has(.spoorthi-home, .tejes-static-home):focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.si-menu-panel, .th-menu-panel) {
+    opacity: 1;
+    translate: 0;
+    transition: opacity 220ms ease, translate 220ms cubic-bezier(.2, .75, .25, 1),
+      display 220ms allow-discrete;
+  }
+
+  :is(.si-menu-panel, .th-menu-panel)[hidden] {
+    opacity: 0;
+    translate: 0 -8px;
+    pointer-events: none;
+  }
+
+  @starting-style {
+    :is(.si-menu-panel, .th-menu-panel):not([hidden]) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
 .layout-section {
   opacity: 1;
   transform: none;

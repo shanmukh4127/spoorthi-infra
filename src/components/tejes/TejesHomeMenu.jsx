@@ -22,7 +22,7 @@ export default function TejesHomeMenu({ initialOpen = false, navigationItems = i
   const id = useId()
   useEffect(() => {
     if (!open) return
-    const onKey = event => { if (event.key === 'Escape') { setOpen(false); trigger.current?.focus() } }
+    const onKey = event => { if (event.key === 'Escape') { setOpen(false); trigger.current?.focus({ preventScroll: true }) } }
     const onPointer = event => { if (!menu.current?.contains(event.target)) setOpen(false) }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer)
@@ -40,7 +40,7 @@ export default function TejesHomeMenu({ initialOpen = false, navigationItems = i
     <TejesWordmark />
     <div className="language-actions"><LanguageSwitch /><div ref={menu} className="th-menu" onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
       <button ref={trigger} type="button" className="th-menu-trigger" aria-label={open ? 'Close Tejes navigation' : 'Open Tejes navigation'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>{t('Menu')}</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
-      <nav id={id} className={`th-menu-panel${open ? ' is-open' : ''}`} aria-label={navigationLabel} hidden={!open}>
+      <nav id={id} className="th-menu-panel" aria-label={navigationLabel} hidden={!open} inert={!open}>
         {navigationItems.map(([label, path]) => <NavLink key={label} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}
       </nav>
     </div></div>

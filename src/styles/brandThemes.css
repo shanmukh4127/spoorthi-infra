@@ -1,4 +1,4 @@
-/* Brand color tokens. Apply data-brand to a future brand page root. */
+/* Brand color tokens. Shared public palette for each brand. */
 
 :root {
   --brand-bg-primary: #f2f2ef;
@@ -24,22 +24,30 @@
 }
 
 [data-brand='spoorthi'] {
-  --spoorthi-bg-primary: #f4f1eb;
-  --spoorthi-bg-secondary: #e6e3dc;
-  --spoorthi-surface: #ffffff;
-  --spoorthi-text-primary: #1a1a18;
-  --spoorthi-text-secondary: #454540;
-  --spoorthi-text-muted: #6f6c65;
-  --spoorthi-border: #b9b5ac;
-  --spoorthi-accent: #63513a;
-  --spoorthi-accent-hover: #4e402e;
-  --spoorthi-accent-soft: #e3d9c8;
+  --brand-nav-bg: #20372b;
+  --brand-nav-surface: #2e493a;
+  --brand-nav-line: #58705a;
+  --brand-nav-hover: #365346;
+  --brand-nav-ink: var(--spoorthi-text-on-dark);
+  --brand-nav-accent: #dbc08a;
+  --brand-action: #816632;
+  --brand-border-strong: #9a8252;
+  --spoorthi-bg-primary: #f5f2e8;
+  --spoorthi-bg-secondary: #eee7d8;
+  --spoorthi-surface: #fffaf0;
+  --spoorthi-text-primary: #2d2620;
+  --spoorthi-text-secondary: #554c41;
+  --spoorthi-text-muted: #6b6053;
+  --spoorthi-border: #d4cfc0;
+  --spoorthi-accent: #745b2e;
+  --spoorthi-accent-hover: #6b5226;
+  --spoorthi-accent-soft: #ede3ce;
   --spoorthi-overlay: rgba(26, 26, 24, 0.58);
-  --spoorthi-focus: #4e402e;
-  --spoorthi-bg-dark: #1a1a18;
-  --spoorthi-surface-dark: #2b2b28;
-  --spoorthi-text-on-dark: #f4f1eb;
-  --spoorthi-border-on-dark: #5a5952;
+  --spoorthi-focus: #745b2e;
+  --spoorthi-bg-dark: #332a21;
+  --spoorthi-surface-dark: #47382b;
+  --spoorthi-text-on-dark: #f5f2e8;
+  --spoorthi-border-on-dark: #735e46;
   --spoorthi-state-success: #4e6756;
   --spoorthi-state-warning: #795d32;
   --spoorthi-state-error: #7d4747;
@@ -68,22 +76,30 @@
 }
 
 [data-brand='tejes'] {
-  --tejes-bg-primary: #f6f2eb;
-  --tejes-bg-secondary: #ebe4db;
-  --tejes-surface: #fcfaf6;
-  --tejes-text-primary: #242320;
-  --tejes-text-secondary: #4d4842;
-  --tejes-text-muted: #756d66;
-  --tejes-border: #c9c0b6;
-  --tejes-accent: #765d4e;
-  --tejes-accent-hover: #624b3e;
-  --tejes-accent-soft: #e7dcd4;
+  --brand-nav-bg: #332722;
+  --brand-nav-surface: #46362d;
+  --brand-nav-line: #8a7165;
+  --brand-nav-hover: #5d483e;
+  --brand-nav-ink: var(--tejes-text-on-dark);
+  --brand-nav-accent: #efb59b;
+  --brand-action: #8e432f;
+  --brand-border-strong: #a47860;
+  --tejes-bg-primary: #f7f0e6;
+  --tejes-bg-secondary: #eee1d3;
+  --tejes-surface: #fffaf3;
+  --tejes-text-primary: #332722;
+  --tejes-text-secondary: #635148;
+  --tejes-text-muted: #6e5b50;
+  --tejes-border: #d8c7b8;
+  --tejes-accent: #8e432f;
+  --tejes-accent-hover: #713322;
+  --tejes-accent-soft: #f0ded1;
   --tejes-overlay: rgba(36, 35, 32, 0.5);
-  --tejes-focus: #624b3e;
-  --tejes-bg-dark: #242320;
-  --tejes-surface-dark: #35322f;
-  --tejes-text-on-dark: #f6f2eb;
-  --tejes-border-on-dark: #625b54;
+  --tejes-focus: #8e432f;
+  --tejes-bg-dark: #332722;
+  --tejes-surface-dark: #46362d;
+  --tejes-text-on-dark: #f7f0e6;
+  --tejes-border-on-dark: #8a7165;
   --tejes-state-success: #58705f;
   --tejes-state-warning: #80663e;
   --tejes-state-error: #80504b;

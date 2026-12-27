@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom'
 import SectionHeading from '../../components/content/SectionHeading.jsx'
 import TextLink from '../../components/common/TextLink.jsx'
 import Media from '../../components/common/Media.jsx'
+import { ShortlistButton, ShortlistPrompt } from '../../components/common/ProjectShortlist.jsx'
 import { PageContainer, SectionWrapper } from '../../components/layout/index.js'
 import ProjectScrollStory from '../../components/common/ProjectScrollStory.jsx'
 import { createProjectStory } from '../../data/shared/projectStory.js'
@@ -76,7 +77,11 @@ function ProjectDetailPage() {
                 {project.area && <div><dt><LocalizedText>{"Approx. area"}</LocalizedText></dt><dd>{project.area} sq.ft</dd></div>}
                 {project.location && <div><dt><LocalizedText>{"Location"}</LocalizedText></dt><dd>{project.location}</dd></div>}
                 <div><dt><LocalizedText>{"Collection"}</LocalizedText></dt><dd>{project.isConcept ? 'Illustrative concepts' : 'Spoorthi projects'}</dd></div>
-              </dl><Link className="project-contact-cta" to={routePaths.spoorthi.contact}><LocalizedText>{"Discuss this project "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></Link>
+              </dl>
+              <div className="project-detail-actions">
+                <Link className="project-contact-cta" to={routePaths.spoorthi.contact}><LocalizedText>{"Discuss this project "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <ShortlistButton id={project.id} />
+              </div>
             </div>
           </div>
           {project.heroImage.src && <Media className="spoorthi-project-detail__hero" src={project.heroImage.src} alt={project.heroImage.alt} aspect="wide" loading="eager" caption={project.isConcept ? 'Illustrative concept imagery. This study is not a completed client project.' : 'Project image supplied through the workspace.'} />}
@@ -122,6 +127,7 @@ function ProjectDetailPage() {
           </Link>
         </PageContainer>
       </SectionWrapper>}
+      <ShortlistPrompt projects={publicProjects.filter(record => record.brand === 'Spoorthi Infra')} collectionPath={routePaths.spoorthi.projects} />
     </div>
   )
 }

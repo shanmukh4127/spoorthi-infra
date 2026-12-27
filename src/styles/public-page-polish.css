@@ -16,12 +16,10 @@
 .project-preview-facts dt { color:var(--brand-text-secondary); font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
 .project-preview-facts dd { margin:0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 .project-contact-cta { display:inline-flex; align-items:center; justify-content:space-between; gap:26px; min-height:48px; margin-top:22px; padding:12px 18px; color:#fffaf4; font:500 12px/1.5 Arial,sans-serif; text-decoration:none; border:1px solid transparent; }
-.brand-layout--spoorthi .project-contact-cta { background:#a93624; color:#fffaf4; }
-.brand-layout--tejes .project-contact-cta { background:#773b78; color:#fffaf4; }
 .project-contact-cta:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
-.brand-layout--spoorthi .project-contact-cta:focus-visible { outline-color:#a93624; }
-.brand-layout--tejes .project-contact-cta:focus-visible { outline-color:#773b78; }
-.brand-layout--spoorthi .project-contact-cta:hover { background:#87291b; }
-.brand-layout--tejes .project-contact-cta:hover { background:#5e285f; }
 .tejes-project-status { padding-block:20px; color:var(--tfp-muted); font-size:13px; }
 @media(max-width:700px) { .brand-layout--tejes .tp-selected-project { padding-block:24px; } .project-contact-cta { max-width:100%; } }
+
+.brand-layout .project-contact-cta { background:var(--brand-action); color:var(--brand-text-on-accent); }
+.brand-layout .project-contact-cta:hover { background:var(--brand-accent-hover); }
+.brand-layout .project-contact-cta:focus-visible { outline-color:var(--brand-focus); }

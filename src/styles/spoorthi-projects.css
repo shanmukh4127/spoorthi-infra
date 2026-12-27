@@ -36,14 +36,14 @@
 .spoorthi-project-preview__link:hover, .spoorthi-project-preview__copy h3 a:hover { color: var(--brand-accent); }
 .spoorthi-projects-page a:focus-visible, .spoorthi-projects-page button:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 5px; }
 .spoorthi-project-collection__empty { margin-top: 2rem; padding: 2rem; border: 1px solid var(--brand-border); }
-.spoorthi-projects-closing { background: var(--spoorthi-bg-dark, #1a1a18); color: var(--spoorthi-text-on-dark, #f4f1eb); }
+.spoorthi-projects-closing { background: var(--spoorthi-bg-dark, var(--spoorthi-bg-dark)); color: var(--spoorthi-text-on-dark, var(--spoorthi-text-on-dark)); }
 .spoorthi-projects-closing__layout { display: flex; align-items: end; justify-content: space-between; gap: 3rem; }
 .spoorthi-projects-closing h2 { max-width: 18ch; font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.12; margin: 1rem 0; }
 .spoorthi-projects-closing__layout > div > p:last-child { max-width: 42ch; color: rgba(244,241,235,.74); line-height: 1.7; margin-bottom: 0; }
-.spoorthi-projects-closing .type-label { color: #d0baa0; }
+.spoorthi-projects-closing .type-label { color: var(--brand-border-strong); }
 .spoorthi-projects-closing__actions { display: flex; flex-direction: column; gap: .65rem; flex-shrink: 0; }
 .spoorthi-projects-closing__actions .ui-link { justify-content: space-between; gap: 2rem; color: inherit; border-bottom: 1px solid rgba(244,241,235,.3); padding-block: .6rem; min-height: 44px; }
-.spoorthi-projects-closing a:focus-visible { outline-color: #d0baa0; }
+.spoorthi-projects-closing a:focus-visible { outline-color: var(--brand-border-strong); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .spoorthi-project-preview:hover { border-color: var(--brand-accent); }
   .spoorthi-project-preview__visual:hover .media__image { transform: scale(1.045); }

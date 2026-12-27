@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 function RouteFocusManager() {
   const { pathname, hash } = useLocation()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const main = document.getElementById('main-content') || document.querySelector('main')
     main?.focus({ preventScroll: true })
     if (hash) {

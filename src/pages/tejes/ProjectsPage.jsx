@@ -6,7 +6,7 @@ import { routePaths } from '../../data/routePaths.js'
 import { projectsPage } from '../../data/tejes/projectArchive.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
 import { publicTejesProject } from '../../data/tejes/publicProjectDetail.js'
-import { ShortlistButton, ShortlistPanel } from '../../components/common/ProjectShortlist.jsx'
+import { ShortlistButton, ShortlistPanel, ShortlistPrompt } from '../../components/common/ProjectShortlist.jsx'
 import '../../styles/tejes-home-reference.css'
 import '../../styles/tejes-projects-archive.css'
 
@@ -69,5 +69,6 @@ export default function ProjectsPage() {
 
     <section className="tp-closing" aria-labelledby="closing-title"><div><p className="tp-kicker">{projectsPage.closing.eyebrow}</p><h2 id="closing-title">{projectsPage.closing.title}</h2></div><p>{projectsPage.closing.description}</p><Link className="tp-start" to={routePaths.tejes.contact}><LocalizedText>{"Start a project "}</LocalizedText><ArrowRight size={13} aria-hidden="true" /></Link></section>
     <TejesProjectsFooter />
+    {status === 'ready' && <ShortlistPrompt projects={visible} collectionPath={routePaths.tejes.projects} />}
   </div>
 }

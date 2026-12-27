@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { PageContainer, SectionWrapper } from '../../components/layout/index.js'
 import TextLink from '../../components/common/TextLink.jsx'
+import { ShortlistPrompt } from '../../components/common/ProjectShortlist.jsx'
 import SpoorthiProjectCollection from '../../components/spoorthi/SpoorthiProjectCollection.jsx'
 import { spoorthiProjectsPage } from '../../data/spoorthi/index.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
@@ -52,6 +53,7 @@ function ProjectsPage() {
           </div>
         </PageContainer>
       </SectionWrapper>
+      <ShortlistPrompt projects={projects} collectionPath={routePaths.spoorthi.projects} />
     </div>
   )
 }

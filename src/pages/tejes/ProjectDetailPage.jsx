@@ -7,6 +7,7 @@ import { publicTejesProject } from '../../data/tejes/publicProjectDetail.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
 import { ProjectPhoto, TejesProjectsFooter } from './ProjectsPage.jsx'
 import ProjectScrollStory from '../../components/common/ProjectScrollStory.jsx'
+import { ShortlistButton, ShortlistPrompt } from '../../components/common/ProjectShortlist.jsx'
 import { createProjectStory } from '../../data/shared/projectStory.js'
 import '../../styles/tejes-project-detail.css'
 
@@ -135,7 +136,15 @@ export default function ProjectDetailPage() {
       <section className="td-overview" aria-labelledby="project-title">
         <Link className="td-back" to={routePaths.tejes.projects}><ArrowLeft size={13} aria-hidden="true" /><LocalizedText>{" Back to projects"}</LocalizedText></Link>
         <span className="td-overview-number" aria-hidden="true">{project.number}</span>
-        <div className="td-overview-copy"><p className="td-micro-label"><LocalizedText>{"Project overview"}</LocalizedText></p><p className="tp-kicker">{project.category}</p><h1 id="project-title">{project.title}</h1><p className="td-lede">{project.description}</p>{info.length > 0 && <dl className="td-project-info">{info.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}<Link className="project-contact-cta" to={routePaths.tejes.contact}><LocalizedText>{"Discuss this project "}</LocalizedText><ArrowRight size={16} aria-hidden="true" /></Link><p className="td-media-note">{project.isConcept ? 'Illustrative design study · Project details to be verified' : 'Project media supplied through the workspace'}</p></div>
+        <div className="td-overview-copy">
+          <p className="td-micro-label"><LocalizedText>{"Project overview"}</LocalizedText></p><p className="tp-kicker">{project.category}</p><h1 id="project-title">{project.title}</h1><p className="td-lede">{project.description}</p>
+          {info.length > 0 && <dl className="td-project-info">{info.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+          <div className="project-detail-actions">
+            <Link className="project-contact-cta" to={routePaths.tejes.contact}><LocalizedText>{"Discuss this project "}</LocalizedText><ArrowRight size={16} aria-hidden="true" /></Link>
+            <ShortlistButton id={project.id} />
+          </div>
+          <p className="td-media-note">{project.isConcept ? 'Illustrative design study · Project details to be verified' : 'Project media supplied through the workspace'}</p>
+        </div>
         <div className="td-overview-media"><MediaImage media={project.heroImage} eager sizes="(max-width: 700px) 100vw, 61vw" /><span className="td-photo-quote"><LocalizedText>{"Modern spaces."}</LocalizedText><br /><LocalizedText>{"Timeless comfort."}</LocalizedText></span></div>
       </section>
 
@@ -163,6 +172,7 @@ export default function ProjectDetailPage() {
       <section className="tp-closing td-closing" aria-labelledby="detail-closing-title"><div><p className="tp-kicker"><LocalizedText>{"Let’s create together"}</LocalizedText></p><h2 id="detail-closing-title"><LocalizedText>{"Your space deserves its own story."}</LocalizedText></h2></div><p><LocalizedText>{"Have a space in mind? Let’s explore what it could become."}</LocalizedText></p><Link className="tp-start" to={routePaths.tejes.contact}><LocalizedText>{"Start a project "}</LocalizedText><ArrowRight size={13} aria-hidden="true" /></Link></section>
     </main>
     <TejesProjectsFooter />
+    <ShortlistPrompt projects={projects.filter(record => record.brand === 'Tejes Interiors')} collectionPath={routePaths.tejes.projects} />
     <MediaViewer viewer={viewer} onClose={() => setViewer(null)} onStep={stepViewer} closeRef={closeRef} dialogRef={dialogRef} />
   </div>
 }

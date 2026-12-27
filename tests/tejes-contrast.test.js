@@ -11,17 +11,19 @@ function contrast(a, b) {
   return (values[0] + .05) / (values[1] + .05)
 }
 
-test('Tejes purple homepage palette keeps headings, descriptions, photo captions and CTA text readable', async () => {
-  const css = await readFile(new URL('../src/styles/tejes-static-home.css', import.meta.url), 'utf8')
-  const token = name => css.match(new RegExp(`--tejes-home-${name}:(#[a-f0-9]{6})(?:;|\\s)`))[1]
-  const wordmark = await readFile(new URL('../public/assets/tejes/brand/wordmark.svg', import.meta.url), 'utf8')
-  assert.equal(token('background'), wordmark.match(/fill="(#[a-f0-9]{6})"/)[1])
-  assert.equal(token('surface'), '#5f2f60')
-  for (const background of ['background', 'surface']) {
-    for (const foreground of ['ink', 'secondary', 'accent']) {
-      assert.ok(contrast(token(foreground), token(background)) >= 4.5, `${foreground} on ${background} must remain readable`)
+test('the shared brand palettes keep public text, navigation and primary actions readable', async () => {
+  const css = await readFile(new URL('../src/styles/brandThemes.css', import.meta.url), 'utf8')
+  for (const [brand, paper, nav] of [['spoorthi', '#f5f2e8', '#20372b'], ['tejes', '#f7f0e6', '#332722']]) {
+    const rules = css.split(`[data-brand='${brand}'] {`)[1].split('}')[0]
+    const token = name => rules.match(new RegExp(`--${name}:\\s*(#[a-f0-9]{6});`))[1]
+    assert.equal(token(`${brand}-bg-primary`), paper)
+    assert.equal(token('brand-nav-bg'), nav)
+    for (const surface of ['bg-primary', 'surface', 'bg-secondary']) {
+      for (const text of ['text-primary', 'text-secondary', 'accent']) {
+        assert.ok(contrast(token(`${brand}-${text}`), token(`${brand}-${surface}`)) >= 4.5, `${brand}: ${text} on ${surface}`)
+      }
     }
+    assert.ok(contrast(paper, nav) >= 4.5)
+    assert.ok(contrast('#ffffff', token('brand-action')) >= 4.5)
   }
-  assert.ok(contrast('#4c264d', '#e4d8e4') >= 4.5)
-  assert.match(css, /\.tfp-card figcaption \{ background:var\(--tejes-home-surface\)/)
 })

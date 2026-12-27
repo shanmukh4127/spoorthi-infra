@@ -5,7 +5,11 @@ import '../../styles/tejes-featured-projects.css'
 
 const scrollStoryRevision = import.meta.hot ? (import.meta.hot.data.scrollStoryRevision ?? 0) + 1 : 0
 if (import.meta.hot) import.meta.hot.data.scrollStoryRevision = scrollStoryRevision
-const motionQuery = '(min-height: 440px) and (prefers-reduced-motion: no-preference)'
+const stackedQuery = '(max-width: 900px)'
+const motionQuery = [
+  '(min-height: 500px) and (prefers-reduced-motion: no-preference)',
+  '(min-width: 901px) and (min-height: 440px) and (prefers-reduced-motion: no-preference)',
+].join(', ')
 const stageStops = [0, .48, .9]
 const clamp = value => Math.max(0, Math.min(1, value))
 const ease = value => { const t = clamp(value); return t * t * (3 - 2 * t) }
@@ -20,32 +24,49 @@ function StoryImage({ media }) {
 export default function ProjectScrollStory({ project, index, total, stages, copy, projectLinkLabel }) {
   const root = useRef(null)
   const [active, setActive] = useState(0)
-  const [animated, setAnimated] = useState(() => typeof window !== 'undefined' && window.matchMedia(motionQuery).matches)
+  const [motionAllowed, setMotionAllowed] = useState(() => typeof window !== 'undefined' && window.matchMedia(motionQuery).matches)
+  const [hasRoom, setHasRoom] = useState(true)
+  const animated = motionAllowed && hasRoom
 
   useEffect(() => {
     const query = window.matchMedia(motionQuery)
-    const change = () => setAnimated(query.matches)
+    const change = () => {
+      setMotionAllowed(query.matches)
+      setHasRoom(true)
+    }
     query.addEventListener('change', change)
+    window.addEventListener('resize', change, { passive: true })
     change()
-    return () => query.removeEventListener('change', change)
+    return () => {
+      query.removeEventListener('change', change)
+      window.removeEventListener('resize', change)
+    }
   }, [])
 
   useEffect(() => {
     const element = root.current
     element.dataset.motionDriver = animated ? 'cards-and-copy' : 'reading'
     element.dataset.motionRevision = String(scrollStoryRevision)
+    if (!animated) return
+
+    const pin = element.querySelector('.tfp-project-pin')
+    const sequence = element.querySelector('.tfp-media-sequence')
     const cards = [...element.querySelectorAll('.tfp-stage')]
     const images = cards.map(card => card.querySelector('.tfp-image img'))
     const descriptions = [...element.querySelectorAll('.tfp-description-stage')]
     const descriptionStack = element.querySelector('.tfp-description-stack')
     const hint = element.querySelector('.tfp-stage-hint')
+    const stackedLayout = window.matchMedia(stackedQuery)
     let frame = 0
     let descriptionTravel = 164
     const measureDescriptions = () => {
-      if (animated) {
-        const height = Math.max(...descriptions.map(description => description.offsetHeight))
-        descriptionStack.style.height = `${height}px`
-        descriptionTravel = height + 24
+      const height = Math.max(...descriptions.map(description => description.offsetHeight))
+      descriptionStack.style.height = `${height}px`
+      descriptionTravel = height + 24
+      if (stackedLayout.matches) {
+        // Fit long descriptions and enlarged text without hiding the stage image.
+        const chromeHeight = Math.max(...cards.map(card => card.querySelector('.tfp-card-heading').offsetHeight + card.querySelector('figcaption').offsetHeight))
+        if (sequence.clientHeight - chromeHeight < 96) setHasRoom(false)
       }
     }
     const update = () => {
@@ -53,46 +74,35 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
       const height = window.innerHeight
       const bounds = element.getBoundingClientRect()
       if (bounds.bottom < 0 || bounds.top > height) return
-      let nearest = 0
-      if (animated) {
-        // Settled holds bracket each exchange; the last hold finishes before
-        // the sticky viewport releases at the end of this project's runway.
-        const stickyTop = parseFloat(getComputedStyle(element).getPropertyValue('--tfp-header-offset')) || 0
-        const progress = clamp((stickyTop - bounds.top) / Math.max(1, element.offsetHeight - element.querySelector('.tfp-project-pin').offsetHeight))
-        const first = ease((progress - .16) / .22)
-        const second = ease((progress - .58) / .22)
-        nearest = first < .5 ? 0 : second < .5 ? 1 : 2
-        hint.style.opacity = (first > 0 && first < 1) || (second > 0 && second < 1) ? 0 : 1
-        element.dataset.progress = progress.toFixed(3)
-        cards.forEach((card, i) => {
-          const enter = i === 0 ? 1 : i === 1 ? first : second
-          const leave = i === 0 ? first : i === 1 ? second : 0
-          const incoming = 1 - enter
-          const opacity = ease(enter / .4) * (1 - ease((leave - .7) / .3))
-          // The reference is led by vertical parallax and image scale. Keep
-          // the cards nearly upright, with depth confined to each exchange.
-          card.style.transform = `translate3d(${incoming * 8 - leave * 6}%, ${incoming * 45 - leave * 65}%, ${-incoming * 160 + leave * 50}px) rotateX(${incoming * 3 - leave * 4}deg) rotateY(${-incoming * 3}deg) rotateZ(${incoming * 2 - leave * 2.5}deg) scale(${1 - incoming * .1 - leave * .06})`
-          if (i > 0 && images[i]) images[i].style.transform = `scale(${1 + incoming * .06 + leave * .035})`
-          card.style.opacity = opacity
-          card.style.visibility = opacity < .001 ? 'hidden' : 'visible'
-          card.style.zIndex = leave > 0 && leave < 1 ? 4 : 3 - i
-          // Use the same entry/exit phases as the media, with enough vertical
-          // separation to keep outgoing and incoming sentences legible.
-          const textOpacity = ease(enter / .65) * (1 - ease(leave / .6))
-          descriptions[i].style.transform = `translate3d(0, ${(incoming - leave) * descriptionTravel}px, 0)`
-          descriptions[i].style.opacity = textOpacity
-          descriptions[i].style.visibility = textOpacity < .001 ? 'hidden' : 'visible'
-        })
-      } else {
-        let distance = Infinity
-        cards.forEach((card, i) => {
-          card.removeAttribute('style')
-          images[i]?.style.removeProperty('transform')
-          const rect = card.getBoundingClientRect()
-          const delta = Math.abs(rect.top + rect.height / 2 - height / 2)
-          if (delta < distance) { nearest = i; distance = delta }
-        })
-      }
+      const stacked = stackedLayout.matches
+      // Settled holds bracket each exchange before the sticky viewport releases.
+      const stickyTop = parseFloat(getComputedStyle(element).getPropertyValue('--tfp-header-offset')) || 0
+      const progress = clamp((stickyTop - bounds.top) / Math.max(1, element.offsetHeight - pin.offsetHeight))
+      const first = ease((progress - (stacked ? .1 : .16)) / .22)
+      const second = ease((progress - (stacked ? .54 : .58)) / .22)
+      const nearest = first < .5 ? 0 : second < .5 ? 1 : 2
+      hint.style.opacity = (first > 0 && first < 1) || (second > 0 && second < 1) ? 0 : 1
+      element.dataset.progress = progress.toFixed(3)
+      cards.forEach((card, i) => {
+        const enter = i === 0 ? 1 : i === 1 ? first : second
+        const leave = i === 0 ? first : i === 1 ? second : 0
+        const incoming = 1 - enter
+        // The 18% shrink leaves room for 8% travel inside the stacked media row.
+        const opacity = stacked
+          ? ease(enter / .65) * (1 - ease((leave - .2) / .65))
+          : ease(enter / .4) * (1 - ease((leave - .7) / .3))
+        card.style.transform = stacked
+          ? `translateY(${(incoming - leave) * 8}%) scale(${1 - (incoming + leave) * .18})`
+          : `translate3d(${incoming * 8 - leave * 6}%, ${incoming * 45 - leave * 65}%, ${-incoming * 160 + leave * 50}px) rotateX(${incoming * 3 - leave * 4}deg) rotateY(${-incoming * 3}deg) rotateZ(${incoming * 2 - leave * 2.5}deg) scale(${1 - incoming * .1 - leave * .06})`
+        if (i > 0 && images[i]) images[i].style.transform = `scale(${1 + incoming * .06 + leave * .035})`
+        card.style.opacity = opacity
+        card.style.visibility = opacity < .001 ? 'hidden' : 'visible'
+        card.style.zIndex = leave > 0 && leave < 1 ? 4 : 3 - i
+        const textOpacity = ease(enter / .65) * (1 - ease(leave / .6))
+        descriptions[i].style.transform = `translate3d(0, ${(incoming - leave) * descriptionTravel}px, 0)`
+        descriptions[i].style.opacity = textOpacity
+        descriptions[i].style.visibility = textOpacity < .001 ? 'hidden' : 'visible'
+      })
       setActive(previous => previous === nearest ? previous : nearest)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -107,6 +117,9 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
       window.removeEventListener('resize', schedule)
       observer.disconnect()
       cancelAnimationFrame(frame)
+      delete element.dataset.progress
+      cards.forEach(card => card.removeAttribute('style'))
+      images.forEach(image => image?.style.removeProperty('transform'))
     }
   }, [animated, stages])
 

@@ -1,20 +1,4 @@
 [data-brand='spoorthi'] {
-  --spoorthi-bg-primary: #f8f8f2;
-  --spoorthi-bg-secondary: #edf0e5;
-  --spoorthi-text-primary: #242b25;
-  --spoorthi-text-secondary: #596253;
-  --spoorthi-text-muted: #68715e;
-  --spoorthi-border: #d1d7c6;
-  --spoorthi-accent: #263e32;
-  --spoorthi-accent-hover: #162b20;
-  --spoorthi-accent-soft: #e3e9d8;
-  --spoorthi-focus: #263e32;
-  --spoorthi-bg-dark: #20372b;
-  --spoorthi-surface-dark: #2c4436;
-  --spoorthi-text-on-dark: #f4f5ec;
-  --spoorthi-border-on-dark: #58705a;
-  --brand-surface-hover: #e9eddf;
-  --brand-border-hover: #839276;
   --brand-page-gutter: clamp(1.25rem, 4.4vw, 5rem);
   --brand-section-standard: clamp(4rem, 7.5vw, 7.5rem);
 }
@@ -36,7 +20,7 @@
 [data-brand='spoorthi'] .brand-header__navigation .brand-header__cta:hover { background: #162b20; }
 [data-brand='spoorthi'] .brand-header__admin { color: #657060; }
 [data-brand='spoorthi'] .brand-header__admin:hover, [data-brand='spoorthi'] .brand-header__admin:focus-visible { color: #263e32; }
-[data-brand='spoorthi'] .page-shell__main { background: #f8f8f2; outline: none; }
+[data-brand='spoorthi'] .page-shell__main { background: var(--brand-bg-primary); outline: none; }
 [data-brand='spoorthi'] .mobile-navigation__panel { min-width: min(20rem, calc(100vw - 2.5rem)); padding: 1rem; background: #f8f8f2; box-shadow: 0 12px 30px #20372b15; }
 [data-brand='spoorthi'] .mobile-navigation__panel > a { display: flex; align-items: center; padding: .55rem .75rem; min-height: 2.75rem; font-size: .86rem; border-bottom: 1px solid #e4e7da; }
 [data-brand='spoorthi'] .mobile-navigation__panel > a[aria-current='page'] { background: #e9eddf; color: #263e32; }
