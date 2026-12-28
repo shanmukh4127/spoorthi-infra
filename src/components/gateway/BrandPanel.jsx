@@ -23,9 +23,8 @@ const presentation = {
 function BrandPanel({ brand }) {
   const { t } = useLanguage()
   const content = presentation[brand.id]
-  return <Link className={`gateway-panel gateway-panel--${brand.id}`} id={`gateway-${brand.id}`} to={brand.routeBase} aria-label={content.cta}>
-    <div className="gateway-panel__photograph" aria-hidden="true"><img className="gateway-panel__image" src="/assets/gateway/approved-background-1536.webp" srcSet="/assets/gateway/approved-background-1024.webp 1024w, /assets/gateway/approved-background-1536.webp 1536w" sizes="(max-width: 700px) 200vw, 100vw" alt="" width="1536" height="1024" fetchPriority="high" /></div>
-    <BrandIdentity brandId={brand.id} className="gateway-panel__logo" />
+  return <Link className={`gateway-panel gateway-panel--${brand.id}`} id={`gateway-${brand.id}`} to={brand.routeBase} aria-label={t(content.cta)}>
+    <BrandIdentity brandId={brand.id} className="gateway-panel__logo" onDark />
     <div className="gateway-panel__content">
       <div className="gateway-panel__heading"><p className="gateway-panel__industry">{t(content.label)}</p><h2>{t(content.title[0])}<br />{t(content.title[1])}</h2></div>
       <p className="gateway-panel__descriptor">{t(content.description)}</p>

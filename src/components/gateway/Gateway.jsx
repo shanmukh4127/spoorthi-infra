@@ -1,5 +1,6 @@
 import LocalizedText from '../common/LocalizedText.jsx'
 import { brands } from '../../brands/index.js'
+import ConstructionComparison from './ConstructionComparison.jsx'
 import BrandPanel from './BrandPanel.jsx'
 import '../../styles/gateway.css'
 import { LanguageSwitch } from '../common/LanguageProvider.jsx'
@@ -14,12 +15,13 @@ function ScrollMark() {
 function Gateway() {
   const { t } = useLanguage()
   return <main className="gateway" id="gateway-content" tabIndex="-1">
-    <header className="gateway__intro"><h1>{t('Two visions')} <span aria-hidden="true">•</span> {t('One journey')}</h1></header>
-    <div className="gateway-language"><LanguageSwitch /></div>
+    <div className="gateway__top">
+      <header className="gateway__intro"><h1>{t('Two visions')} <span aria-hidden="true">•</span> {t('One journey')}</h1></header>
+      <div className="gateway-language"><LanguageSwitch /></div>
+    </div>
+    <ConstructionComparison />
     <div className="gateway__panels">{gatewayBrands.map(brand => <BrandPanel key={brand.id} brand={brand} />)}</div>
-    <div className="gateway__divider" aria-hidden="true" />
-    <div className="gateway__scroll gateway__scroll--desktop" aria-hidden="true"><ScrollMark /></div>
-    <a className="gateway__scroll gateway__scroll--mobile" href="#gateway-tejes" aria-label="Scroll to Tejas Interiors"><ScrollMark /></a>
+    <div className="gateway__scroll" aria-hidden="true"><ScrollMark /></div>
   </main>
 }
 export default Gateway

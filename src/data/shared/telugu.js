@@ -5,6 +5,9 @@ import { teluguVisible } from './teluguVisible.js'
 
 // Project descriptions and other client-authored content remain as entered.
 export const telugu = Object.freeze({
+  'During construction': 'నిర్మాణ సమయంలో',
+  'After construction': 'నిర్మాణం తర్వాత',
+  'Compare the room during and after construction': 'నిర్మాణ సమయంలో, నిర్మాణం తర్వాత గదిని పోల్చండి',
   'Home': 'హోమ్', 'Projects': 'ప్రాజెక్టులు', 'Contact': 'సంప్రదించండి', 'Menu': 'మెనూ',
   'Open Spoorthy navigation menu': 'స్ఫూర్తి మెనూ తెరవండి', 'Close Spoorthy navigation menu': 'స్ఫూర్తి మెనూ మూసివేయండి',
   'Open Tejas navigation menu': 'తేజస్ మెనూ తెరవండి', 'Close Tejas navigation menu': 'తేజస్ మెనూ మూసివేయండి',
