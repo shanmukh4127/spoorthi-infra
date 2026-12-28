@@ -4,6 +4,7 @@ import { ArrowRight, Download, LockKeyhole } from 'lucide-react'
 import FormField from '../common/FormField.jsx'
 import { useLanguage } from '../common/languageContext.js'
 import { contactMethods, contactServices, createContactEnquiryPayload, emptyContactEnquiry, formatContactEnquiry, projectTypes, propertyTypes, validateContactEnquiry } from '../../data/tejes/contactPage.js'
+import { enquiryProblem } from '../../data/shared/enquiryFeedback.js'
 
 export default function TejesContactEnquiryForm() {
   const { t } = useLanguage()
@@ -11,6 +12,7 @@ export default function TejesContactEnquiryForm() {
   const [errors, setErrors] = useState({})
   const [prepared, setPrepared] = useState(null)
   const [status, setStatus] = useState('')
+  const [failed, setFailed] = useState(false)
   const feedbackRef = useRef(null)
   const submission = useRef(null)
   const pending = useRef(false)
@@ -28,6 +30,7 @@ export default function TejesContactEnquiryForm() {
     if (pending.current) return
     const nextErrors = validateContactEnquiry(draft)
     setErrors(nextErrors)
+    setFailed(false)
     const firstError = Object.keys(nextErrors)[0]
     if (firstError) {
       event.currentTarget.elements.namedItem(firstError)?.focus()
@@ -44,10 +47,11 @@ export default function TejesContactEnquiryForm() {
       const context = [`Project: ${payload.projectType}`, payload.propertyType && `Property: ${payload.propertyType}`, payload.location && `Location: ${payload.location}`, payload.phone && `Phone: ${payload.phone}`, `Contact: ${payload.contactMethod}`, payload.services.length && `Services: ${payload.services.join(', ')}`].filter(Boolean).join(' / ').slice(0, 500)
       const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: payload.name, email: payload.email, type: 'interior', area: '', message: payload.message, context, brand: 'Tejas Interiors', submissionId: submission.current }), signal: AbortSignal.timeout(20000) })
       const result = await response.json()
-      if (!response.ok || !result.ok) throw new Error(result.error || 'Your enquiry could not be sent.')
+      if (!response.ok || !result.ok) throw response
       setStatus('Your enquiry was received by Tejas Interiors. Download a copy for your records.')
     } catch (error) {
-      setStatus(`${error.message || 'Your enquiry could not be sent.'} Your details are still here. Please try again.`)
+      setStatus(enquiryProblem(error, 'Your enquiry could not be sent. Please try again.'))
+      setFailed(true)
     } finally {
       pending.current = false
       setSending(false)
@@ -55,7 +59,7 @@ export default function TejesContactEnquiryForm() {
     }
   }
   function download() {
-    const url = URL.createObjectURL(new Blob([formatContactEnquiry(prepared)], { type: 'text/plain;charset=utf-8' }))
+    const url = URL.createObjectURL(new Blob([formatContactEnquiry(prepared, t)], { type: 'text/plain;charset=utf-8' }))
     const link = document.createElement('a')
     link.href = url
     link.download = 'tejes-enquiry-draft.txt'
@@ -80,6 +84,6 @@ export default function TejesContactEnquiryForm() {
     <p id="contact-submission-note" className="tc-submission-note">{t('Send your project details to the Tejas Interiors team.')}</p>
     <button className="tc-button tc-submit" type="submit" disabled={sending}>{t(sending ? 'Sending…' : 'Send enquiry')} <ArrowRight size={15} aria-hidden="true" /></button>
     <p className="tc-privacy"><LockKeyhole size={12} aria-hidden="true" /> {t('Your details are sent when you submit the form.')}</p>
-    {status && <div className={`tc-feedback${prepared ? ' is-prepared' : ''}`} ref={feedbackRef} tabIndex={-1} role="status"><p>{t(status)}</p>{prepared && <button type="button" className="tc-download" onClick={download}><Download size={15} aria-hidden="true" /> {t('Download enquiry')}</button>}</div>}
+    {status && <div className={`tc-feedback${prepared ? ' is-prepared' : ''}`} ref={feedbackRef} tabIndex={-1} role="status"><p>{t(status)}{failed && ` ${t('Your details are still here.')}`}</p>{prepared && <button type="button" className="tc-download" onClick={download}><Download size={15} aria-hidden="true" /> {t('Download enquiry')}</button>}</div>}
   </form>
 }

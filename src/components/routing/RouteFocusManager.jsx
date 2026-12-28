@@ -1,12 +1,17 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 function RouteFocusManager() {
   const { pathname, hash } = useLocation()
+  const previousRoute = useRef(`${pathname}${hash}`)
 
   useLayoutEffect(() => {
-    const main = document.getElementById('main-content') || document.querySelector('main')
-    main?.focus({ preventScroll: true })
+    const route = `${pathname}${hash}`
+    if (previousRoute.current !== route) {
+      const main = document.getElementById('main-content') || document.querySelector('main')
+      main?.focus({ preventScroll: true })
+    }
+    previousRoute.current = route
     if (hash) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
       target?.scrollIntoView({ block: 'start' })

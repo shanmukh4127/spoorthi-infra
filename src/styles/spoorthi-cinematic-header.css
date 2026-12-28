@@ -17,6 +17,7 @@
 .si-menu-panel a svg { color:#a93624; flex-shrink:0; }
 .si-menu-panel a[aria-current='page'] { color:#a93624; background:#b58a4d17; }
 .si-menu-panel a:is(:hover,:focus,:focus-visible,:active) { color:#87351f; background:#e7d6bd80; box-shadow:inset 3px 0 #a93624; }
+.si-cinematic-header .si-menu-panel a:focus-visible { outline-offset:-3px; }
 .si-menu-panel a { -webkit-tap-highlight-color:#e7d6bd80; }
 .si-cinematic-header--over-scene { background:transparent; border-color:transparent; }
 .si-cinematic-header--over-scene .si-menu-trigger { color:#fffdf8; text-shadow:0 1px 8px #101a24aa; }

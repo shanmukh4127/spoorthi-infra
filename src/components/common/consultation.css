@@ -2,3 +2,11 @@
 .consultation-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.consultation-request h2{font-size:clamp(1.8rem,4vw,3rem);margin:.4rem 0}
 .consultation-request form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.consultation-request form button{justify-self:start;border:1px solid currentColor;background:transparent;color:inherit;border-radius:4px;min-height:44px;padding:.6rem 1rem;cursor:pointer}.consultation-request form p[role=status]{grid-column:1/-1;margin:0}
 @media(max-width:600px){.consultation-request form{grid-template-columns:1fr}}
+
+.consultation-request .ui-field__control { border-color:var(--brand-border-strong); }
+.consultation-request .ui-field__control:is(:hover, :focus-visible) { border-color:var(--brand-focus); }
+.consultation-request .ui-field__control[aria-invalid='true'] { border-color:var(--brand-state-error); }
+:is(.contact-enquiry, .tc-form, .consultation-request) :is(input, textarea, select, button, [tabindex]) { scroll-margin-block:6rem 1rem; }
+@media (max-width:767px) {
+  .consultation-request .ui-field__control { font-size:1rem; }
+}

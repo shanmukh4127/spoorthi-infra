@@ -7,13 +7,14 @@ import { contactPageMedia, tejesContactDetails } from '../../data/tejes/contactP
 import { ProjectPhoto, TejesProjectsFooter } from './ProjectsPage.jsx'
 import '../../styles/tejes-contact.css'
 import ConsultationRequest from '../../components/common/ConsultationRequest.jsx'
+import { useLanguage } from '../../components/common/languageContext.js'
 
 function ContactPhoto({ media, ...props }) {
   return <ProjectPhoto image={media.image} alt={media.alt} {...props} />
 }
 
 function ContactInfoRow({ icon: Icon, label, value, pending, href }) {
-  return <div className="tc-info-row"><Icon size={26} strokeWidth={1.3} aria-hidden="true" /><div><p className="tc-label"><LocalizedText>{label}</LocalizedText></p>{value ? href ? <a href={href}>{value}</a> : <p>{value}</p> : <p className="tc-pending">{pending}</p>}</div></div>
+  return <div className="tc-info-row"><Icon size={26} strokeWidth={1.3} aria-hidden="true" /><div><p className="tc-label"><LocalizedText>{label}</LocalizedText></p>{value ? href ? <a href={href}>{value}</a> : <p>{value}</p> : <p className="tc-pending"><LocalizedText>{pending}</LocalizedText></p>}</div></div>
 }
 
 function safeExternalUrl(value) {
@@ -21,6 +22,7 @@ function safeExternalUrl(value) {
 }
 
 export default function ContactPage() {
+  const { t } = useLanguage()
   const details = tejesContactDetails
   const mapUrl = details.address ? safeExternalUrl(details.mapUrl) : null
   const socials = details.socialLinks.filter(item => safeExternalUrl(item.url))
@@ -36,7 +38,7 @@ export default function ContactPage() {
     </section>
 
     <ConsultationRequest brand="Tejas Interiors" />
-    <section className="tc-enquiry-section" aria-label="Enquiry and contact information">
+    <section className="tc-enquiry-section" aria-label={t('Enquiry and contact information')}>
       <TejesContactEnquiryForm />
       <aside className="tc-information" aria-labelledby="contact-information-title"><p className="tc-label"><LocalizedText>{"Reach us"}</LocalizedText></p><h2 id="contact-information-title"><LocalizedText>{"Contact"}</LocalizedText><br /><LocalizedText>{"information"}</LocalizedText></h2><span className="tc-short-rule" />
         <ContactInfoRow icon={Phone} label="Call us" value={details.phone} href={details.phone ? `tel:${details.phone.replace(/[^\d+]/g, '')}` : null} pending="Phone number to be confirmed" />

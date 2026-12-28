@@ -50,10 +50,10 @@ export function createContactEnquiryPayload(draft) {
   }
 }
 
-export function formatContactEnquiry(payload) {
-  return ['TEJAS INTERIORS — PROJECT ENQUIRY', 'Enquiry details', '',
-    `Name: ${payload.name}`, `Email: ${payload.email}`, `Phone: ${payload.phone || 'Not provided'}`,
-    `Project type: ${payload.projectType}`, `Property type: ${payload.propertyType || 'To discuss'}`,
-    `Approximate location: ${payload.location || 'To discuss'}`, `Services: ${payload.services.join(', ') || 'To discuss'}`,
-    `Preferred contact: ${payload.contactMethod}`, '', 'Project description:', payload.message].join('\n')
+export function formatContactEnquiry(payload, t = text => text) {
+  return [t('TEJAS INTERIORS — PROJECT ENQUIRY'), t('Enquiry details'), '',
+    `${t('Name')}: ${payload.name}`, `${t('Email')}: ${payload.email}`, `${t('Phone')}: ${payload.phone || t('Not provided')}`,
+    `${t('Project type')}: ${t(payload.projectType)}`, `${t('Property type')}: ${t(payload.propertyType || 'To discuss')}`,
+    `${t('Approximate location')}: ${payload.location || t('To discuss')}`, `${t('Services')}: ${payload.services.map(service => t(service)).join(', ') || t('To discuss')}`,
+    `${t('Preferred contact')}: ${t(payload.contactMethod)}`, '', `${t('Project description')}:`, payload.message].join('\n')
 }

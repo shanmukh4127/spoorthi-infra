@@ -6,6 +6,7 @@ import { leadStage, leadStages } from '../../data/shared/leadPipeline.js'
 function LeadDetails({ enquiry, onSave }) {
   const [draft, setDraft] = useState(() => ({ owner: enquiry.owner || '', followUp: enquiry.followUp || '', notes: enquiry.notes || '', bookingStatus: enquiry.bookingStatus || '' }))
   const [message, setMessage] = useState('')
+  const bookingStatuses = enquiry.bookingStatus === 'Cancelled' ? ['Cancelled'] : ['Requested', 'Confirmed', 'Cancelled']
   const update = key => event => { setDraft(previous => ({ ...previous, [key]: event.target.value })); setMessage('') }
   function save(event) {
     event.preventDefault()
@@ -14,7 +15,7 @@ function LeadDetails({ enquiry, onSave }) {
   }
   return <details><summary>Manage follow-up</summary><form className="admin-lead-form" onSubmit={save}>
     {enquiry.bookingSlot && <p>Consultation · {formatConsultation(enquiry.bookingSlot)} IST</p>}
-    {enquiry.bookingSlot && <label>Consultation status<select value={draft.bookingStatus} onChange={update('bookingStatus')}>{['Requested', 'Confirmed', 'Cancelled'].filter(value => draft.bookingStatus !== 'Cancelled' ? true : value === 'Cancelled').map(value => <option key={value}>{value}</option>)}</select></label>}
+    {enquiry.bookingSlot && <label>Consultation status<select value={draft.bookingStatus} onChange={update('bookingStatus')}>{bookingStatuses.map(value => <option key={value}>{value}</option>)}</select></label>}
     <label>Assigned to<input value={draft.owner} onChange={update('owner')} maxLength={120} placeholder="Team member" /></label>
     <label>Follow-up date<input type="date" value={draft.followUp} onChange={update('followUp')} /></label>
     <label>Internal notes<textarea rows={3} value={draft.notes} onChange={update('notes')} maxLength={3000} /></label>

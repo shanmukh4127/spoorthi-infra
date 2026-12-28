@@ -20,18 +20,23 @@ export function validateEnquiry(draft) {
   return errors
 }
 
-export function createEnquiryBrief(draft, context = '') {
+export function localizeEnquiryContext(context, t) {
+  return context.split(' / ').map(part => part.endsWith(' sq.ft') ? `${part.slice(0, -6)} ${t('sq.ft')}` : t(part)).join(' / ')
+}
+
+export function createEnquiryBrief(draft, context = '', t = text => text) {
   const type = projectTypes.find(item => item.value === draft.type)?.label || 'To be discussed'
+  const area = draft.area.trim()
   return [
-    'SPOORTHY INFRA — PROJECT ENQUIRY',
+    t('SPOORTHY INFRA — PROJECT ENQUIRY'),
     '',
-    `Name: ${draft.name.trim()}`,
-    `Email: ${draft.email.trim()}`,
-    `Project type: ${type}`,
-    `Approximate area: ${draft.area.trim() ? `${draft.area.trim()} sq.ft` : 'To be discussed'}`,
-    ...(context ? [`Project scope: ${context}`] : []),
+    `${t('Name')}: ${draft.name.trim()}`,
+    `${t('Email')}: ${draft.email.trim()}`,
+    `${t('Project type')}: ${t(type)}`,
+    `${t('Approximate area')}: ${area ? `${area} ${t('sq.ft')}` : t('To be discussed')}`,
+    ...(context ? [`${t('Project scope')}: ${localizeEnquiryContext(context, t)}`] : []),
     '',
-    'PROJECT BRIEF',
+    t('PROJECT BRIEF'),
     draft.message.trim(),
   ].join('\n')
 }

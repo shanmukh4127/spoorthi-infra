@@ -36,5 +36,5 @@ export function availableConsultations(config, enquiries = [], now = Date.now())
 export function formatConsultation(slot, locale = 'en-IN') {
   const date = new Date(`${slot}:00+05:30`)
   if (!Number.isFinite(date.getTime())) return ''
-  return new Intl.DateTimeFormat(locale, { timeZone: consultationTimeZone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(date)
+  return new Intl.DateTimeFormat(locale, { timeZone: consultationTimeZone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', ...(locale === 'te-IN' ? { hourCycle: 'h23' } : {}) }).format(date)
 }
