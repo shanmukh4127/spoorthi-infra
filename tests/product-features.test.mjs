@@ -58,6 +58,12 @@ test('page metadata and sitemap use the public origin and omit workspace pages',
   const html = renderPageMetadata('<html><head><title>Site</title><meta name="description" content="Site" /></head></html>', '/spoorthi/projects/sample-study', 'https://example.test', projects)
   assert.match(html, /Study &amp; plan/)
   assert.match(html, /rel="canonical"/)
+  const shell = '<html><head><title>Site</title></head></html>'
+  const spoorthyHome = renderPageMetadata(shell, '/spoorthi/', 'https://example.test', projects)
+  assert.match(spoorthyHome, /rel="preload" as="image" imagesrcset="\/assets\/spoorthi\/architecture-480.webp/)
+  const tejasHome = renderPageMetadata(shell, '/tejes', 'https://example.test', projects)
+  assert.equal(tejasHome.match(/rel="preload" as="image"/g).length, 2)
+  assert.doesNotMatch(html, /rel="preload" as="image"/)
 })
 
 test('performance aggregates use page groups and a seven-day percentile', () => {

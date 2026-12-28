@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { randomBytes, createHash } from 'node:crypto'
+import { brotliCompressSync } from 'node:zlib'
 import { createApp, hashPassword } from '../server/app.mjs'
 
 test('server authentication, published reads, uploads, conflicts and persistence', async t => {
@@ -36,6 +37,29 @@ test('server authentication, published reads, uploads, conflicts and persistence
     await assert.rejects(createApp({ ...options, passwordHash: '' }), /No default administrator/)
     await assert.rejects(createApp({ ...options, secureCookies: true }), /HTTPS/)
     await start()
+    await t.test('versioned frontend bundles negotiate Brotli and fall back to the original file', async () => {
+      const assetPath = '/assets/index-AbCd1234.js'
+      const asset = 'console.log("Frontend bundle")\n'.repeat(100)
+      await mkdir(path.join(dist, 'assets'))
+      await writeFile(path.join(dist, assetPath), asset)
+      await writeFile(path.join(dist, `${assetPath}.br`), brotliCompressSync(asset))
+      const compressed = await request(assetPath, 'GET', null, { 'Accept-Encoding': 'gzip, br' })
+      assert.equal(compressed.headers.get('content-encoding'), 'br')
+      assert.equal(compressed.headers.get('vary'), 'Accept-Encoding')
+      assert.ok(Number(compressed.headers.get('content-length')) < Buffer.byteLength(asset))
+      assert.equal(await compressed.text(), asset)
+
+      const uncompressed = await request(assetPath, 'GET', null, { 'Accept-Encoding': 'br;q=0, *;q=1' })
+      assert.equal(uncompressed.headers.get('content-encoding'), null)
+      assert.equal(uncompressed.headers.get('vary'), 'Accept-Encoding')
+      assert.equal(await uncompressed.text(), asset)
+
+      const legacyPath = '/assets/older-AbCd1234.css'
+      await writeFile(path.join(dist, legacyPath), 'body {}')
+      const legacy = await request(legacyPath, 'GET', null, { 'Accept-Encoding': 'br' })
+      assert.equal(legacy.headers.get('content-encoding'), null)
+      assert.equal(await legacy.text(), 'body {}')
+    })
     await t.test('anonymous access and forged browser flags do not authorize admin endpoints', async () => {
       for (const url of ['/api/admin/database', '/api/admin/session']) assert.equal((await request(url)).status, 401)
       assert.equal((await request('/api/admin/upload', 'POST', {})).status, 401)

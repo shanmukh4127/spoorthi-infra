@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageContainer, SectionWrapper } from '../../components/layout/index.js'
 import { routePaths } from '../../data/routePaths.js'
+import { spoorthyHomeHero } from '../../data/shared/homepageHero.js'
 import usePublicProjects from '../../data/usePublicProjects.js'
 import { companyStory } from '../../data/spoorthi/companyStory.js'
 import SpoorthiFeaturedProjects from '../../components/spoorthi/SpoorthiFeaturedProjects.jsx'
@@ -52,7 +53,7 @@ function SpoorthiHomePage() {
             <div className="sh-hero__actions"><a href="#spoorthi-demo-projects" className="sh-button">{t('Explore projects')} <ArrowRight size={17} aria-hidden="true" /></a><Link to={paths.contact} className="sh-text-link">{t('Discuss your project')}</Link></div>
           </div>
           <figure className="sh-hero__visual">
-            <div className="sh-hero__image"><img src="/assets/spoorthi/architecture.webp" width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" /></div>
+            <div className="sh-hero__image"><img {...spoorthyHomeHero} width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" /></div>
             <figcaption><span><LocalizedText>{"From vision to built form"}</LocalizedText></span><small><LocalizedText>{"Architectural illustration · Not a completed client project"}</LocalizedText></small></figcaption>
           </figure>
         </div>

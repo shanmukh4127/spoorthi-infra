@@ -18,8 +18,17 @@ import { brandNames, canonicalBrandName, spoorthyName, tejasName, withCanonicalB
 const SESSION_SECONDS = 8 * 60 * 60
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 const MAX_BODY_BYTES = 12 * 1024 * 1024
+const versionedBundlePath = /^\/assets\/[^/]+-[\w-]{8}\.(js|css)$/
 const hashToken = token => createHash('sha256').update(token).digest('hex')
 const scryptOptions = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }
+
+function acceptsBrotli(encoding = '') {
+  const qualities = new Map(encoding.toLowerCase().split(',').map(value => {
+    const [format, weight] = value.trim().split(/\s*;\s*q\s*=\s*/)
+    return [format, weight === undefined ? 1 : Number(weight)]
+  }))
+  return (qualities.get('br') ?? qualities.get('*') ?? 0) > 0
+}
 
 export function hashPassword(password) {
   if (typeof password !== 'string' || password.length < 14) throw new Error('Use an administrator password of at least 14 characters.')
@@ -272,7 +281,15 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         if (isUpload || path.extname(relative)) return send(response, 404, { error: 'File not found.' })
         filename = path.join(root, 'index.html')
       }
-      let bytes = await readFile(filename)
+      const versionedBundle = versionedBundlePath.test(pathname)
+      let compressed
+      if (versionedBundle && acceptsBrotli(request.headers['accept-encoding'])) {
+        compressed = await readFile(`${filename}.br`).catch(error => {
+          if (error.code !== 'ENOENT') throw error
+          return null
+        })
+      }
+      let bytes = compressed ?? await readFile(filename)
       let status = 200
       if (filename === path.join(root, 'index.html') && !isUpload) {
         const pagePath = pathname === '/index.html' ? '/' : pathname
@@ -281,8 +298,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         if (!metadata) status = 404
         bytes = Buffer.from(renderPageMetadata(bytes.toString('utf8'), pagePath, origin, projects, metadata))
       }
-      const versionedBundle = /^\/assets\/[^/]+-[\w-]{8}\.(js|css)$/.test(pathname)
-      response.writeHead(status, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': isUpload || versionedBundle ? 'public, max-age=31536000, immutable' : 'no-cache', ...(isUpload ? { 'Content-Security-Policy': "default-src 'none'; sandbox" } : {}) })
+      response.writeHead(status, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': isUpload || versionedBundle ? 'public, max-age=31536000, immutable' : 'no-cache', ...(versionedBundle ? { Vary: 'Accept-Encoding' } : {}), ...(compressed ? { 'Content-Encoding': 'br' } : {}), ...(isUpload ? { 'Content-Security-Policy': "default-src 'none'; sandbox" } : {}) })
       response.end(request.method === 'HEAD' ? undefined : bytes)
     } catch (error) {
       send(response, error.status || (error instanceof SyntaxError || error instanceof URIError || /^Invalid |^Project media|^Workspace/.test(error.message) ? 400 : 500), { error: error.status || /^Invalid |^Project media|^Workspace/.test(error.message) ? error.message : 'The server could not complete this request.' })

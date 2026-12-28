@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import TejesFeaturedProjects from '../../components/tejes/TejesFeaturedProjects.jsx'
 import { routePaths } from '../../data/routePaths.js'
+import { tejasHomeHero, tejasMobileHero } from '../../data/shared/homepageHero.js'
 import '../../styles/tejes-static-home.css'
 import { useLanguage } from '../../components/common/languageContext.js'
 
@@ -16,7 +17,7 @@ export default function TejesHomePage() {
         <p>{t('Explore interiors shaped by proportion, material and light.')}</p>
         <div className="tsh-actions"><a className="tsh-button" href="#tejes-featured-projects">{t('Explore projects')} <ArrowDown size={16} aria-hidden="true" /></a><Link className="tsh-link" to={routePaths.tejes.contact}>{t('Discuss your space')} <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </div>
-      <figure className="tsh-hero__visual"><picture><source media="(max-width: 600px)" srcSet="/assets/tejes/cinematic/photoreal/01-first-impression-portrait-480.webp 480w, /assets/tejes/cinematic/photoreal/01-first-impression-portrait-640.webp 640w" /><img src="/assets/tejes/cinematic/photoreal/01-first-impression-1280.webp" srcSet="/assets/tejes/cinematic/photoreal/01-first-impression-640.webp 640w, /assets/tejes/cinematic/photoreal/01-first-impression-1280.webp 1280w, /assets/tejes/cinematic/photoreal/01-first-impression-1672.webp 1672w" sizes="(max-width: 800px) 90vw, 48vw" width="1672" height="1024" alt="Illustrative interior with warm natural materials and softly lit architectural details" fetchPriority="high" /></picture><figcaption><span><LocalizedText>{"Light. Material. Atmosphere."}</LocalizedText></span><small><LocalizedText>{"Illustrative concept · Not a client project"}</LocalizedText></small></figcaption></figure>
+      <figure className="tsh-hero__visual"><picture><source {...tejasMobileHero} /><img {...tejasHomeHero} width="1672" height="1024" alt="Illustrative interior with warm natural materials and softly lit architectural details" fetchPriority="high" /></picture><figcaption><span><LocalizedText>{"Light. Material. Atmosphere."}</LocalizedText></span><small><LocalizedText>{"Illustrative concept · Not a client project"}</LocalizedText></small></figcaption></figure>
     </section>
     <TejesFeaturedProjects />
   </div>
