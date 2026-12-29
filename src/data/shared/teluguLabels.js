@@ -1,5 +1,6 @@
 export const teluguLabels = {
   'Spoorthy X Tejas': 'స్ఫూర్తి X తేజస్',
+  'Explore furniture': 'ఫర్నిచర్ చూడండి',
   'The Furniture Collection': 'ఫర్నిచర్ కలెక్షన్',
   'the furniture collection': 'ఫర్నిచర్ కలెక్షన్',
   'Explore seating, bedroom furniture and dining sets from Spoorthy Infra and Tejas Interiors.': 'స్ఫూర్తి ఇన్‌ఫ్రా, తేజస్ ఇంటీరియర్స్ నుంచి సీటింగ్, బెడ్‌రూమ్ ఫర్నిచర్, డైనింగ్ సెట్లను చూడండి.',

@@ -1,5 +1,8 @@
-import LocalizedText from '../common/LocalizedText.jsx'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { brands } from '../../brands/index.js'
+import { routePaths } from '../../data/routePaths.js'
+import { furnitureCollectionLabel, furnitureConceptHero } from '../../data/shared/furnitureCollection.js'
 import ConstructionComparison from './ConstructionComparison.jsx'
 import BrandPanel from './BrandPanel.jsx'
 import '../../styles/gateway.css'
@@ -7,10 +10,6 @@ import { LanguageSwitch } from '../common/LanguageProvider.jsx'
 import { useLanguage } from '../common/languageContext.js'
 
 const gatewayBrands = [brands.spoorthi, brands.tejes]
-
-function ScrollMark() {
-  return <><span className="gateway__mouse"><i /></span><span><LocalizedText>{"Scroll down"}</LocalizedText></span></>
-}
 
 function Gateway() {
   const { t } = useLanguage()
@@ -21,7 +20,14 @@ function Gateway() {
     </div>
     <ConstructionComparison />
     <div className="gateway__panels">{gatewayBrands.map(brand => <BrandPanel key={brand.id} brand={brand} />)}</div>
-    <div className="gateway__scroll" aria-hidden="true"><ScrollMark /></div>
+    <Link className="gateway-collection" to={routePaths.tejes.furniture}>
+      <img src={furnitureConceptHero.mobileImage} alt="" width="72" height="64" loading="lazy" decoding="async" />
+      <span className="gateway-collection__copy">
+        <strong>{t(furnitureCollectionLabel)}</strong>
+        <span>{t('Explore furniture')}</span>
+      </span>
+      <ArrowRight size={18} strokeWidth={1.4} aria-hidden="true" />
+    </Link>
   </main>
 }
 export default Gateway
