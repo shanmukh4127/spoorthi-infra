@@ -22,18 +22,18 @@
 [data-brand='spoorthi'] .mobile-navigation__panel > .mobile-navigation__cta { background: #263e32; color: white !important; border: 0; }
 [data-brand='spoorthi'] .layout-section { scroll-margin-top: 6rem; }
 [data-brand='spoorthi'] a:focus-visible, [data-brand='spoorthi'] button:focus-visible, [data-brand='spoorthi'] summary:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 4px; }
-.spoorthi-footer { padding-block: 3.5rem 1.5rem; background: #20372b; color: #edf2e4; }
+.spoorthi-footer { padding-block: 3.5rem 1.5rem; border-top: 1px solid var(--brand-border); background: var(--brand-bg-primary); color: var(--brand-text-primary); }
 .spoorthi-footer .layout-container { max-width: 1440px; }
 .spoorthi-footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 4rem; }
-.spoorthi-footer__about p { font-size: .8rem; color: #c0cbb9; line-height: 1.8; max-width: 30ch; margin: 1.3rem 0 0; }
-.spoorthi-footer h2 { font-size: .61rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 500; color: #b3c4a5; margin: 0 0 1.1rem; }
+.spoorthi-footer__about p { font-size: .8rem; color: var(--brand-text-secondary); line-height: 1.8; max-width: 30ch; margin: 1.3rem 0 0; }
+.spoorthi-footer h2 { font-size: .61rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 500; color: var(--brand-accent); margin: 0 0 1.1rem; }
 .spoorthi-footer nav { display: grid; align-content: start; justify-items: start; gap: .15rem; }
 .spoorthi-footer a { text-decoration: none; min-height: 2.1rem; display: inline-flex; align-items: center; font-size: .75rem; transition: color .2s; }
-.spoorthi-footer a:hover { color: #ccdbac; }
-.spoorthi-footer__contact p { font-size: .72rem; color: #c0cbb9; margin: 0 0 .7rem; }
+.spoorthi-footer a:hover { color: var(--brand-accent); }
+.spoorthi-footer__contact p { font-size: .72rem; color: var(--brand-text-secondary); margin: 0 0 .7rem; }
 .spoorthi-footer__contact .spoorthi-footer__email { overflow-wrap: anywhere; }
-.spoorthi-footer__contact .spoorthi-footer__project { border-bottom: 1px solid #8fa080; margin-top: .65rem; gap: 1.3rem; }
-.spoorthi-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid #52684e; margin-top: 3rem; padding-top: 1.3rem; font-size: .62rem; color: #bdc9b5; }
+.spoorthi-footer__contact .spoorthi-footer__project { border-bottom: 1px solid var(--brand-border); margin-top: .65rem; gap: 1.3rem; }
+.spoorthi-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--brand-border); margin-top: 3rem; padding-top: 1.3rem; font-size: .62rem; color: var(--brand-text-secondary); }
 .spoorthi-footer__bottom a { min-height: auto; font-size: .62rem; gap: .4rem; }
 @media(max-width:1050px) { [data-brand='spoorthi'] .brand-header__navigation { display: none; } [data-brand='spoorthi'] .mobile-navigation { display: block; } }
 @media(max-width:760px) { .spoorthi-footer__grid { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; } .spoorthi-footer__about { grid-column: 1 / -1; } .spoorthi-footer__about p { max-width: 45ch; } }

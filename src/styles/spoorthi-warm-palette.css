@@ -11,8 +11,3 @@
 
 .brand-layout--spoorthi .client-testimonials figure { background:var(--brand-surface); border-color:var(--brand-border); }
 .brand-layout--spoorthi .client-testimonials figcaption { color:var(--brand-accent); }
-.brand-layout--spoorthi .spoorthi-footer { background:var(--brand-bg-primary); color:var(--brand-text-primary); border-top:1px solid var(--brand-border); }
-.brand-layout--spoorthi .spoorthi-footer h2 { color:var(--brand-accent); }
-.brand-layout--spoorthi .spoorthi-footer :is(p,.spoorthi-footer__bottom) { color:var(--brand-text-secondary); }
-.brand-layout--spoorthi .spoorthi-footer :is(.spoorthi-footer__bottom,.spoorthi-footer__project) { border-color:var(--brand-border); }
-.brand-layout--spoorthi .spoorthi-footer a:hover { color:var(--brand-accent); }

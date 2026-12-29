@@ -11,8 +11,12 @@ function contrast(a, b) {
   return (values[0] + .05) / (values[1] + .05)
 }
 
-test('the shared brand palettes keep public text, navigation and primary actions readable', async () => {
+test('the shared brand palettes match the supplied colors and keep public text and actions readable', async () => {
   const css = await readFile(new URL('../src/styles/brandThemes.css', import.meta.url), 'utf8')
+  const suppliedColors = {
+    spoorthi: { charcoal: '#191719', graphite: '#292526', gold: '#d6ad55', ivory: '#f3eee5', orange: '#fe6409', red: '#fb021e' },
+    tejes: { ivory: '#f3e6de', burgundy: '#33131e', gold: '#d1a46f', ink: '#24191a', beige: '#ceb09b' },
+  }
   for (const [brand, paper, nav] of [['spoorthi', '#191719', '#191719'], ['tejes', '#f3e6de', '#f3e6de']]) {
     const rules = [...css.matchAll(/([^{}]+)\{([^{}]+)\}/g)]
       .filter(([, selector]) => selector.includes(`[data-brand='${brand}']`))
@@ -27,6 +31,7 @@ test('the shared brand palettes keep public text, navigation and primary actions
     }
     assert.equal(token('brand-bg-primary'), paper)
     assert.equal(token('brand-nav-bg'), nav)
+    for (const [name, value] of Object.entries(suppliedColors[brand])) assert.equal(token(`${brand}-${name}`), value)
     for (const surface of ['bg-primary', 'surface', 'bg-secondary']) {
       for (const text of ['text-primary', 'text-secondary', 'accent']) {
         assert.ok(contrast(token(`brand-${text}`), token(`brand-${surface}`)) >= 4.5, `${brand}: ${text} on ${surface}`)

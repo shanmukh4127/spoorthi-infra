@@ -1,11 +1,21 @@
 .tfp.spoorthi-featured-projects {
   --tfp-header-offset: 76px;
+  --tfp-paper: var(--brand-bg-secondary);
   scroll-margin-top: 76px;
 }
 .spoorthi-home .spoorthi-featured-projects { padding-inline: max(var(--sh-gutter), calc((100% - 1440px)/2 + var(--sh-gutter))); }
 .spoorthi-featured-projects .tfp-card { box-shadow: 0 24px 48px -24px var(--brand-overlay); }
 .spoorthi-featured-projects .tfp-description-title { max-width: 16ch; }
 .spoorthi-featured-projects .sfp-status { margin-top: 1.5rem; color: var(--tfp-muted); }
+.spoorthi-featured-projects .tfp-home-index a {
+  height: 100%;
+  padding: .65rem;
+  border: 1px solid var(--brand-border);
+  border-radius: 4px;
+  background: var(--brand-surface);
+}
+.spoorthi-featured-projects .tfp-home-index a:hover { border-color: var(--brand-border-strong); }
+.spoorthi-featured-projects .tfp-home-index img { border-radius: 3px; }
 @media (max-width: 767px) {
   .tfp.spoorthi-featured-projects { --tfp-header-offset: 68px; scroll-margin-top: 68px; }
   .spoorthi-featured-projects .tfp-project-pin { padding-top: 20px; padding-bottom: 45px; gap: 14px; }

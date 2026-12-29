@@ -23,7 +23,7 @@
   --brand-radius-control: 2px;
 }
 
-[data-brand='spoorthi'], .gateway-panel--spoorthi {
+[data-brand='spoorthi'], .gateway-panel--spoorthi, .gateway-collection {
   --spoorthi-charcoal: #191719;
   --spoorthi-graphite: #292526;
   --spoorthi-gold: #d6ad55;
@@ -86,13 +86,17 @@
   --brand-radius-control: 2px;
 }
 
-[data-brand='tejes'] {
+[data-brand='tejes'], .gateway-panel--tejes, .gateway-collection {
   --tejes-ivory: #f3e6de;
   --tejes-burgundy: #33131e;
   --tejes-wine: #4b212b;
   --tejes-gold: #d1a46f;
   --tejes-beige: #ceb09b;
   --tejes-ink: #24191a;
+  --tejes-gold-hover: color-mix(in srgb, var(--tejes-gold) 72%, var(--tejes-ivory));
+}
+
+[data-brand='tejes'] {
   --brand-nav-bg: var(--tejes-ivory);
   --brand-nav-surface: var(--tejes-bg-secondary);
   --brand-nav-line: var(--tejes-border);
@@ -100,7 +104,7 @@
   --brand-nav-ink: var(--tejes-ink);
   --brand-nav-accent: var(--tejes-accent);
   --brand-action: var(--tejes-gold);
-  --brand-action-hover: color-mix(in srgb, var(--tejes-gold) 72%, var(--tejes-ivory));
+  --brand-action-hover: var(--tejes-gold-hover);
   --brand-border-strong: var(--tejes-border-strong);
   --tejes-bg-primary: var(--tejes-ivory);
   --tejes-bg-secondary: #e5d1c5;
