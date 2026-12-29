@@ -41,7 +41,7 @@ export default function TejesHomeMenu({ initialOpen = false, navigationItems = i
     requestAnimationFrame(() => links[index]?.focus())
   }
   return <header className="th-header tejes-shared-header">
-    <TejesWordmark onDark />
+    <TejesWordmark />
     <div className="language-actions"><LanguageSwitch /><div ref={menu} className="th-menu" onKeyDown={moveFocus} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
       <button ref={trigger} type="button" className="th-menu-trigger" aria-label={t(open ? 'Close Tejas navigation menu' : 'Open Tejas navigation menu')} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>{t('Menu')}</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
       <nav id={id} className="th-menu-panel" aria-label={t(navigationLabel)} hidden={!open} inert={!open}>

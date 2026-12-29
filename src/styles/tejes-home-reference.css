@@ -3,7 +3,6 @@
 .brand-layout--tejes:is([data-pathname="/tejes"],[data-pathname="/tejes/"]) .brand-footer { display: none; }
 .th-home { --th-plum:var(--brand-accent); --th-ink:var(--brand-text-primary); --th-muted:var(--brand-text-secondary); --th-rule:rgba(125,100,114,.14); position:relative; isolation:isolate; color:var(--th-ink); background:var(--brand-bg-primary); font:400 clamp(11px,.86vw,17px)/1.45 Arial,Helvetica,sans-serif; }
 .th-home::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(115deg,transparent 30%,#fffcf866 30.1%,transparent 54%); opacity:.6; }
-.th-home::after { content:''; position:absolute; top:0; bottom:0; left:5.8%; width:1px; background:#fff9; pointer-events:none; z-index:2; }
 .th-home :is(h1,h2,h3,p,ul,ol,blockquote) { margin:0; }
 .th-home :is(ul,ol) { padding:0; list-style:none; }
 .th-home :is(h1,h2) { font-family:Georgia,'Times New Roman',serif; font-weight:400; line-height:1.04; text-transform:uppercase; letter-spacing:-.025em; }
@@ -300,7 +299,6 @@
 }
 @media(max-width:600px) {
   .th-home { font-size:13px; }
-  .th-home::after { left:5%; }
   .th-home h2 { font-size:24px; }
   .th-home .th-label { font-size:10px; margin-bottom:7px; }
   .th-section { padding-inline:7%; }

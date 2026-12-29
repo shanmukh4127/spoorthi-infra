@@ -32,7 +32,7 @@
   color: var(--brand-text-primary);
 }
 
-.tsh-hero h1 em { font-style: normal; font-weight: 400; }
+.tsh-hero h1 em { color: var(--brand-accent); font-style: normal; font-weight: 400; }
 
 .tsh-hero__copy > p:not(.tsh-eyebrow) {
   max-width: 44ch;
@@ -45,8 +45,8 @@
 .tsh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem clamp(.8rem, 2.15vw, 1.6rem); margin-top: 1.65rem; }
 .tsh-button,.tsh-link { display: inline-flex; align-items: center; justify-content: space-between; gap: clamp(.6rem, 1.6vw, 1.3rem); min-height: 46px; text-decoration: none; font-size: .84rem; font-weight: 600; }
 .tsh-actions svg { flex-shrink: 0; }
-.tsh-button { padding: .75rem clamp(.8rem, 1.5vw, 1.3rem); border: 1px solid transparent; border-radius: 4px; background: var(--brand-accent); color: var(--brand-surface); transition: background .18s; }
-.tsh-button:hover { background: var(--brand-accent-hover); }
+.tsh-button { padding: .75rem clamp(.8rem, 1.5vw, 1.3rem); border: 1px solid transparent; border-radius: 4px; background: var(--brand-action); color: var(--brand-text-on-accent); transition: background .18s; }
+.tsh-button:hover { background: var(--brand-action-hover); }
 .tsh-link { color: var(--brand-text-primary); border-bottom: 1px solid var(--brand-border-strong); }
 .tsh-link:hover { color: var(--brand-accent); }
 .tsh-hero a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 5px; }
@@ -72,9 +72,9 @@
   background: var(--brand-bg-primary);
 }
 .tejes-static-home .tfp-closing h2 { font-size: clamp(2.2rem, 4.9vw, 4.5rem); }
-.tejes-static-home .tfp-card { box-shadow: 0 24px 48px -24px #33272260; }
+.tejes-static-home .tfp-card { box-shadow: 0 24px 48px -24px var(--tejes-overlay); }
 .tejes-static-home .tfp .tfp-link { min-height: 44px; font-size: .8rem; }
-.tejes-static-home .tfp-closing { margin-block: clamp(1.75rem, 4vw, 3.5rem); padding: clamp(2rem, 5vw, 4.5rem) 1.25rem 1.5rem; background: var(--brand-bg-primary); border: 1px solid var(--brand-border); border-radius: 5px; }
+.tejes-static-home .tfp-closing { margin-block: clamp(1.75rem, 4vw, 3.5rem); padding: clamp(2rem, 5vw, 4.5rem) 1.25rem 1.5rem; background: var(--brand-bg-secondary); border: 1px solid var(--brand-border); border-radius: 5px; }
 .tejes-static-home .tfp-closing h2 { margin: 1rem 0 1.25rem; }
 .tejes-static-home .tfp-closing > div { gap: .65rem clamp(1.25rem, 4vw, 2.6rem); }
 .tejes-static-home .tfp-closing .tfp-concept { margin-top: 2rem; }

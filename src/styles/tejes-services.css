@@ -17,19 +17,19 @@
 .ts-hero-tail { display:flex; align-items:flex-start; justify-content:space-between; margin-top:2vw; gap:20px; padding-right:2vw; }
 .ts-hero-tail .ts-script { margin-top:4px; text-align:center; }
 .ts-hero-image { position:absolute; top:6vw; left:42.3%; width:46%; height:28vw; isolation:isolate; }
-.ts-hero-image::after { content:''; position:absolute; z-index:-1; inset:3vw 0 -3vw 3vw; border:1px solid var(--brand-border); background:#e9e1d544; }
-.ts-hero-rail { position:absolute; top:10vw; right:1.4%; width:10.3%; height:23vw; padding:4.4vw 2vw 2vw; border-right:1px solid var(--brand-border); background:#e7dfd49c; }
+.ts-hero-image::after { content:''; position:absolute; z-index:-1; inset:3vw 0 -3vw 3vw; border:1px solid var(--brand-border); background:var(--brand-bg-secondary); }
+.ts-hero-rail { position:absolute; top:10vw; right:1.4%; width:10.3%; height:23vw; padding:4.4vw 2vw 2vw; border-right:1px solid var(--brand-border); background:var(--brand-bg-secondary); }
 .ts-hero-rail::before { content:''; position:absolute; right:-3px; top:0; width:6px; height:11vw; background:var(--brand-accent); }
 .ts-page .ts-hero-rail p { color:var(--brand-text-muted); font:600 9px/1.95 Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
 .ts-hero-rail .ts-short-rule { margin-top:18px; width:25px; }
-.ts-solutions { padding:2vw 0 1.6vw 5.8%; }
+.ts-solutions { padding:2vw 0 1.6vw 5.8%; background:var(--brand-bg-primary); }
 .ts-solutions-heading { display:grid; grid-template-columns:39% minmax(0,1fr); gap:3%; align-items:center; padding-right:17%; }
 .ts-solutions-heading h2 { margin:.7vw 0 0; }
 .ts-solutions-heading > p { border-left:1px solid var(--brand-border); padding-left:2vw; max-width:45ch; }
 .ts-page .ts-content-notice { margin:15px 11% 19px 0; color:var(--brand-text-muted); font:500 10px/1.45 Arial,sans-serif; letter-spacing:.035em; }
 .ts-solutions-body { display:grid; grid-template-columns:minmax(0,1fr) 8.5%; gap:2.5%; }
 .ts-service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6vw 2.2vw; }
-.ts-service { min-width:0; border:1px solid var(--brand-border); background:#f8f4eb1a; }
+.ts-service { min-width:0; border:1px solid var(--brand-border); background:var(--tejes-surface); }
 .ts-service-link { display:flex; flex-direction:column; height:100%; }
 .ts-service-link:focus-visible { outline:2px solid var(--brand-accent); outline-offset:3px; }
 .ts-service-image { position:relative; aspect-ratio:1.94; overflow:hidden; clip-path:polygon(0 0,100% 0,100% 100%,0 83%); }
@@ -46,11 +46,11 @@
 .ts-process { display:grid; grid-template-columns:51% minmax(0,1fr); min-height:26vw; margin-top:0; border-top:1px solid var(--brand-border); }
 .ts-process-editorial { position:relative; min-height:330px; overflow:hidden; }
 .ts-process-editorial > .tp-photo { position:absolute; inset:0; }
-.ts-process-editorial::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#2a201dc9,transparent 90%); }
+.ts-process-editorial::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,color-mix(in srgb,var(--tejes-burgundy) 94%,transparent) 20%,color-mix(in srgb,var(--tejes-burgundy) 77%,transparent) 64%,transparent); }
 .ts-process-copy { position:relative; z-index:1; width:59%; margin:5vw 0 3vw 10.7%; padding-left:2vw; border-left:1px solid #f4e9dd66; }
-.ts-process-copy .ts-label { color:#f2e7d9; }
-.ts-page .ts-process h2 { color:#f5eade; font-size:clamp(25px,2.15vw,34px); margin:.8vw 0 1vw; }
-.ts-page .ts-process-copy > p:not(.ts-label) { color:#efe3d7; max-width:29ch; font-size:12px; }
+.ts-page .ts-process-copy .ts-label { color:var(--tejes-gold); }
+.ts-page .ts-process h2 { color:var(--tejes-ivory); font-size:clamp(25px,2.15vw,34px); margin:.8vw 0 1vw; }
+.ts-page .ts-process-copy > p:not(.ts-label) { color:var(--tejes-ivory); max-width:29ch; font-size:12px; }
 .ts-process-copy .ts-short-rule { margin-top:20px; background:#e6d7c6; }
 .ts-process-details { position:relative; display:flex; align-items:center; min-width:0; padding:2vw 4vw 3.2vw; overflow:hidden; }
 .ts-process-stages { position:relative; display:grid; gap:1.4vw; width:70%; margin-left:20px !important; }
@@ -62,16 +62,16 @@
 .ts-process-signature { position:absolute; right:6%; top:28%; font-size:clamp(24px,1.85vw,30px) !important; line-height:1.15 !important; }
 .ts-process-botanical { right:-6%; top:0; width:24%; height:100%; }
 .ts-page .ts-process-notice { position:absolute; bottom:10px; left:4vw; color:var(--brand-text-muted); font:400 9px/1.4 Arial,sans-serif; }
-.ts-closing { position:relative; min-height:17.6vw; overflow:hidden; padding:2vw 8.2%; background:var(--brand-nav-bg); }
+.ts-closing { position:relative; min-height:17.6vw; overflow:hidden; padding:2vw 8.2%; background:var(--brand-bg-primary); }
 .ts-closing > .tp-photo { position:absolute; inset:0; }
-.ts-closing::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#291d19e8,#291d1966 50%,#291d1922); }
+.ts-closing::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,color-mix(in srgb,var(--tejes-burgundy) 94%,transparent),color-mix(in srgb,var(--tejes-burgundy) 80%,transparent) 50%,color-mix(in srgb,var(--tejes-burgundy) 60%,transparent)); }
 .ts-closing-copy { position:relative; z-index:1; width:37%; padding-left:2.2vw; border-left:1px solid #e6d5c46e; }
-.ts-closing .ts-label { color:#e9ded2; font-size:9px; }
-.ts-page .ts-closing h2 { color:#f5eadf; font-size:clamp(25px,2.05vw,33px); margin:.65vw 0 .9vw; }
-.ts-page .ts-closing-copy > p:not(.ts-label) { color:#e8dccf; font-size:12px; max-width:34ch; }
-.ts-button { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:40px; margin-top:14px; padding:10px 20px; border:1px solid var(--brand-accent); border-radius:2px; background:var(--brand-accent); color:#fff !important; font:600 9px/1.4 Arial,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
-.ts-button:hover { background:var(--brand-accent-hover); }
-.ts-page .ts-closing-signature { position:absolute; right:8%; top:28%; z-index:1; color:#eddfd0; font-size:27px; }
+.ts-closing .ts-label { font-size:9px; }
+.ts-page .ts-closing h2 { font-size:clamp(25px,2.05vw,33px); margin:.65vw 0 .9vw; }
+.ts-page .ts-closing-copy > p:not(.ts-label) { color:var(--brand-text-primary); font-size:12px; max-width:34ch; }
+.ts-button { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:40px; margin-top:14px; padding:10px 20px; border:1px solid var(--brand-action); border-radius:2px; background:var(--brand-action); color:var(--brand-text-on-accent); font:600 9px/1.4 Arial,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+.ts-page .ts-button:hover { background:var(--brand-action-hover); color:var(--brand-text-on-accent); }
+.ts-page .ts-closing-signature { position:absolute; right:8%; top:28%; z-index:1; color:var(--brand-text-primary); font-size:27px; }
 .ts-page .tp-footer { padding-block:2vw 2.5vw; }
 .ts-page .tp-footer nav a[href="/tejes/interior-design"] { color:var(--brand-accent); }
 @media (max-width:1100px) {

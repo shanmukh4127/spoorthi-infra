@@ -1,0 +1,63 @@
+/* Resolve text and control colors against Tejas's burgundy sections. */
+.brand-layout--tejes :is(.tsh-hero, .tfp, .tp-hero, .tp-selected, .ts-hero, .tc-hero, .td-overview, .td-development, .td-video, .tejes-detail-intro, .ts-closing, .tc-closing, .tp-closing, .tp-footer, .brand-footer--tejes) {
+  --brand-bg-primary: var(--tejes-bg-dark);
+  --brand-bg-secondary: var(--tejes-surface-dark);
+  --brand-text-primary: var(--tejes-text-on-dark);
+  --brand-text-secondary: var(--tejes-beige);
+  --brand-text-muted: var(--tejes-beige);
+  --brand-accent: var(--tejes-gold);
+  --brand-accent-hover: var(--tejes-ivory);
+  --brand-border: var(--tejes-border-on-dark);
+  --brand-border-strong: var(--tejes-gold);
+  --brand-border-hover: var(--tejes-gold);
+  --brand-surface-hover: var(--tejes-wine);
+  --brand-focus: var(--tejes-gold);
+  --th-muted: var(--brand-text-secondary);
+  --th-plum: var(--brand-accent);
+  color: var(--brand-text-primary);
+}
+
+.brand-layout--tejes :is(.ts-hero, .tp-selected, .tejes-detail-intro) { background: var(--brand-bg-primary); }
+
+.brand-layout--tejes :is(.tp-footer, .brand-footer--tejes) {
+  --brand-bg-primary: var(--tejes-ink);
+  background: var(--brand-bg-primary);
+}
+
+.brand-layout--tejes :is(.tp-grid-card, .tfp-card, .tfp-home-index a) {
+  --brand-bg-secondary: var(--tejes-bg-secondary);
+  --brand-text-primary: var(--tejes-text-primary);
+  --brand-text-secondary: var(--tejes-text-secondary);
+  --brand-text-muted: var(--tejes-text-muted);
+  --brand-accent: var(--tejes-accent);
+  --brand-accent-hover: var(--tejes-accent-hover);
+  --brand-border: var(--tejes-border-strong);
+  --brand-border-strong: var(--tejes-border-strong);
+  --brand-focus: var(--tejes-focus);
+  --tfp-ink: var(--brand-text-primary);
+  --tfp-muted: var(--brand-text-secondary);
+  --tfp-plum: var(--brand-accent);
+  --tfp-alternate: var(--brand-bg-secondary);
+  --th-plum: var(--brand-accent);
+  color: var(--brand-text-primary);
+}
+
+.brand-layout--tejes .tfp-home-index a {
+  height: 100%;
+  padding: .65rem;
+  border-radius: var(--brand-radius-control);
+  background: var(--tejes-surface);
+}
+
+.brand-layout--tejes .tfp-home-index a:focus-visible { outline-color: var(--tejes-gold); }
+.brand-layout--tejes .tfp-home-index img { border-radius: var(--brand-radius-control); }
+
+.brand-layout--tejes .tejes-detail-intro h1 { color: var(--brand-text-primary); }
+
+.brand-layout--tejes .consultation-request button[type='submit'] {
+  border-color: var(--brand-action);
+  background: var(--brand-action);
+  color: var(--brand-text-on-accent);
+}
+
+.brand-layout--tejes .consultation-request button[type='submit']:not(:disabled):hover { background: var(--brand-action-hover); }

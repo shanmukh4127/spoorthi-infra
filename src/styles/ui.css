@@ -44,8 +44,8 @@
 }
 
 .ui-button--primary {
-  border-color: var(--brand-accent);
-  background: var(--brand-accent);
+  border-color: var(--brand-action, var(--brand-accent));
+  background: var(--brand-action, var(--brand-accent));
   color: var(--brand-text-on-accent);
 }
 
@@ -70,8 +70,8 @@
 
 .ui-button--primary:hover:not(:disabled),
 .ui-button--primary:active:not(:disabled) {
-  border-color: var(--brand-accent-hover);
-  background: var(--brand-accent-hover);
+  border-color: var(--brand-action-hover, var(--brand-accent-hover));
+  background: var(--brand-action-hover, var(--brand-accent-hover));
 }
 
 .ui-button--secondary:hover:not(:disabled),

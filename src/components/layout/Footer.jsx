@@ -23,7 +23,7 @@ function Footer({ brand, navigation = [], config }) {
       <PageContainer>
         <div className="brand-footer__intro">
           <div>
-            <NavLink to={brand.routeBase} aria-label={`${brand.name} home`}><BrandIdentity brandId={brand.id} className="brand-footer__logo" loading="lazy" /></NavLink>
+            <NavLink to={brand.routeBase} aria-label={`${brand.name} home`}><BrandIdentity brandId={brand.id} className="brand-footer__logo" loading="lazy" onDark /></NavLink>
             <p className="type-body-large">{config.contactLabel}</p>
           </div>
           {primaryCta && <NavLink className="ui-button ui-button--secondary" to={primaryCta.path}><LocalizedText>{primaryCta.label}</LocalizedText></NavLink>}

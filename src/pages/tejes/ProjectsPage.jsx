@@ -34,7 +34,7 @@ function ProjectLink({ project }) {
 
 export function TejesProjectsFooter({ activePage = 'projects' }) {
   return <footer className="th-section th-footer tp-footer">
-    <TejesWordmark />
+    <TejesWordmark onDark />
     <nav aria-label="Tejas footer"><Link to={`${routePaths.tejes.home}#tejes-about`}><LocalizedText>{"About"}</LocalizedText></Link><Link to={routePaths.tejes.interiorDesign}><LocalizedText>{"Services"}</LocalizedText></Link><Link to={routePaths.tejes.projects} aria-current={activePage === 'projects' ? 'page' : undefined}><LocalizedText>{"Projects"}</LocalizedText></Link><Link to={routePaths.tejes.contact} aria-current={activePage === 'contact' ? 'page' : undefined}><LocalizedText>{"Contact"}</LocalizedText></Link></nav>
     <div><p><LocalizedText>{"Interior design "}</LocalizedText><span>|</span><LocalizedText>{" Spatial design "}</LocalizedText><span>|</span><LocalizedText>{" 3D visualization "}</LocalizedText><span>|</span><LocalizedText>{" Materials "}</LocalizedText><span>|</span><LocalizedText>{" Execution"}</LocalizedText></p><small>© {new Date().getFullYear()}<LocalizedText>{" Tejas Interiors. All rights reserved."}</LocalizedText></small></div>
   </footer>

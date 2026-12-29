@@ -21,5 +21,5 @@
 @media(max-width:700px) { .brand-layout--tejes .tp-selected-project { padding-block:24px; } .project-contact-cta { max-width:100%; } }
 
 .brand-layout .project-contact-cta { background:var(--brand-action); color:var(--brand-text-on-accent); }
-.brand-layout .project-contact-cta:hover { background:var(--brand-accent-hover); }
+.brand-layout .project-contact-cta:hover { background:var(--brand-action-hover,var(--brand-accent-hover)); color:var(--brand-text-on-accent); }
 .brand-layout .project-contact-cta:focus-visible { outline-color:var(--brand-focus); }

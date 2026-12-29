@@ -130,9 +130,6 @@
   background: var(--spoorthi-surface-dark, var(--brand-surface-hover));
 }
 
-.brand-footer--tejes {
-  background: var(--tejes-bg-secondary, var(--brand-bg-secondary));
-}
 .brand-footer__logo { display:block; width:136px; max-width:100%; height:auto; }
 .brand-footer--tejes .brand-footer__logo { width:112px; margin-bottom:.65rem; }
 

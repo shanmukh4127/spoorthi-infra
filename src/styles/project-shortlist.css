@@ -54,7 +54,7 @@
   font-weight: 600;
   text-decoration: none;
 }
-.shortlist-prompt__action:hover { background: var(--brand-accent-hover); }
+.shortlist-prompt .shortlist-prompt__action:hover { background: var(--brand-action-hover, var(--brand-accent-hover)); color: var(--brand-text-on-accent); }
 .shortlist-prompt__action svg { flex-shrink: 0; }
 .shortlist-panel h2,.shortlist-table-wrap { scroll-margin-top: 88px; }
 .shortlist-table-wrap:focus-visible,.shortlist-panel h2:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

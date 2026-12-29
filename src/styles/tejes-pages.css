@@ -23,7 +23,7 @@
 .tejes-detail-closing .type-label, .tejes-detail-closing p, .tejes-detail-closing .ui-link { color: var(--tejes-text-on-dark); }
 .tejes-detail-filters { display: flex; flex-wrap: wrap; gap: .6rem; padding-bottom: 1rem; border-bottom: 1px solid var(--brand-border); }
 .tejes-detail-filters button { min-height: 44px; padding: .65rem 1.15rem; border: 1px solid var(--brand-border); border-radius: 2rem; background: transparent; color: var(--brand-text-primary); cursor: pointer; font-size: .85rem; }
-.tejes-detail-filters button[aria-pressed="true"] { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--brand-text-on-accent); }
+.tejes-detail-filters button[aria-pressed="true"] { background: var(--brand-action); border-color: var(--brand-action); color: var(--brand-text-on-accent); }
 .tejes-detail-page button:focus-visible, .tejes-detail-page input:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 3px; }
 .tejes-concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
 .tejes-concept-grid h2 { font-size: 1.6rem; }
