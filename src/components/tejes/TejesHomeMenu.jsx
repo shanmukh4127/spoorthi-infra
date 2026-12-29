@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { routePaths } from '../../data/routePaths.js'
+import { furnitureCollectionLabel } from '../../data/shared/furnitureCollection.js'
 import '../../styles/tejes-shared-header.css'
 import { LanguageSwitch } from '../common/LanguageProvider.jsx'
 import { useLanguage } from '../common/languageContext.js'
@@ -9,6 +10,7 @@ import BrandIdentity from '../layout/BrandIdentity.jsx'
 
 const items = [
   ['Home', routePaths.tejes.home], ['Projects', routePaths.tejes.projects],
+  [furnitureCollectionLabel, routePaths.tejes.furniture],
   ['Contact', routePaths.tejes.contact], ['Shift to Spoorthy', routePaths.spoorthi.home],
 ]
 

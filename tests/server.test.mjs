@@ -61,7 +61,7 @@ test('server authentication, published reads, uploads, conflicts and persistence
       assert.equal(await legacy.text(), 'body {}')
     })
     await t.test('anonymous access and forged browser flags do not authorize admin endpoints', async () => {
-      for (const url of ['/api/admin/database', '/api/admin/session']) assert.equal((await request(url)).status, 401)
+      for (const url of ['/api/admin/database', '/api/admin/session', '/api/admin/furniture']) assert.equal((await request(url)).status, 401)
       assert.equal((await request('/api/admin/upload', 'POST', {})).status, 401)
       assert.equal((await request('/api/admin/database', 'GET', null, { Cookie: 'spoorthi-admin-auth=true; spoorthi_session=fake' })).status, 401)
       assert.equal((await request('/api/admin/login', 'POST', { username: 'test-admin', password: 'incorrect' })).status, 401)
@@ -102,6 +102,22 @@ test('server authentication, published reads, uploads, conflicts and persistence
       assert.equal(asset.headers.get('x-content-type-options'), 'nosniff')
       assert.deepEqual(Buffer.from(await asset.arrayBuffer()), image)
     })
+    await t.test('furniture publishing validates entries, hides drafts and rejects stale saves', async () => {
+      const furniture = await (await request('/api/admin/furniture')).json()
+      const piece = { id: 'oak-dining-set', name: 'Oak Dining Set', category: 'dining-sets', description: '', material: 'Oak', dimensions: '', image: uploadPath, imageAlt: '', order: 20, published: true }
+      const draft = { ...piece, id: 'draft-piece', name: 'Private furniture draft', image: '', order: 10, published: false }
+      const payload = { ...furniture, items: [piece, draft] }
+      assert.equal((await request('/api/admin/furniture', 'PUT', payload, { 'X-CSRF-Token': '' })).status, 403)
+      assert.equal((await request('/api/admin/furniture', 'PUT', { ...payload, items: [{ ...piece, image: '' }] })).status, 400)
+      assert.equal((await request('/api/admin/furniture', 'PUT', { ...payload, items: [{ ...piece, category: 'unknown' }] })).status, 400)
+      assert.equal((await request('/api/admin/furniture', 'PUT', payload)).status, 200)
+      assert.equal((await request('/api/admin/furniture', 'PUT', payload)).status, 409)
+      const publicResponse = await request('/api/public/furniture', 'GET', null, { Cookie: '' })
+      const catalog = await publicResponse.json()
+      assert.deepEqual(catalog.items.map(item => item.id), [piece.id])
+      assert.equal(catalog.revision, undefined)
+      assert.equal((await (await request('/api/admin/database')).json()).revision, workspace.revision)
+    })
     await app.close()
     app = null
     await start()
@@ -109,6 +125,7 @@ test('server authentication, published reads, uploads, conflicts and persistence
       assert.equal((await request('/api/admin/database')).status, 401)
       const publicData = await (await request('/api/public/projects')).json()
       assert.ok(publicData.projects.some(record => record.id === 'shared-published-record'))
+      assert.deepEqual((await (await request('/api/public/furniture')).json()).items.map(item => item.id), ['oak-dining-set'])
       assert.equal((await request(uploadPath)).status, 200)
       assert.equal((await request('/api/missing')).status, 401)
       await login()

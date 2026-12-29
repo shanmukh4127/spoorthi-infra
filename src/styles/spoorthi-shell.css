@@ -21,7 +21,7 @@
 [data-brand='spoorthi'] .mobile-navigation__panel > a[aria-current='page'] { background: #e9eddf; color: #263e32; }
 [data-brand='spoorthi'] .mobile-navigation__panel > .mobile-navigation__cta { background: #263e32; color: white !important; border: 0; }
 [data-brand='spoorthi'] .layout-section { scroll-margin-top: 6rem; }
-[data-brand='spoorthi'] a:focus-visible, [data-brand='spoorthi'] button:focus-visible, [data-brand='spoorthi'] summary:focus-visible { outline: 2px solid #506d46; outline-offset: 4px; }
+[data-brand='spoorthi'] a:focus-visible, [data-brand='spoorthi'] button:focus-visible, [data-brand='spoorthi'] summary:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 4px; }
 .spoorthi-footer { padding-block: 3.5rem 1.5rem; background: #20372b; color: #edf2e4; }
 .spoorthi-footer .layout-container { max-width: 1440px; }
 .spoorthi-footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 4rem; }

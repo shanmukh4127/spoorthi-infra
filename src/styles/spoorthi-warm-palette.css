@@ -1,13 +1,17 @@
-/* Spoorthi navigation and footer styling shared by all public pages. */
+/* Spoorthi surfaces shared by all public pages. */
 .brand-layout--spoorthi .si-cinematic-header { background:var(--brand-nav-bg); color:var(--brand-nav-ink); border-color:var(--brand-nav-line); }
 .brand-layout--spoorthi .si-menu-trigger { color:inherit; }
 .brand-layout--spoorthi .si-menu-trigger i { background:var(--brand-nav-surface); border-color:var(--brand-nav-line); border-top-color:var(--brand-nav-accent); }
+.brand-layout--spoorthi .si-menu-trigger:is(:hover,[aria-expanded='true']) i { background:var(--brand-nav-hover); border-color:var(--brand-nav-accent); }
 .brand-layout--spoorthi .si-menu-panel { background:var(--brand-nav-bg); border-color:var(--brand-nav-line); color:var(--brand-nav-ink); }
+.brand-layout--spoorthi .si-menu-panel::before { background:var(--brand-nav-accent); }
 .brand-layout--spoorthi .si-menu-panel a svg,.brand-layout--spoorthi .si-menu-panel a:is(:hover,:focus-visible,[aria-current='page']) { color:var(--brand-nav-accent); }
 .brand-layout--spoorthi .si-menu-panel a:is(:hover,:focus-visible,[aria-current='page']) { background:var(--brand-nav-hover); box-shadow:inset 3px 0 var(--brand-nav-accent); }
 .brand-layout--spoorthi .si-cinematic-header :is(a,button):focus-visible { outline-color:var(--brand-nav-accent); }
 
-.brand-layout--spoorthi .spoorthi-footer { background:var(--brand-bg-primary); color:var(--brand-text-primary); }
+.brand-layout--spoorthi .client-testimonials figure { background:var(--brand-surface); border-color:var(--brand-border); }
+.brand-layout--spoorthi .client-testimonials figcaption { color:var(--brand-accent); }
+.brand-layout--spoorthi .spoorthi-footer { background:var(--brand-bg-primary); color:var(--brand-text-primary); border-top:1px solid var(--brand-border); }
 .brand-layout--spoorthi .spoorthi-footer h2 { color:var(--brand-accent); }
 .brand-layout--spoorthi .spoorthi-footer :is(p,.spoorthi-footer__bottom) { color:var(--brand-text-secondary); }
 .brand-layout--spoorthi .spoorthi-footer :is(.spoorthi-footer__bottom,.spoorthi-footer__project) { border-color:var(--brand-border); }

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { routePaths } from '../../data/routePaths.js'
+import { furnitureCollectionLabel } from '../../data/shared/furnitureCollection.js'
 import '../../styles/spoorthi-cinematic-tokens.css'
 import '../../styles/spoorthi-cinematic-header.css'
 import { LanguageSwitch } from '../common/LanguageProvider.jsx'
@@ -65,6 +66,7 @@ export default function SpoorthiCinematicHeader({ inFlow = false }) {
         {[
           ['Home', routePaths.spoorthi.home],
           ['Projects', routePaths.spoorthi.projects],
+          [furnitureCollectionLabel, routePaths.spoorthi.furniture],
           ['Contact', routePaths.spoorthi.contact],
           ['Shift to Tejas', routePaths.tejes.home],
         ].map(([label, path]) => <NavLink key={path} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={15} strokeWidth={1.4} aria-hidden="true" /></NavLink>)}

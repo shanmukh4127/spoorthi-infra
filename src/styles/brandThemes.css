@@ -23,35 +23,46 @@
   --brand-radius-control: 2px;
 }
 
+[data-brand='spoorthi'], .gateway-panel--spoorthi {
+  --spoorthi-charcoal: #191719;
+  --spoorthi-graphite: #292526;
+  --spoorthi-gold: #d6ad55;
+  --spoorthi-ivory: #f3eee5;
+  --spoorthi-orange: #fe6409;
+  --spoorthi-red: #fb021e;
+  --spoorthi-gold-hover: #ebc77d;
+}
+
 [data-brand='spoorthi'] {
-  --brand-nav-bg: #20372b;
-  --brand-nav-surface: #2e493a;
-  --brand-nav-line: #58705a;
-  --brand-nav-hover: #365346;
+  color-scheme: dark;
+  --brand-nav-bg: var(--spoorthi-charcoal);
+  --brand-nav-surface: var(--spoorthi-graphite);
+  --brand-nav-line: var(--spoorthi-border);
+  --brand-nav-hover: var(--spoorthi-accent-soft);
   --brand-nav-ink: var(--spoorthi-text-on-dark);
-  --brand-nav-accent: #dbc08a;
-  --brand-action: #816632;
-  --brand-border-strong: #9a8252;
-  --spoorthi-bg-primary: #f5f2e8;
-  --spoorthi-bg-secondary: #eee7d8;
-  --spoorthi-surface: #fffaf0;
-  --spoorthi-text-primary: #2d2620;
-  --spoorthi-text-secondary: #554c41;
-  --spoorthi-text-muted: #6b6053;
-  --spoorthi-border: #d4cfc0;
-  --spoorthi-accent: #745b2e;
-  --spoorthi-accent-hover: #6b5226;
-  --spoorthi-accent-soft: #ede3ce;
-  --spoorthi-overlay: rgba(26, 26, 24, 0.58);
-  --spoorthi-focus: #745b2e;
-  --spoorthi-bg-dark: #332a21;
-  --spoorthi-surface-dark: #47382b;
-  --spoorthi-text-on-dark: #f5f2e8;
-  --spoorthi-border-on-dark: #735e46;
-  --spoorthi-state-success: #4e6756;
-  --spoorthi-state-warning: #795d32;
-  --spoorthi-state-error: #7d4747;
-  --spoorthi-state-info: #4f6875;
+  --brand-nav-accent: var(--spoorthi-gold);
+  --brand-action: var(--spoorthi-gold);
+  --brand-border-strong: #aa8a52;
+  --spoorthi-bg-primary: var(--spoorthi-charcoal);
+  --spoorthi-bg-secondary: var(--spoorthi-graphite);
+  --spoorthi-surface: var(--spoorthi-graphite);
+  --spoorthi-text-primary: var(--spoorthi-ivory);
+  --spoorthi-text-secondary: #d2c7ba;
+  --spoorthi-text-muted: #b8ab9d;
+  --spoorthi-border: #594e44;
+  --spoorthi-accent: var(--spoorthi-gold);
+  --spoorthi-accent-hover: var(--spoorthi-gold-hover);
+  --spoorthi-accent-soft: #3c3023;
+  --spoorthi-overlay: rgba(25, 23, 25, 0.75);
+  --spoorthi-focus: var(--spoorthi-gold);
+  --spoorthi-bg-dark: var(--spoorthi-charcoal);
+  --spoorthi-surface-dark: var(--spoorthi-graphite);
+  --spoorthi-text-on-dark: var(--spoorthi-ivory);
+  --spoorthi-border-on-dark: var(--spoorthi-border);
+  --spoorthi-state-success: #a9d2a9;
+  --spoorthi-state-warning: var(--spoorthi-gold-hover);
+  --spoorthi-state-error: #ffa4a8;
+  --spoorthi-state-info: #a6ccdf;
 
   --brand-bg-primary: var(--spoorthi-bg-primary);
   --brand-bg-secondary: var(--spoorthi-bg-secondary);
@@ -65,9 +76,9 @@
   --brand-accent-soft: var(--spoorthi-accent-soft);
   --brand-overlay: var(--spoorthi-overlay);
   --brand-focus: var(--spoorthi-focus);
-  --brand-text-on-accent: #ffffff;
-  --brand-surface-hover: #e6e3dc;
-  --brand-border-hover: #8f8b82;
+  --brand-text-on-accent: var(--spoorthi-charcoal);
+  --brand-surface-hover: var(--spoorthi-accent-soft);
+  --brand-border-hover: var(--spoorthi-gold);
   --brand-state-success: var(--spoorthi-state-success);
   --brand-state-warning: var(--spoorthi-state-warning);
   --brand-state-error: var(--spoorthi-state-error);

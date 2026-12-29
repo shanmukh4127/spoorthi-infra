@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Bell, BriefcaseBusiness, CheckCircle2, ChevronRight, CirclePlus, ClipboardList, Edit3, LayoutDashboard, Mail, MoreHorizontal, PanelsTopLeft, Search, Settings2, Trash2, UsersRound, CalendarDays } from 'lucide-react'
+import { Bell, BriefcaseBusiness, CheckCircle2, ChevronRight, CirclePlus, ClipboardList, Edit3, LayoutDashboard, Mail, MoreHorizontal, PanelsTopLeft, Search, Settings2, Sofa, Trash2, UsersRound, CalendarDays } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageContainer } from '../../components/layout/index.js'
 import useAdminSession from '../../data/useAdminSession.js'
-import { adminRequest } from '../../data/adminApi.js'
+import { adminRequest, uploadAdminImage } from '../../data/adminApi.js'
 import { routePaths } from '../../data/routePaths.js'
 import { isHomepageProject } from '../../data/shared/homepageProjects.js'
 import AdminEnquiryInbox from '../../components/spoorthi/AdminEnquiryInbox.jsx'
@@ -11,6 +11,7 @@ import AdminWorkspaceFeatures from '../../components/spoorthi/AdminWorkspaceFeat
 import AdminPricingSettings from '../../components/spoorthi/AdminPricingSettings.jsx'
 import AdminExperienceSettings from '../../components/spoorthi/AdminExperienceSettings.jsx'
 import AdminPipelineOverview from '../../components/spoorthi/AdminPipelineOverview.jsx'
+import AdminFurnitureCollection from '../../components/spoorthi/AdminFurnitureCollection.jsx'
 import { leadStageUpdate, pipelineSummary } from '../../data/shared/leadPipeline.js'
 import '../../styles/admin-feature-settings.css'
 import { newEnquiries, workspaceNotifications } from '../../data/adminNotifications.js'
@@ -21,6 +22,7 @@ import '../../styles/spoorthi-admin.css'
 const navItems = [
   { label: 'Overview', icon: LayoutDashboard, target: 'overview' },
   { label: 'Projects', icon: PanelsTopLeft, target: 'projects' },
+  { label: 'Furniture', icon: Sofa, target: 'furniture' },
   { label: 'Services', icon: BriefcaseBusiness, target: 'services' },
   { label: 'Enquiries', icon: ClipboardList, target: 'enquiries' },
 ]
@@ -206,15 +208,11 @@ function AdminPage() {
   async function uploadProjectImage(event) {
     const file = event.target.files?.[0]
     if (!file) return
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) { setProjectFormError('Choose a PNG, JPEG or WebP image smaller than 8 MB.'); return }
     setUploadingImage(true)
     setProjectFormError('')
     try {
-      const buffer = new Uint8Array(await file.arrayBuffer())
-      let binary = ''
-      for (let index = 0; index < buffer.length; index += 0x8000) binary += String.fromCharCode(...buffer.subarray(index, index + 0x8000))
-      const result = await adminRequest('upload', { method: 'POST', csrfToken: session.csrfToken, body: { filename: file.name, mime: file.type, data: btoa(binary) } })
-      setProjectDraft((draft) => ({ ...draft, [uploadField]: result.path }))
+      const imagePath = await uploadAdminImage(file, session.csrfToken)
+      setProjectDraft((draft) => ({ ...draft, [uploadField]: imagePath }))
     } catch (error) {
       setProjectFormError(error.message)
     } finally {
@@ -309,6 +307,8 @@ function AdminPage() {
             <div className="admin-toolbar"><label className="admin-search"><Search size={16} aria-hidden="true" /><span className="sr-only">Search projects</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects" /></label><label className="admin-filter"><span className="sr-only">Filter projects by status</span><select value={projectStatus} onChange={(event) => setProjectStatus(event.target.value)}><option value="all">All statuses</option><option value="Published">Published</option><option value="Draft">Draft</option></select></label></div>
             <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Project</th><th>Brand / type</th><th>Status</th><th>Last updated</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>{visibleProjects.map((project, index) => { const status = project.status || 'Published'; return <tr key={project.id}><td><div className="admin-project-cell"><img src={project.coverImage} alt="" /><div><strong>{project.title}</strong><span>{project.id.replaceAll('-', ' ')}</span></div></div></td><td>{project.brand}<br /><small>{project.category}</small></td><td><button type="button" className={`admin-status ${status === 'Draft' ? 'admin-status--draft' : 'admin-status--published'}`} onClick={() => toggleProjectStatus(project.id)} aria-label={`Set ${project.title} ${status === 'Draft' ? 'published' : 'draft'}`}>{status}</button></td><td>{index === 0 ? 'Today' : `${index + 1} days ago`}</td><td className="admin-table__actions"><button type="button" className="admin-more" onClick={() => editProject(project)} aria-label={`Edit ${project.title}`}><Edit3 size={16} aria-hidden="true" /></button><button type="button" className="admin-more admin-more--danger" onClick={() => requestProjectDelete(project)} aria-label={`Delete ${project.title}`}><Trash2 size={16} aria-hidden="true" /></button></td></tr> })}</tbody></table>{visibleProjects.length === 0 && <p className="admin-empty">No projects match your search.</p>}</div>
           </section>
+
+          <AdminFurnitureCollection csrfToken={session.csrfToken} />
 
           <div className="admin-content-grid">
             <section className="admin-section admin-section--compact" id="admin-services" aria-labelledby="admin-services-title"><div className="admin-section__head"><div><p className="admin-kicker">Offerings</p><h2 id="admin-services-title">Services</h2></div><button type="button" className="admin-link-button" onClick={() => jumpTo('services')}>Manage all <ChevronRight size={15} aria-hidden="true" /></button></div><div className="admin-service-list">{serviceItems.map((service) => <article className="admin-service-row" key={service.name}><span className={`admin-service-row__icon admin-service-row__icon--${service.color}`}><BriefcaseBusiness size={16} aria-hidden="true" /></span><div><strong>{service.name}</strong><span>{service.type} · {service.enquiries} enquiries</span></div><button type="button" className={`admin-status ${service.status === 'Draft' ? 'admin-status--draft' : 'admin-status--published'}`} onClick={() => toggleService(service.name)}>{service.status}</button><button type="button" className="admin-more" aria-label={`Toggle ${service.name} status`} onClick={() => toggleService(service.name)}><MoreHorizontal size={18} aria-hidden="true" /></button></article>)}</div></section>

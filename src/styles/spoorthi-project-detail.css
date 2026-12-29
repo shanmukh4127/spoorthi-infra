@@ -28,7 +28,7 @@
 .spoorthi-project-detail__principles li { padding-top: 1.25rem; border-top: 1px solid var(--brand-border); }
 .spoorthi-project-detail__principles h3 { font-size: 1.35rem; margin: 1rem 0 .75rem; line-height: 1.25; }
 .spoorthi-project-detail__principles p { margin: 0; color: var(--brand-text-secondary); font-size: .9rem; }
-.spoorthi-project-detail__visuals { --brand-bg-secondary: var(--spoorthi-surface-dark); --brand-border: rgba(244,241,235,.28); --brand-text-muted: var(--brand-bg-secondary); --brand-focus: var(--brand-border-strong); background: var(--spoorthi-bg-dark, var(--spoorthi-bg-dark)); color: var(--spoorthi-text-on-dark, var(--spoorthi-text-on-dark)); }
+.spoorthi-project-detail__visuals { --brand-bg-secondary: var(--spoorthi-surface-dark); --brand-border: var(--spoorthi-border-on-dark); background: var(--spoorthi-bg-dark); color: var(--spoorthi-text-on-dark); }
 .spoorthi-project-detail__visuals .type-label { color: var(--brand-border-strong); }
 .spoorthi-project-detail__visual-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
 .spoorthi-project-detail__visual-heading > p { max-width: 39ch; margin: 0; color: rgba(244,241,235,.74); font-size: .95rem; }

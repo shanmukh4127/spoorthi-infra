@@ -35,7 +35,7 @@ function RouteMetadata({ children }) {
     const description = metadata.description || 'Explore Spoorthy Infra and Tejas Interiors.'
     if (metadata.pageType !== 'project-detail') {
       const notFound = metadata.pageType === '404'
-      update(metadata.title, description, notFound || metadata.pageType === 'admin', notFound ? null : path)
+      update(metadata.title, description, notFound || metadata.pageType === 'admin', notFound ? null : (metadata.canonicalPath || path))
       return undefined
     }
     if (suppliedCanonical && new URL(suppliedCanonical.href).pathname === path

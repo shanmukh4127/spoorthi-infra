@@ -12,6 +12,7 @@ import { createEnquiryNotifications } from './enquiry-notifications.mjs'
 import { findPageMetadata, renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
 import { createExperienceStore } from './experience-metrics.mjs'
 import { createBookingNotifications } from './booking-notifications.mjs'
+import { createFurnitureCollection } from './furniture-collection.mjs'
 import { bookingNotice } from '../src/data/shared/leadPipeline.js'
 import { brandNames, canonicalBrandName, spoorthyName, tejasName, withCanonicalBrand } from '../src/data/shared/brandNames.js'
 
@@ -103,6 +104,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const bookingNotifications = createBookingNotifications(database, notifications)
   const experience = createExperienceStore(database)
   database.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS workspace (id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL, payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL);')
+  const furniture = createFurnitureCollection(database)
   if (!database.prepare('SELECT id FROM workspace WHERE id=1').get()) {
     const seed = JSON.parse(await readFile(seedPath, 'utf8'))
     const initial = validateDatabase({ ...seed, projects: getWorkspaceProjects(seed.projects), settings: seed.settings || {} })
@@ -148,6 +150,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
       if (pathname.startsWith('/api/')) {
         const trustedOrigin = request.headers.origin === origin || (!secureCookies && developmentOrigins?.().includes(request.headers.origin))
         if (!['GET', 'HEAD'].includes(request.method) && !trustedOrigin) return send(response, 403, { error: 'This request must come from the configured site origin.' })
+        if (pathname === '/api/public/furniture' && request.method === 'GET') return send(response, 200, furniture.publicView())
         if (pathname === '/api/public/projects' && request.method === 'GET') {
           const workspace = readWorkspace()
           // Include Draft overrides while merging; never send their content publicly.
@@ -232,6 +235,8 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         }
         if (pathname === '/api/admin/experience' && request.method === 'GET') return send(response, 200, { metrics: experience.summary() })
         if (pathname === '/api/admin/booking-delivery' && request.method === 'GET') return send(response, 200, bookingNotifications.summary())
+        if (pathname === '/api/admin/furniture' && request.method === 'GET') return send(response, 200, furniture.read())
+        if (pathname === '/api/admin/furniture' && request.method === 'PUT') return send(response, 200, furniture.save(await readJson(request, 512 * 1024)))
         if (pathname === '/api/admin/database' && request.method === 'GET') return send(response, 200, readWorkspace())
         if (pathname === '/api/admin/database' && request.method === 'PUT') {
           const body = await readJson(request)

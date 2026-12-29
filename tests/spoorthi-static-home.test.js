@@ -23,7 +23,7 @@ test('Spoorthy homepage uses a static hero and readable header without mounting 
     const headerHtml = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Header)))
     const navigation = headerHtml.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1]
     assert.ok(navigation)
-    assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/spoorthi', '/spoorthi/projects', '/spoorthi/contact', '/tejes'])
+    assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/spoorthi', '/spoorthi/projects', '/spoorthi/furniture', '/spoorthi/contact', '/tejes'])
     assert.doesNotMatch(headerHtml, /<dialog|si-menu-overlay|Explore Spoorthy|Building|Infrastructure|Engineering/)
     assert.match(headerHtml, /class="si-menu-panel"[^>]*hidden/)
   } finally { await server.close() }
@@ -33,7 +33,7 @@ test('every Spoorthy route retains one compact header instead of horizontal or d
   const server = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { default: Layout } = await server.ssrLoadModule('/src/components/layout/SpoorthiLayout.jsx')
-    for (const route of ['/spoorthi', '/spoorthi/projects', '/spoorthi/projects/example', '/spoorthi/contact', '/spoorthi/civil-construction', '/spoorthi/design-3d', '/spoorthi/vr', '/spoorthi/admin']) {
+    for (const route of ['/spoorthi', '/spoorthi/projects', '/spoorthi/projects/example', '/spoorthi/furniture', '/spoorthi/contact', '/spoorthi/civil-construction', '/spoorthi/design-3d', '/spoorthi/vr', '/spoorthi/admin']) {
       const html = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [route] }, createElement(Layout, null, createElement('h1', null, 'Page content retained'))))
       assert.equal((html.match(/<header\b/g) || []).length, 1)
       assert.match(html, /class="si-menu-panel"/)

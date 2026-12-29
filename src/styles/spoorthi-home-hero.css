@@ -36,7 +36,7 @@
   text-wrap: balance;
 }
 
-.sh-hero h1 em { font-style: normal; font-weight: 400; }
+.sh-hero h1 em { color: var(--sh-accent); font-style: normal; font-weight: 400; }
 
 .sh-hero p:not(.sh-eyebrow) {
   max-width: 45ch;

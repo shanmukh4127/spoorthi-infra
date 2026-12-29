@@ -17,6 +17,7 @@ const TejesInteriorDesignPage = lazy(() => import('../pages/tejes/InteriorDesign
 const TejesProjectsPage = lazy(() => import('../pages/tejes/ProjectsPage.jsx'))
 const TejesProjectDetailPage = lazy(() => import('../pages/tejes/ProjectDetailPage.jsx'))
 const TejesVrPage = lazy(() => import('../pages/tejes/VrPage.jsx'))
+const FurnitureCollectionPage = lazy(() => import('../pages/shared/FurnitureCollectionPage.jsx'))
 
 function withMetadata(path, component) {
   return { path, component, metadata: routeMetadata[path] }
@@ -31,6 +32,7 @@ export const brandRouteConfig = Object.freeze({
       withMetadata(routePaths.spoorthi.projectDetail(), SpoorthiProjectDetailPage),
       withMetadata(routePaths.spoorthi.design3d, SpoorthiDesign3DPage),
       withMetadata(routePaths.spoorthi.vr, SpoorthiVrPage),
+      withMetadata(routePaths.spoorthi.furniture, FurnitureCollectionPage),
       withMetadata(routePaths.spoorthi.contact, SpoorthiContactPage),
       withMetadata(routePaths.spoorthi.admin, SpoorthiAdminPage),
     ]),
@@ -43,6 +45,7 @@ export const brandRouteConfig = Object.freeze({
       withMetadata(routePaths.tejes.projectDetail(), TejesProjectDetailPage),
       withMetadata(routePaths.tejes.design3d, TejesDesign3DPage),
       withMetadata(routePaths.tejes.vr, TejesVrPage),
+      withMetadata(routePaths.tejes.furniture, FurnitureCollectionPage),
       withMetadata(routePaths.tejes.contact, TejesContactPage),
     ]),
   }),

@@ -3,7 +3,7 @@
   scroll-margin-top: 76px;
 }
 .spoorthi-home .spoorthi-featured-projects { padding-inline: max(var(--sh-gutter), calc((100% - 1440px)/2 + var(--sh-gutter))); }
-.spoorthi-featured-projects .tfp-card { box-shadow: 0 24px 48px -24px #20372b55; }
+.spoorthi-featured-projects .tfp-card { box-shadow: 0 24px 48px -24px var(--brand-overlay); }
 .spoorthi-featured-projects .tfp-description-title { max-width: 16ch; }
 .spoorthi-featured-projects .sfp-status { margin-top: 1.5rem; color: var(--tfp-muted); }
 @media (max-width: 767px) {

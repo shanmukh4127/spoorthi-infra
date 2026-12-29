@@ -8,6 +8,7 @@ export const routePaths = Object.freeze({
     projectDetail: (projectId = ':projectId') => `/spoorthi/projects/${projectId}`,
     design3d: '/spoorthi/design-3d',
     vr: '/spoorthi/vr',
+    furniture: '/spoorthi/furniture',
     contact: '/spoorthi/contact',
     admin: '/spoorthi/admin',
   }),
@@ -18,6 +19,7 @@ export const routePaths = Object.freeze({
     projectDetail: (projectId = ':projectId') => `/tejes/projects/${projectId}`,
     design3d: '/tejes/design-3d',
     vr: '/tejes/vr',
+    furniture: '/tejes/furniture',
     contact: '/tejes/contact',
   }),
 })

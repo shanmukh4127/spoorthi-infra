@@ -1,5 +1,5 @@
 import LocalizedText from '../../components/common/LocalizedText.jsx'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Clock3, Mail, MapPin, Phone } from 'lucide-react'
 import TejesContactEnquiryForm from '../../components/tejes/TejesContactEnquiryForm.jsx'
 import { routePaths } from '../../data/routePaths.js'
@@ -23,6 +23,8 @@ function safeExternalUrl(value) {
 
 export default function ContactPage() {
   const { t } = useLanguage()
+  const [params] = useSearchParams()
+  const furnitureInterest = params.get('furniture')?.trim().slice(0, 100) || ''
   const details = tejesContactDetails
   const mapUrl = details.address ? safeExternalUrl(details.mapUrl) : null
   const socials = details.socialLinks.filter(item => safeExternalUrl(item.url))
@@ -39,7 +41,7 @@ export default function ContactPage() {
 
     <ConsultationRequest brand="Tejas Interiors" />
     <section className="tc-enquiry-section" aria-label={t('Enquiry and contact information')}>
-      <TejesContactEnquiryForm />
+      <TejesContactEnquiryForm key={furnitureInterest} furnitureInterest={furnitureInterest} />
       <aside className="tc-information" aria-labelledby="contact-information-title"><p className="tc-label"><LocalizedText>{"Reach us"}</LocalizedText></p><h2 id="contact-information-title"><LocalizedText>{"Contact"}</LocalizedText><br /><LocalizedText>{"information"}</LocalizedText></h2><span className="tc-short-rule" />
         <ContactInfoRow icon={Phone} label="Call us" value={details.phone} href={details.phone ? `tel:${details.phone.replace(/[^\d+]/g, '')}` : null} pending="Phone number to be confirmed" />
         <ContactInfoRow icon={Mail} label="Email us" value={details.email} href={details.email ? `mailto:${details.email}` : null} pending="Email address to be confirmed" />

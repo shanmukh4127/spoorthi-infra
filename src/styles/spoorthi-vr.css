@@ -136,7 +136,7 @@
 .spatial-explorer__hotspot { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); border: 1px solid #fff8; border-radius: 50%; background: var(--brand-accent); color: var(--brand-text-on-accent); box-shadow: 0 0 0 7px #ffffff28; font-size: .75rem; font-weight: 600; cursor: pointer; }
 .spatial-explorer__hotspot[aria-pressed="true"] { background: var(--brand-bg-primary); color: var(--brand-accent); border-color: var(--brand-accent); }
 .spatial-explorer__hotspot:focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 4px; }
-.spatial-explorer__badge { position: absolute; left: 1rem; top: 1rem; padding: .45rem .7rem; background: #f7f5eeeb; color: #25433a; font: .6rem var(--brand-font-technical); text-transform: uppercase; letter-spacing: .12em; pointer-events: none; }
+.spatial-explorer__badge { position: absolute; left: 1rem; top: 1rem; padding: .45rem .7rem; background: var(--brand-overlay); color: var(--brand-text-primary); font: .6rem var(--brand-font-technical); text-transform: uppercase; letter-spacing: .12em; pointer-events: none; }
 .spatial-explorer__controls { display: flex; align-items: center; gap: .35rem; padding: .5rem .75rem; border-block: 1px solid var(--brand-border); background: var(--brand-bg-primary); }
 .spatial-explorer__controls button { display: flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; min-height: 44px; padding: .5rem; border: 0; background: transparent; color: var(--brand-accent); cursor: pointer; }
 .spatial-explorer__controls button:hover:not(:disabled) { background: var(--brand-accent-soft); }

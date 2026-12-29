@@ -18,7 +18,7 @@ export const contactPageMedia = {
   closing: { image: { ...homeAssets['contact-detail'], focalPoint: '50% 78%' }, alt: 'Refined dining interior with sculptural lighting and upholstered chairs' },
 }
 
-export const projectTypes = ['New interior', 'Renovation', 'Single-room design', 'Design consultation', 'Another project']
+export const projectTypes = ['New interior', 'Renovation', 'Single-room design', 'Design consultation', 'Furniture enquiry', 'Another project']
 export const propertyTypes = ['Apartment', 'Villa / independent home', 'Office', 'Commercial space', 'Another property']
 export const contactMethods = ['Email', 'Phone call', 'WhatsApp']
 export const contactServices = ['Interior design', 'Space planning', '3D visualization', 'Materials & finishes', 'Execution']

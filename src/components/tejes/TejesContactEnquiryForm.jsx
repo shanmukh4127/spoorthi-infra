@@ -6,9 +6,9 @@ import { useLanguage } from '../common/languageContext.js'
 import { contactMethods, contactServices, createContactEnquiryPayload, emptyContactEnquiry, formatContactEnquiry, projectTypes, propertyTypes, validateContactEnquiry } from '../../data/tejes/contactPage.js'
 import { enquiryProblem } from '../../data/shared/enquiryFeedback.js'
 
-export default function TejesContactEnquiryForm() {
+export default function TejesContactEnquiryForm({ furnitureInterest = '' }) {
   const { t } = useLanguage()
-  const [draft, setDraft] = useState({ ...emptyContactEnquiry, services: [] })
+  const [draft, setDraft] = useState(() => ({ ...emptyContactEnquiry, services: [], ...(furnitureInterest ? { projectType: 'Furniture enquiry', message: `${t('I’d like to enquire about')} ${t(furnitureInterest)}.` } : {}) }))
   const [errors, setErrors] = useState({})
   const [prepared, setPrepared] = useState(null)
   const [status, setStatus] = useState('')
@@ -44,7 +44,7 @@ export default function TejesContactEnquiryForm() {
     setSending(true)
     setStatus('Sending your enquiry…')
     try {
-      const context = [`Project: ${payload.projectType}`, payload.propertyType && `Property: ${payload.propertyType}`, payload.location && `Location: ${payload.location}`, payload.phone && `Phone: ${payload.phone}`, `Contact: ${payload.contactMethod}`, payload.services.length && `Services: ${payload.services.join(', ')}`].filter(Boolean).join(' / ').slice(0, 500)
+      const context = [furnitureInterest && `Furniture: ${furnitureInterest}`, `Project: ${payload.projectType}`, payload.propertyType && `Property: ${payload.propertyType}`, payload.location && `Location: ${payload.location}`, payload.phone && `Phone: ${payload.phone}`, `Contact: ${payload.contactMethod}`, payload.services.length && `Services: ${payload.services.join(', ')}`].filter(Boolean).join(' / ').slice(0, 500)
       const response = await fetch('/api/public/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: payload.name, email: payload.email, type: 'interior', area: '', message: payload.message, context, brand: 'Tejas Interiors', submissionId: submission.current }), signal: AbortSignal.timeout(20000) })
       const result = await response.json()
       if (!response.ok || !result.ok) throw response
@@ -74,7 +74,7 @@ export default function TejesContactEnquiryForm() {
       <FormField id="tc-name" name="name" label="Full name" required autoComplete="name" placeholder="Your name" maxLength={120} value={draft.name} onChange={update('name')} error={errors.name} />
       <FormField id="tc-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" inputMode="tel" placeholder="Mobile or +country code" maxLength={30} required={draft.contactMethod !== 'Email'} value={draft.phone} onChange={update('phone')} error={errors.phone} />
       <FormField id="tc-email" name="email" label="Email address" type="email" required autoComplete="email" placeholder="you@example.com" maxLength={254} value={draft.email} onChange={update('email')} error={errors.email} />
-      <FormField id="tc-project" name="projectType" label="Project type" as="select" required value={draft.projectType} onChange={update('projectType')} error={errors.projectType}><option value="">Select project type</option>{projectTypes.map(type => <option key={type}>{type}</option>)}</FormField>
+      <FormField id="tc-project" name="projectType" label="Project type" as="select" required value={draft.projectType} onChange={update('projectType')} error={errors.projectType}><option value="">Select project type</option>{projectTypes.map(type => <option key={type} value={type}>{t(type)}</option>)}</FormField>
       <FormField id="tc-property" name="propertyType" label="Property type" as="select" value={draft.propertyType} onChange={update('propertyType')} error={errors.propertyType}><option value="">Select property type</option>{propertyTypes.map(type => <option key={type}>{type}</option>)}</FormField>
       <FormField id="tc-location" name="location" label="Approximate location" autoComplete="address-level2" placeholder="City or locality" maxLength={160} value={draft.location} onChange={update('location')} />
       <fieldset className="tc-services"><legend>{t('Services interested in')} <span>{t('(optional)')}</span></legend><div>{contactServices.map(service => <label key={service}><input type="checkbox" name="services" value={service} checked={draft.services.includes(service)} onChange={event => updateValue('services', event.target.checked ? [...draft.services, service] : draft.services.filter(item => item !== service))} /><span>{t(service)}</span></label>)}</div></fieldset>

@@ -16,7 +16,7 @@ function homepagePreloads(pagePath) {
 }
 
 export function sitemapXml(origin, projects) {
-  const pages = Object.keys(routeMetadata).filter(path => routeMetadata[path].pageType !== 'admin')
+  const pages = Object.keys(routeMetadata).filter(path => routeMetadata[path].pageType !== 'admin' && !routeMetadata[path].canonicalPath)
   const paths = [...pages, ...projects.map(projectPath)]
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(paths)].map(path => `<url><loc>${escape(origin + path)}</loc></url>`).join('')}</urlset>`
 }
@@ -42,7 +42,7 @@ export function renderPageMetadata(html, pathname, origin, projects, metadata = 
   const title = metadata?.title || 'Page not found'
   const description = metadata?.description || 'Explore Spoorthy Infra and Tejas Interiors.'
   const robots = !metadata || metadata.pageType === 'admin' ? 'noindex,follow' : 'index,follow'
-  const canonical = metadata ? escape(origin + metadata.path) : ''
+  const canonical = metadata ? escape(origin + (metadata.canonicalPath || metadata.path)) : ''
   const urlTags = canonical ? `<link rel="canonical" href="${canonical}" /><meta property="og:url" content="${canonical}" />` : ''
   const extra = `${urlTags}<meta name="robots" content="${robots}" />`
   return html.replace(/<title>.*?<\/title>/s, () => `<title>${escape(title)}</title>`)

@@ -1,0 +1,13 @@
+.admin-furniture { margin-block: 1.2rem; scroll-margin-top: 1rem; }
+.admin-furniture .admin-section__head p { margin: .35rem 0 0; }
+.admin-furniture__settings { margin-block: 1rem; border: 1px solid #d9dfdc; border-radius: .55rem; padding: .85rem 1rem; }
+.admin-furniture__settings summary { cursor: pointer; font-weight: 650; }
+.admin-furniture__toolbar, .admin-furniture__actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.admin-furniture__toolbar { justify-content: space-between; margin-block: 1.25rem .8rem; }
+.admin-furniture__toolbar h3 { margin: 0; font-size: 1.05rem; }
+.admin-furniture__photo { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-block: .8rem; }
+.admin-furniture__photo img { object-fit: cover; border-radius: .3rem; }
+.admin-furniture__photo .admin-link-button { margin-left: .5rem; }
+.admin-furniture__delete { margin-block: .8rem; padding: .8rem; border: 1px solid #d5a9a2; border-radius: .4rem; }
+.admin-furniture__delete p { margin: 0 0 .65rem; }
+.admin-furniture__table { min-width: 35rem; }
