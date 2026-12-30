@@ -26,7 +26,10 @@ function BrandPanel({ brand }) {
   return <Link className={`gateway-panel gateway-panel--${brand.id}`} id={`gateway-${brand.id}`} to={brand.routeBase} aria-label={t(content.cta)}>
     <BrandIdentity brandId={brand.id} className="gateway-panel__logo" onDark />
     <div className="gateway-panel__content">
-      <div className="gateway-panel__heading"><p className="gateway-panel__industry">{t(content.label)}</p><h2>{t(content.title[0])}<br />{t(content.title[1])}</h2></div>
+      <div className="gateway-panel__heading">
+        <p className="gateway-panel__industry">{t(content.label)}</p>
+        <h2><span className="gateway-panel__title-line">{t(content.title[0])}</span>{' '}<span className="gateway-panel__title-line">{t(content.title[1])}</span></h2>
+      </div>
       <p className="gateway-panel__descriptor">{t(content.description)}</p>
       <span className="gateway-panel__cta">{t(content.cta)}<ArrowRight size={18} strokeWidth={1.2} aria-hidden="true" /></span>
     </div>

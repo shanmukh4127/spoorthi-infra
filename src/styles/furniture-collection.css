@@ -48,7 +48,18 @@
   text-transform: uppercase;
 }
 
-.furniture-hero .furniture-kicker { color: var(--brand-action); }
+.furniture-hero__collection-logo { display: block; width: min(100%, clamp(14rem, 24vw, 22rem)); height: auto; margin-bottom: .75rem; }
+
+:is(.si-official-logo, .tejes-shared-header .th-wordmark):has(> .furniture-layout-logo) {
+  width: clamp(11rem, 17vw, 15rem);
+}
+.brand-layout .brand-footer__logo.furniture-layout-logo { width: clamp(10rem, 16vw, 14rem); }
+
+@media (max-width: 767px) {
+  :is(.si-official-logo, .tejes-shared-header .th-wordmark):has(> .furniture-layout-logo) {
+    width: clamp(7.5rem, 40vw, 11rem);
+  }
+}
 
 .furniture-hero h1 {
   max-width: 12ch;

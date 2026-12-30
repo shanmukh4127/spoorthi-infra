@@ -9,7 +9,7 @@ import { availableConsultations } from '../src/data/shared/consultation.js'
 import { publicTestimonials } from '../src/data/shared/testimonials.js'
 import { publicPricing } from '../src/data/shared/publicPricing.js'
 import { createEnquiryNotifications } from './enquiry-notifications.mjs'
-import { findPageMetadata, renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
+import { findPageMetadata, homepageBundleLinks, renderPageMetadata, robotsText, sitemapXml } from './seo.mjs'
 import { createExperienceStore } from './experience-metrics.mjs'
 import { createBookingNotifications } from './booking-notifications.mjs'
 import { createFurnitureCollection } from './furniture-collection.mjs'
@@ -96,6 +96,11 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
   const adminConfigured = Boolean(adminUsername && /^scrypt\$[a-f0-9]{32}\$[a-f0-9]{128}$/.test(passwordHash || ''))
   if (!adminConfigured && (!allowUnconfiguredAdmin || secureCookies)) throw new Error('Set SPOORTHI_ADMIN_USERNAME and a valid SPOORTHI_ADMIN_PASSWORD_HASH. No default administrator exists.')
   if (!origin || new URL(origin).origin !== origin || (secureCookies && !origin.startsWith('https://'))) throw new Error('Set PUBLIC_ORIGIN to the exact HTTPS site origin (HTTP is allowed only outside production).')
+  const manifest = await readFile(path.join(distDirectory, '.vite', 'manifest.json'), 'utf8').then(JSON.parse, error => {
+    if (error.code !== 'ENOENT') throw error
+    return {}
+  })
+  const bundleLinks = homepageBundleLinks(manifest)
   await mkdir(dataDirectory, { recursive: true, mode: 0o700 })
   const uploadDirectory = path.join(dataDirectory, 'uploads')
   await mkdir(uploadDirectory, { recursive: true, mode: 0o700 })
@@ -301,7 +306,7 @@ export async function createApp({ dataDirectory, distDirectory, seedPath, adminU
         const projects = getPublicProjects(readWorkspace().projects)
         const metadata = findPageMetadata(pagePath, projects)
         if (!metadata) status = 404
-        bytes = Buffer.from(renderPageMetadata(bytes.toString('utf8'), pagePath, origin, projects, metadata))
+        bytes = Buffer.from(renderPageMetadata(bytes.toString('utf8'), pagePath, origin, projects, metadata, bundleLinks[metadata?.path]))
       }
       response.writeHead(status, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': isUpload || versionedBundle ? 'public, max-age=31536000, immutable' : 'no-cache', ...(versionedBundle ? { Vary: 'Accept-Encoding' } : {}), ...(compressed ? { 'Content-Encoding': 'br' } : {}), ...(isUpload ? { 'Content-Security-Policy': "default-src 'none'; sandbox" } : {}) })
       response.end(request.method === 'HEAD' ? undefined : bytes)

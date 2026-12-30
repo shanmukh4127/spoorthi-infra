@@ -12,8 +12,15 @@ test('server authentication, published reads, uploads, conflicts and persistence
   const originalSeed = await readFile('src/data/adminDatabase.json')
   const seedHash = createHash('sha256').update(originalSeed).digest('hex')
   const dist = path.join(directory, 'dist')
-  await mkdir(dist)
-  await writeFile(path.join(dist, 'index.html'), '<html>Test application</html>')
+  await mkdir(path.join(dist, '.vite'), { recursive: true })
+  await writeFile(path.join(dist, 'index.html'), '<html><head><title>Test application</title></head></html>')
+  await writeFile(path.join(dist, '.vite', 'manifest.json'), JSON.stringify({
+    'index.html': { file: 'assets/index-AbCd1234.js', imports: ['shell'] },
+    shell: { file: 'assets/shell-AbCd1234.js' },
+    'src/pages/spoorthi/SpoorthiHomePage.jsx': { file: 'assets/spoorthi-AbCd1234.js', imports: ['shell', 'shared'], css: ['assets/spoorthi-AbCd1234.css'] },
+    'src/pages/tejes/TejesHomePage.jsx': { file: 'assets/tejes-AbCd1234.js', imports: ['shared'] },
+    shared: { file: 'assets/shared-AbCd1234.js', css: ['assets/shared-AbCd1234.css'] },
+  }))
   const password = randomBytes(24).toString('hex')
   const options = { dataDirectory: path.join(directory, 'data'), distDirectory: dist, seedPath: path.resolve('src/data/adminDatabase.json'), adminUsername: 'test-admin', passwordHash: hashPassword(password), origin: 'http://localhost:5173', secureCookies: false }
   let app
@@ -37,6 +44,22 @@ test('server authentication, published reads, uploads, conflicts and persistence
     await assert.rejects(createApp({ ...options, passwordHash: '' }), /No default administrator/)
     await assert.rejects(createApp({ ...options, secureCookies: true }), /HTTPS/)
     await start()
+    await t.test('brand homepages preload their own bundles and shared homepage dependencies', async () => {
+      const spoorthy = await (await request('/spoorthi/')).text()
+      const tejas = await (await request('/tejes')).text()
+      const contact = await (await request('/spoorthi/contact')).text()
+      assert.match(spoorthy, /rel="modulepreload" href="\/assets\/spoorthi-AbCd1234\.js"/)
+      assert.match(spoorthy, /rel="stylesheet" href="\/assets\/spoorthi-AbCd1234\.css"/)
+      assert.match(tejas, /rel="modulepreload" href="\/assets\/tejes-AbCd1234\.js"/)
+      for (const homepage of [spoorthy, tejas]) {
+        assert.match(homepage, /rel="modulepreload" href="\/assets\/shared-AbCd1234\.js"/)
+        assert.match(homepage, /rel="stylesheet" href="\/assets\/shared-AbCd1234\.css"/)
+        assert.doesNotMatch(homepage, /assets\/(?:index|shell)-AbCd1234\.js/)
+      }
+      assert.doesNotMatch(spoorthy, /assets\/tejes-AbCd1234\.js/)
+      assert.doesNotMatch(tejas, /assets\/spoorthi-AbCd1234\.(?:js|css)/)
+      assert.doesNotMatch(contact, /rel="modulepreload"/)
+    })
     await t.test('versioned frontend bundles negotiate Brotli and fall back to the original file', async () => {
       const assetPath = '/assets/index-AbCd1234.js'
       const asset = 'console.log("Frontend bundle")\n'.repeat(100)

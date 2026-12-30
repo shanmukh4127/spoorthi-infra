@@ -93,7 +93,7 @@ function ProjectDetailPage() {
         </PageContainer>
       </SectionWrapper>
 
-      <SectionWrapper id="study-overview" className="spoorthi-project-detail__overview">
+      <SectionWrapper id="study-overview" className="spoorthi-project-detail__overview" backdrop={project.heroImage}>
         <PageContainer>
           <div className="spoorthi-project-detail__overview-grid">
             <div><p className="type-label"><LocalizedText>{"01 / The idea"}</LocalizedText></p><h2><LocalizedText>{"Thoughtful choices."}</LocalizedText><br /><LocalizedText>{"A clear direction."}</LocalizedText></h2></div>
@@ -112,7 +112,7 @@ function ProjectDetailPage() {
 
       {project.vrArUrl && <SectionWrapper className="spoorthi-project-detail__contact"><PageContainer><div><p className="type-label"><LocalizedText>{"Interactive media"}</LocalizedText></p><h2><LocalizedText>{"Step inside the project."}</LocalizedText></h2><p><LocalizedText>{"Open the connected VR or AR experience to explore the space beyond the still images."}</LocalizedText></p></div><a className="td-text-link" href={project.vrArUrl} target="_blank" rel="noreferrer"><LocalizedText>{"Open VR / AR experience "}</LocalizedText><ArrowUpRight size={16} aria-hidden="true" /></a></PageContainer></SectionWrapper>}
 
-      <SectionWrapper id="study-conversation" className="spoorthi-project-detail__contact">
+      <SectionWrapper id="study-conversation" className="spoorthi-project-detail__contact" backdrop={project.heroImage}>
         <PageContainer>
           <div><p className="type-label"><LocalizedText>{"03 / Your project"}</LocalizedText></p><h2><LocalizedText>{"What could your space become?"}</LocalizedText></h2><p><LocalizedText>{"Share your brief, your site, or the idea you have in mind. Let’s explore the next step together."}</LocalizedText></p></div>
           <TextLink to={routePaths.spoorthi.contact} variant="arrow"><LocalizedText>{"Discuss your project"}</LocalizedText></TextLink>

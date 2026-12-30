@@ -15,6 +15,42 @@ function homepagePreloads(pagePath) {
   return ''
 }
 
+const homepageEntries = {
+  '/spoorthi': 'src/pages/spoorthi/SpoorthiHomePage.jsx',
+  '/tejes': 'src/pages/tejes/TejesHomePage.jsx',
+}
+
+function collectBundleAssets(manifest, entry, visited = new Set()) {
+  const scripts = new Set()
+  const styles = new Set()
+
+  function visit(key) {
+    const chunk = manifest[key]
+    if (!chunk || visited.has(key)) return
+    visited.add(key)
+    for (const dependency of chunk.imports ?? []) visit(dependency)
+    scripts.add(chunk.file)
+    for (const style of chunk.css ?? []) styles.add(style)
+  }
+
+  visit(entry)
+  return { scripts, styles }
+}
+
+export function homepageBundleLinks(manifest) {
+  const shellChunks = new Set()
+  const shell = collectBundleAssets(manifest, 'index.html', shellChunks)
+  return Object.fromEntries(Object.entries(homepageEntries).map(([pathname, entry]) => {
+    const { scripts, styles } = collectBundleAssets(manifest, entry, new Set(shellChunks))
+    const links = [...styles].filter(style => !shell.styles.has(style))
+      .map(style => `<link rel="stylesheet" href="/${escape(style)}" crossorigin />`)
+    for (const script of scripts) {
+      links.push(`<link rel="modulepreload" href="/${escape(script)}" crossorigin />`)
+    }
+    return [pathname, links.join('')]
+  }))
+}
+
 export function sitemapXml(origin, projects) {
   const pages = Object.keys(routeMetadata).filter(path => routeMetadata[path].pageType !== 'admin' && !routeMetadata[path].canonicalPath)
   const paths = [...pages, ...projects.map(projectPath)]
@@ -38,7 +74,7 @@ export function findPageMetadata(pathname, projects) {
   }
 }
 
-export function renderPageMetadata(html, pathname, origin, projects, metadata = findPageMetadata(pathname, projects)) {
+export function renderPageMetadata(html, pathname, origin, projects, metadata = findPageMetadata(pathname, projects), bundleLinks = '') {
   const title = metadata?.title || 'Page not found'
   const description = metadata?.description || 'Explore Spoorthy Infra and Tejas Interiors.'
   const robots = !metadata || metadata.pageType === 'admin' ? 'noindex,follow' : 'index,follow'
@@ -50,5 +86,5 @@ export function renderPageMetadata(html, pathname, origin, projects, metadata = 
     .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, (_, before, after) => `${before}${escape(title)}${after}`)
     .replace(/(<meta property="og:description" content=")[^"]*("\s*\/?>)/, (_, before, after) => `${before}${escape(description)}${after}`)
     .replace('</title>', `</title>${homepagePreloads(metadata?.path)}`)
-    .replace('</head>', `${extra}\n</head>`)
+    .replace('</head>', `${bundleLinks}${extra}\n</head>`)
 }

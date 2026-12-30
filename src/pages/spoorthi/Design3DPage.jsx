@@ -1,4 +1,5 @@
 import LocalizedText from '../../components/common/LocalizedText.jsx'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import { PageContainer, SectionWrapper } from '../../components/layout/index.js'
 import SectionHeading from '../../components/content/SectionHeading.jsx'
 import TextLink from '../../components/common/TextLink.jsx'
@@ -13,7 +14,7 @@ import '../../styles/spoorthi-design-3d.css'
 function Design3DPage() {
   const { intro, development, visualization, workflow, intent, continuation } = spoorthiDesign3d
   return <div className="spoorthi-design-page">
-    <SectionWrapper className="design-intro"><PageContainer>
+    <SectionWrapper className="design-intro" backdrop={sectionPhotos.studio}><PageContainer>
       <div className="design-intro__layout">
         <SectionHeading as="h1" eyebrow={intro.eyebrow} title={intro.title} description={intro.description} />
         <div className="design-intro__sketch" aria-hidden="true"><DesignDrawing /><span className="type-label"><LocalizedText>{"Architecture / Planning / Visualization"}</LocalizedText></span></div>
@@ -35,7 +36,7 @@ function Design3DPage() {
     <SectionWrapper id="design-workflow" className="design-process"><PageContainer>
       <div className="design-process__layout"><SectionHeading eyebrow={workflow.eyebrow} title={workflow.title} /><DesignWorkflow steps={workflow.steps} note={workflow.note} /></div>
     </PageContainer></SectionWrapper>
-    <SectionWrapper id="design-intent" className="design-intent"><PageContainer>
+    <SectionWrapper id="design-intent" className="design-intent" backdrop={sectionPhotos.architecture}><PageContainer>
       <div className="design-intent__layout">
         <DesignVisualization primary={intent.media} caption="Facade & material detail / AI-generated concept" />
         <div className="design-intent__copy"><SectionHeading eyebrow={intent.eyebrow} title={intent.title} /><p><LocalizedText>{intent.description}</LocalizedText></p><p className="type-label"><LocalizedText>{intent.supporting}</LocalizedText></p></div>

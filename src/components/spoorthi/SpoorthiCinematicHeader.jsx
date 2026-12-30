@@ -64,7 +64,7 @@ export default function SpoorthiCinematicHeader({ inFlow = false }) {
       <button className="si-menu-trigger" ref={trigger} type="button" onClick={() => setOpen(value => !value)} aria-label={t(open ? 'Close Spoorthy navigation menu' : 'Open Spoorthy navigation menu')} aria-expanded={open} aria-controls={id}><span>{t('Menu')}</span><i>{open ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}</i></button>
       <nav id={id} className="si-menu-panel" aria-label={t('Spoorthy navigation')} hidden={!open} inert={!open}>
         {[
-          ['Home', routePaths.spoorthi.home],
+          ['Home', routePaths.gateway],
           ['Projects', routePaths.spoorthi.projects],
           [furnitureCollectionLabel, routePaths.spoorthi.furniture],
           ['Contact', routePaths.spoorthi.contact],

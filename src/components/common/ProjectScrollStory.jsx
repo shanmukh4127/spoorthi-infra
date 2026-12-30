@@ -11,6 +11,7 @@ const motionQuery = [
   '(min-width: 901px) and (min-height: 440px) and (prefers-reduced-motion: no-preference)',
 ].join(', ')
 const stageStops = [0, .48, .9]
+const storyImageSizes = '(max-width: 900px) 88vw, 51vw'
 const clamp = value => Math.max(0, Math.min(1, value))
 const ease = value => { const t = clamp(value); return t * t * (3 - 2 * t) }
 
@@ -18,10 +19,11 @@ function StoryImage({ media }) {
   const [failed, setFailed] = useState(false)
   const missingLabel = failed ? 'Project image unavailable' : media.missingLabel || 'Project image not yet added'
   if (!media.image.src || failed) return <div className="tfp-image-missing" role="img" aria-label={missingLabel}>{missingLabel}</div>
-  return <img src={media.image.src} srcSet={media.image.srcSet} sizes="(max-width: 900px) 88vw, 51vw" width={media.image.width} height={media.image.height} alt={media.alt} style={{ objectPosition: media.image.focalPoint }} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+  return <img src={media.image.src} srcSet={media.image.srcSet} sizes={storyImageSizes} width={media.image.width} height={media.image.height} alt={media.alt} style={{ objectPosition: media.image.focalPoint }} loading="lazy" decoding="async" onError={() => setFailed(true)} />
 }
 
 export default function ProjectScrollStory({ project, index, total, stages, copy, projectLinkLabel }) {
+  const backdrop = project.visualizationImages?.[0]?.image
   const root = useRef(null)
   const [active, setActive] = useState(0)
   const [motionAllowed, setMotionAllowed] = useState(() => typeof window !== 'undefined' && window.matchMedia(motionQuery).matches)
@@ -134,6 +136,20 @@ export default function ProjectScrollStory({ project, index, total, stages, copy
   return <article className={`tfp-project ${animated ? 'tfp-project--animated' : 'tfp-project--static'}`} id={`featured-${project.id}`} ref={root} aria-label={project.title}>
     {animated && stages.map((stage, i) => <span key={stage.key} className="tfp-stage-anchor" id={`featured-${project.id}-${i}`} style={{ top: `calc(var(--tfp-scroll-travel) * ${stageStops[i]})` }} aria-hidden="true" />)}
     <div className="tfp-project-pin">
+    <div className="tfp-project-backdrop" aria-hidden="true">
+      {backdrop?.src && <img
+        key={backdrop.src}
+        src={backdrop.src}
+        srcSet={backdrop.srcSet}
+        sizes={storyImageSizes}
+        alt=""
+        style={{ objectPosition: backdrop.focalPoint }}
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
+        onError={({ currentTarget }) => { currentTarget.hidden = true }}
+      />}
+    </div>
     {animated && <div className="tfp-project-side">
       <div className="tfp-project-copy">
         <div className="tfp-description-stack">

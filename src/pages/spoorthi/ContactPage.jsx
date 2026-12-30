@@ -1,4 +1,5 @@
 import LocalizedText from '../../components/common/LocalizedText.jsx'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight, Building2, ClipboardList, PenTool } from 'lucide-react'
@@ -69,7 +70,7 @@ function ContactPage() {
   const contactReady = details.email || details.phone || details.address
   return (
     <div className="spoorthi-contact-page">
-      <SectionWrapper className="contact-intro">
+      <SectionWrapper className="contact-intro" backdrop={sectionPhotos.studio}>
         <PageContainer>
           <div className="contact-intro__layout">
             <div><SectionHeading as="h1" {...contactPage.intro} /><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}><LocalizedText>{"Prepare your project brief"}</LocalizedText></TextLink></div>
@@ -101,7 +102,7 @@ function ContactPage() {
         <PageContainer><SectionHeading eyebrow={estimateCopy.eyebrow} title={estimateCopy.title} description={estimateCopy.introduction} /><SpoorthiEstimator onRequest={requestQuote} /></PageContainer>
       </SectionWrapper>
       <ConsultationRequest brand="Spoorthy Infra" />
-      <SectionWrapper className="contact-closing">
+      <SectionWrapper className="contact-closing" backdrop={sectionPhotos.architecture}>
         <PageContainer><div className="contact-closing__layout"><div><PenTool size={28} strokeWidth={1.2} aria-hidden="true" /><SectionHeading eyebrow="Let’s make a beginning" title={contactPage.closing.title} /></div><nav aria-label="Continue from Contact"><TextLink href="#enquiry" variant="arrow" onClick={focusEnquiry}><LocalizedText>{"Prepare an enquiry"}</LocalizedText></TextLink><TextLink to={routePaths.spoorthi.civilConstruction} variant="arrow"><LocalizedText>{"Explore construction"}</LocalizedText></TextLink></nav><ArrowUpRight className="contact-closing__arrow" size={74} strokeWidth={0.8} aria-hidden="true" /></div></PageContainer>
       </SectionWrapper>
     </div>

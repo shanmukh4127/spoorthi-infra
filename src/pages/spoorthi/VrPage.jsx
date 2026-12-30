@@ -1,4 +1,5 @@
 import LocalizedText from '../../components/common/LocalizedText.jsx'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import { PageContainer, SectionWrapper } from '../../components/layout/index.js'
 import SectionHeading from '../../components/content/SectionHeading.jsx'
 import TextLink from '../../components/common/TextLink.jsx'
@@ -12,7 +13,7 @@ function VrPage() {
   const { intro, portal, experience, sequence, closing } = spoorthiVr
   return (
     <div className="spoorthi-vr-page">
-      <SectionWrapper className="vr-intro"><PageContainer>
+      <SectionWrapper className="vr-intro" backdrop={sectionPhotos.spatial}><PageContainer>
         <div className="vr-intro__layout">
           <SectionHeading as="h1" {...intro} />
           <div className="vr-intro__elevation"><VrDrawing variant="elevation" /></div>
@@ -40,7 +41,7 @@ function VrPage() {
         </li>)}</ol>
         <p className="vr-sequence__note"><LocalizedText>{"Concept studies show the process. Project-specific immersive presentations begin with coordinated drawings and a prepared spatial model."}</LocalizedText></p>
       </PageContainer></SectionWrapper>
-      <SectionWrapper className="vr-closing"><PageContainer>
+      <SectionWrapper className="vr-closing" backdrop={sectionPhotos.spatial}><PageContainer>
         <div className="vr-closing__layout"><div className="vr-closing__copy">
           <SectionHeading eyebrow={closing.eyebrow} title={closing.title} description={closing.description} />
           <nav aria-label="Continue from the VR overview">{closing.links.map(link => <TextLink key={link.path} variant="arrow" to={link.path}><LocalizedText>{link.label}</LocalizedText></TextLink>)}</nav>

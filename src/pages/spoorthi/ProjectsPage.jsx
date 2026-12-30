@@ -8,6 +8,7 @@ import usePublicProjects from '../../data/usePublicProjects.js'
 import ErrorState from '../../components/states/ErrorState.jsx'
 import LoadingState from '../../components/states/LoadingState.jsx'
 import { routePaths } from '../../data/routePaths.js'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import '../../styles/spoorthi-projects.css'
 
 function ProjectsPage() {
@@ -21,7 +22,7 @@ function ProjectsPage() {
 
   return (
     <div className="spoorthi-projects-page">
-      <SectionWrapper className="spoorthi-projects-intro">
+      <SectionWrapper className="spoorthi-projects-intro" backdrop={sectionPhotos.architecture}>
         <PageContainer>
           <header className="spoorthi-projects-intro__layout">
             <div>
@@ -38,7 +39,7 @@ function ProjectsPage() {
 
       <SpoorthiProjectCollection projects={projects} approvedIds={publicApprovedIds} presentationById={publicPresentation} content={{ ...collection, label: 'Explore projects', title: 'Projects and design studies', description: 'Published projects and illustrative concepts. Open a project to follow its 2D drawing, 3D view and final image.' }} />
 
-      <SectionWrapper className="spoorthi-projects-closing">
+      <SectionWrapper className="spoorthi-projects-closing" backdrop={sectionPhotos.studio}>
         <PageContainer>
           <div className="spoorthi-projects-closing__layout">
             <div>

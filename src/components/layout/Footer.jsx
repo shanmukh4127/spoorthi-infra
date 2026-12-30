@@ -1,9 +1,11 @@
 import LocalizedText from '../common/LocalizedText.jsx'
+import SectionBackdrop from '../common/SectionBackdrop.jsx'
 import { NavLink } from 'react-router-dom'
 import PageContainer from './PageContainer.jsx'
 import BrandIdentity from './BrandIdentity.jsx'
 import { ArrowUpRight, ArrowUp } from 'lucide-react'
 import { contactPlaceholder } from '../../data/shared/contact.js'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 
 function Footer({ brand, navigation = [], config }) {
   const primaryCta = brand.primaryCta
@@ -16,7 +18,7 @@ function Footer({ brand, navigation = [], config }) {
       <div className="spoorthi-footer__contact"><h2><LocalizedText>{"Let’s start a conversation"}</LocalizedText></h2><p><LocalizedText>{"Your next great space starts with an idea."}</LocalizedText></p>{contactPlaceholder.email && <a className="spoorthi-footer__email" href={`mailto:${contactPlaceholder.email}`}>{contactPlaceholder.email}</a>}<br /><NavLink className="spoorthi-footer__project" to={primaryCta.path}><LocalizedText>{"Discuss your project "}</LocalizedText><ArrowUpRight size={15} aria-hidden="true" /></NavLink></div>
     </div>
     <div className="spoorthi-footer__bottom"><span>© {new Date().getFullYear()}<LocalizedText>{" Spoorthy Infra. All rights reserved."}</LocalizedText></span><NavLink to="/tejes"><LocalizedText>{"Discover Tejas Interiors "}</LocalizedText><ArrowUpRight size={12} aria-hidden="true" /></NavLink><a href="#main-content"><LocalizedText>{"Back to top "}</LocalizedText><ArrowUp size={12} aria-hidden="true" /></a></div>
-  </PageContainer></footer>
+  </PageContainer><SectionBackdrop image={sectionPhotos.architecture} /></footer>
 
   return (
     <footer className={`brand-footer brand-footer--${brand.id}`}>
@@ -44,6 +46,7 @@ function Footer({ brand, navigation = [], config }) {
           <span>{config.legalLinks?.length ? config.legalLinks.map((item) => item.label).join(' · ') : 'All rights reserved'}</span>
         </div>
       </PageContainer>
+      <SectionBackdrop image={sectionPhotos.interiors} />
     </footer>
   )
 }

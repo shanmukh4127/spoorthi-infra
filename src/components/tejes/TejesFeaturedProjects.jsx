@@ -1,4 +1,6 @@
 import LocalizedText from '../common/LocalizedText.jsx'
+import SectionBackdrop from '../common/SectionBackdrop.jsx'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { createHomepageStory, getHomepageProjects } from '../../data/shared/homepageProjects.js'
@@ -48,6 +50,6 @@ export default function TejesFeaturedProjects() {
     <HomepageProjectIndex projects={visibleProjects} />
     <p className="tfp-home-projects__note"><LocalizedText>{"Selected design studies. Follow each space from its planning idea to a three-dimensional view and the final imagined atmosphere."}</LocalizedText></p>
     <div className="tejes-project-stories">{visibleProjects.map((project, index) => <ProjectScrollStory key={`${project.id}-${scrollStoryRevision}`} project={project} index={index} total={visibleProjects.length} stages={project.homepageStages} copy={project.homepageCopy} projectLinkLabel="Explore project" />)}</div>
-    <footer className="tfp-closing"><p className="tfp-kicker"><LocalizedText>{"Your next chapter"}</LocalizedText></p><h2><LocalizedText>{"A space that feels"}</LocalizedText><br /><em><LocalizedText>{"like you."}</LocalizedText></em></h2><div><Link className="tfp-link" to={routePaths.tejes.contact}><LocalizedText>{"Start a conversation "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link><Link className="tfp-link" to={routePaths.tejes.projects}><LocalizedText>{"View all projects "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link></div><p className="tfp-concept"><LocalizedText>{"Tejas Interiors · Interior design & spatial storytelling"}</LocalizedText></p></footer>
+    <footer className="tfp-closing"><p className="tfp-kicker"><LocalizedText>{"Your next chapter"}</LocalizedText></p><h2><LocalizedText>{"A space that feels"}</LocalizedText><br /><em><LocalizedText>{"like you."}</LocalizedText></em></h2><div><Link className="tfp-link" to={routePaths.tejes.contact}><LocalizedText>{"Start a conversation "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link><Link className="tfp-link" to={routePaths.tejes.projects}><LocalizedText>{"View all projects "}</LocalizedText><ArrowRight size={17} aria-hidden="true" /></Link></div><p className="tfp-concept"><LocalizedText>{"Tejas Interiors · Interior design & spatial storytelling"}</LocalizedText></p><SectionBackdrop image={sectionPhotos.interiors} /></footer>
   </section><ClientTestimonials testimonials={testimonials} brand="Tejas Interiors" /></>
 }

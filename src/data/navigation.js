@@ -2,7 +2,7 @@ import { routePaths } from './routePaths.js'
 
 export const brandNavigation = Object.freeze({
   spoorthi: Object.freeze([
-    { label: 'Home', path: routePaths.spoorthi.home, end: true },
+    { label: 'Home', path: routePaths.gateway, end: true },
     { label: 'Construction', path: routePaths.spoorthi.civilConstruction },
     { label: 'Projects', path: routePaths.spoorthi.projects },
     { label: 'Design & 3D', path: routePaths.spoorthi.design3d },
@@ -10,7 +10,7 @@ export const brandNavigation = Object.freeze({
     { label: 'Contact', path: routePaths.spoorthi.contact },
   ]),
   tejes: Object.freeze([
-    { label: 'Home', path: routePaths.tejes.home, end: true },
+    { label: 'Home', path: routePaths.gateway, end: true },
     { label: 'Interior Design', path: routePaths.tejes.interiorDesign },
     { label: 'Projects', path: routePaths.tejes.projects },
     { label: 'Design / 3D', path: routePaths.tejes.design3d },

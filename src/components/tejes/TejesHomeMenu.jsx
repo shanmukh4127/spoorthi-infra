@@ -9,7 +9,7 @@ import { useLanguage } from '../common/languageContext.js'
 import BrandIdentity from '../layout/BrandIdentity.jsx'
 
 const items = [
-  ['Home', routePaths.tejes.home], ['Projects', routePaths.tejes.projects],
+  ['Home', routePaths.gateway], ['Projects', routePaths.tejes.projects],
   [furnitureCollectionLabel, routePaths.tejes.furniture],
   ['Contact', routePaths.tejes.contact], ['Shift to Spoorthy', routePaths.spoorthi.home],
 ]

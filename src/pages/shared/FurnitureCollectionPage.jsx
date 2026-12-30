@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import FurnitureCollectionLogo from '../../components/common/FurnitureCollectionLogo.jsx'
+import SectionBackdrop from '../../components/common/SectionBackdrop.jsx'
 import { useLanguage } from '../../components/common/languageContext.js'
 import { routePaths } from '../../data/routePaths.js'
-import { defaultFurniturePage, furnitureCategories, furnitureCollectionLabel, furnitureConceptHero, furnitureConcepts } from '../../data/shared/furnitureCollection.js'
+import { defaultFurniturePage, furnitureCategories, furnitureConceptHero, furnitureConcepts } from '../../data/shared/furnitureCollection.js'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import '../../styles/furniture-collection.css'
 
 const filters = [['all', 'All pieces'], ...Object.entries(furnitureCategories)]
+const heroSizes = '(max-width: 760px) 100vw, 59vw'
 
 function enquiryLink(interest) {
   return { pathname: routePaths.tejes.contact, search: `?${new URLSearchParams({ furniture: interest })}`, hash: '#contact-enquiry' }
@@ -61,6 +65,7 @@ export default function FurnitureCollectionPage() {
   const loading = !collection && !loadError
   const conceptHero = collection && page.showConcepts && !page.heroImage
   const heroImage = page.heroImage || (conceptHero ? furnitureConceptHero.image : '')
+  const heroSrcSet = conceptHero ? `${furnitureConceptHero.mobileImage} 720w, ${heroImage} 1440w` : undefined
   const heroAlt = conceptHero ? furnitureConceptHero.alt : page.heroAlt
   const showHeroPhoto = loading || Boolean(heroImage)
   const showConcepts = collection && page.showConcepts && collection.items.length === 0
@@ -71,13 +76,13 @@ export default function FurnitureCollectionPage() {
     <div className="furniture-page">
       <section className={`furniture-hero${showHeroPhoto ? '' : ' furniture-hero--text'}`} aria-labelledby="furniture-title">
         <div className="furniture-hero__copy">
-          <p className="furniture-kicker">{t(furnitureCollectionLabel)}</p>
+          <FurnitureCollectionLogo className="furniture-hero__collection-logo" />
           <h1 id="furniture-title">{t(page.title)}</h1>
           {page.intro && <p className="furniture-hero__intro">{t(page.intro)}</p>}
           <a className="furniture-button" href="#furniture-pieces">{t('Browse the collection')} <ArrowDown size={16} aria-hidden="true" /></a>
         </div>
         {showHeroPhoto && <figure className="furniture-hero__photo">
-          {heroImage && <img src={heroImage} srcSet={conceptHero ? `${furnitureConceptHero.mobileImage} 720w, ${heroImage} 1440w` : undefined} sizes="(max-width: 760px) 100vw, 59vw" alt={t(heroAlt)} width="1440" height="960" fetchPriority="high" />}
+          {heroImage && <img src={heroImage} srcSet={heroSrcSet} sizes={heroSizes} alt={t(heroAlt)} width="1440" height="960" fetchPriority="high" />}
           {conceptHero && <figcaption>{t('Concept image')}</figcaption>}
         </figure>}
       </section>
@@ -109,6 +114,7 @@ export default function FurnitureCollectionPage() {
           <p>{t('Ask about finishes, dimensions, pricing or availability.')}</p>
         </div>
         <Link className="furniture-button" to={enquiryLink('the furniture collection')}>{t('Send an enquiry')} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <SectionBackdrop image={heroImage ? { src: heroImage, srcSet: heroSrcSet, sizes: heroSizes } : sectionPhotos.interiors} />
       </section>
     </div>
   )

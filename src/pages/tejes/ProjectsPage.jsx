@@ -1,4 +1,6 @@
 import LocalizedText from '../../components/common/LocalizedText.jsx'
+import SectionBackdrop from '../../components/common/SectionBackdrop.jsx'
+import { sectionPhotos } from '../../data/shared/sectionPhotos.js'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { TejesWordmark } from '../../components/tejes/TejesHomeMenu.jsx'
@@ -37,6 +39,7 @@ export function TejesProjectsFooter({ activePage = 'projects' }) {
     <TejesWordmark onDark />
     <nav aria-label="Tejas footer"><Link to={`${routePaths.tejes.home}#tejes-about`}><LocalizedText>{"About"}</LocalizedText></Link><Link to={routePaths.tejes.interiorDesign}><LocalizedText>{"Services"}</LocalizedText></Link><Link to={routePaths.tejes.projects} aria-current={activePage === 'projects' ? 'page' : undefined}><LocalizedText>{"Projects"}</LocalizedText></Link><Link to={routePaths.tejes.contact} aria-current={activePage === 'contact' ? 'page' : undefined}><LocalizedText>{"Contact"}</LocalizedText></Link></nav>
     <div><p><LocalizedText>{"Interior design "}</LocalizedText><span>|</span><LocalizedText>{" Spatial design "}</LocalizedText><span>|</span><LocalizedText>{" 3D visualization "}</LocalizedText><span>|</span><LocalizedText>{" Materials "}</LocalizedText><span>|</span><LocalizedText>{" Execution"}</LocalizedText></p><small>© {new Date().getFullYear()}<LocalizedText>{" Tejas Interiors. All rights reserved."}</LocalizedText></small></div>
+    <SectionBackdrop image={sectionPhotos.interiors} />
   </footer>
 }
 

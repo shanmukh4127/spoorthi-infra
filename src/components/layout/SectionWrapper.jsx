@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import SectionBackdrop from '../common/SectionBackdrop.jsx'
 
-function SectionWrapper({ as: Element = 'section', id, variant = 'standard', contained = false, fullWidth = false, className = '', children }) {
+function SectionWrapper({ as: Element = 'section', id, variant = 'standard', contained = false, fullWidth = false, className = '', backdrop, children }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
   const classes = [
@@ -21,7 +22,10 @@ function SectionWrapper({ as: Element = 'section', id, variant = 'standard', con
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
-  return <Element ref={ref} className={[classes, visible ? 'is-visible' : ''].filter(Boolean).join(' ')} id={id}>{content}</Element>
+  return <Element ref={ref} className={[classes, visible ? 'is-visible' : ''].filter(Boolean).join(' ')} id={id}>
+    {content}
+    {backdrop && <SectionBackdrop image={backdrop} />}
+  </Element>
 }
 
 export default SectionWrapper

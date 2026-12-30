@@ -28,6 +28,7 @@ function precompressBundles() {
 // remain disabled until the user configures real credentials in .env.
 export default defineConfig(({ mode }) => ({
   plugins: [react(), precompressBundles(), localWorkspacePlugin({ ...loadEnv(mode, process.cwd(), ''), ...literalAdminEnvironment(process.cwd(), mode), ...process.env }, process.cwd())],
+  build: { manifest: true },
   server: {
     watch: { ignored: ['**/storage/**', '**/.tmp/spoorthi-qa/**'] },
   },

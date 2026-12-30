@@ -1,5 +1,29 @@
 # Launch readiness
 
+## December 31 launch checklist
+
+The client plans to upgrade Render on December 31. The project target is January 1, 2027 at 11:11, understood as morning IST. Confirm that time with the client if needed. Custom domain setup is outside this checklist.
+
+### Before the first Render redeploy
+
+- [ ] Check which release is running and identify any live enquiries, catalog changes, and uploads that need to carry over. Preserve the existing SQLite workspace and uploads together before upgrading, attaching a disk, or changing the storage path. The free service can lose local files on restart.
+- [ ] Upgrade the existing Render web service, attach its persistent disk, and point `SPOORTHI_DATA_DIR` at the mount. Restore the saved data and confirm the expected records and photos are present. Follow the [deployment guide](deployment.md).
+
+### Before confirming the launch
+
+- [ ] Submit labelled enquiries through Spoorthy, Tejas, and furniture on the live site. Confirm all three arrive in the shared inbox with the right brand and selected furniture category. Upload a test image and verify an enquiry and the image survive an authorized restart. Keep a production backup and test restoring a copy separately.
+- [ ] Recheck site health, the deployed release, `robots.txt`, `sitemap.xml`, and a project canonical URL. Watch for repeated timeouts or 502s. Configure uptime, server-error, and enquiry-failure alerts and confirm who receives them.
+- [ ] Recheck mobile performance, keyboard navigation, and Telugu on the deployed build. The targeted local accessibility checks passed. A full WCAG 2.2 AA review and live Core Web Vitals remain open.
+- [ ] Confirm approved business details and launch materials with the client. The live furniture catalog showed concepts with zero published pieces. The booking endpoint returned zero available slots. Confirm consultation hours only if the client wants booking available at launch.
+
+### Verified on December 30
+
+- Local lint, production build, and all 63 tests passed. Desktop and mobile browser checks covered both brands’ enquiries and consultations, and furniture enquiries retained their selected category. A local backup restored a test enquiry and uploaded image.
+- The Vercel URL served both brands, the furniture pages, and a sitemap with 26 URLs. Direct Render requests initially timed out and its robots response blocked crawling. A later retry returned healthy responses for health, robots, and sitemap. The intermittent response still needs observation.
+- The local release now requests each homepage's own script and styles alongside the initial page assets. The median mobile LCP in three throttled runs per homepage was about 2.9 seconds for both brands, above the 2.5-second target. Live user measurements remain pending.
+- The approved npm production dependency audit initially reported two high-severity findings in the React Router dependency chain. After updating React Router to 7.18.5, the repeat audit reported zero known vulnerabilities in the production dependency set.
+- Staff enquiry alerts and booking confirmation emails remain deferred. The three forms previously reached the live admin inbox.
+
 ## Features in the workspace
 
 Open the shared admin workspace and select Settings.
@@ -13,6 +37,9 @@ Open the shared admin workspace and select Settings.
 Visitors can save and compare up to three projects per brand in their browser. The language switch translates key navigation and enquiry controls into Telugu. Long editorial copy and client-authored text still need translation and native review.
 
 ## Optional enquiry email
+
+- **Verified in production.** Labelled test submissions from Spoorthy Infra, Tejas Interiors and the furniture collection appeared in the shared admin inbox. The furniture enquiry retained the selected category.
+- **Deferred.** Confirm the alert recipient and verified Resend sender, configure the three notification variables on Render, and verify delivery with a labelled live test.
 
 Configure `RESEND_API_KEY`, `ENQUIRY_NOTIFICATION_FROM` and `ENQUIRY_NOTIFICATION_TO` in the server environment. The sender must be available to your email provider. Notifications include the brand and enquiry reference, with a link to the workspace. The full brief stays in the inbox. Failed deliveries are retried up to five times, five minutes apart. The workspace continues to receive enquiries when email is unconfigured.
 
