@@ -5,6 +5,7 @@ import RouteFocusManager from './components/routing/RouteFocusManager.jsx'
 import PageTransition from './components/routing/PageTransition.jsx'
 import { appRoutes } from './routes/appRoutes.jsx'
 import { LanguageProvider } from './components/common/LanguageProvider.jsx'
+import LocalizedText from './components/common/LocalizedText.jsx'
 import PageErrorBoundary from './components/routing/PageErrorBoundary.jsx'
 import ExperienceMetrics from './components/common/ExperienceMetrics.jsx'
 
@@ -15,7 +16,7 @@ function App() {
   return (
     <LanguageProvider>
       <ExperienceMetrics />
-      <Suspense fallback={<p className="route-loading" role="status">Loading page…</p>}>
+      <Suspense fallback={<p className="route-loading" role="status"><LocalizedText>Loading…</LocalizedText></p>}>
         <RouteMetadata>
           <RouteFocusManager />
           <PageErrorBoundary key={pathname}>

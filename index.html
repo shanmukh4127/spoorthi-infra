@@ -10,9 +10,27 @@
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Spoorthy Infra</title>
+    <style>
+      body { margin: 0; }
+      .route-loading {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: .75rem;
+        min-height: 100vh;
+        min-height: 100svh;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 1.5rem;
+        background: #191719;
+        color: #f3eee5;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p class="route-loading" role="status">Loading…</p></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

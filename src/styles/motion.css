@@ -115,12 +115,10 @@
     opacity var(--brand-motion-transition-interactive);
 }
 
-.page-transition {
-  animation: page-enter var(--brand-motion-duration-slow) var(--brand-motion-ease-enter) both;
-}
-
-.page-transition:has(.spoorthi-home, .tejes-static-home) {
-  animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .page-transition .brand-layout .page-shell__main > :first-child:where(:not(.spoorthi-home, .tejes-static-home)) {
+    animation: page-enter var(--brand-motion-duration-slow) var(--brand-motion-ease-enter);
+  }
 }
 
 .page-shell__main:has(.spoorthi-home, .tejes-static-home):focus {
@@ -188,8 +186,8 @@
 }
 
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(0.5rem); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(0.5rem); }
+  to { transform: none; }
 }
 
 @keyframes motion-fade-up {
@@ -240,7 +238,6 @@
   .motion-fade-up,
   .motion-fade,
   .motion-slide-in,
-  .page-transition,
   .layout-section,
   .scroll-reveal {
     animation: none;
