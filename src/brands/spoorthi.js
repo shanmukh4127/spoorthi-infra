@@ -1,6 +1,7 @@
 import { createBrandConfig } from './brandConfig.js'
 import { spoorthiTokens } from './spoorthiTokens.js'
 import { routePaths } from '../data/routePaths.js'
+import { socialLinks } from '../data/shared/socialLinks.js'
 
 export const spoorthiBrand = createBrandConfig({
   id: 'spoorthi',
@@ -12,7 +13,7 @@ export const spoorthiBrand = createBrandConfig({
   navigationKey: 'spoorthi',
   primaryCta: { label: 'Let’s talk', path: `${routePaths.spoorthi.contact}#enquiry` },
   secondaryCta: null,
-  socialLinks: [],
+  socialLinks,
   contact: null,
   themeId: 'spoorthi',
   tokens: spoorthiTokens,

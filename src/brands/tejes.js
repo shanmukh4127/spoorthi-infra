@@ -1,6 +1,7 @@
 import { createBrandConfig } from './brandConfig.js'
 import { tejesTokens } from './tejesTokens.js'
 import { routePaths } from '../data/routePaths.js'
+import { socialLinks } from '../data/shared/socialLinks.js'
 
 export const tejesBrand = createBrandConfig({
   id: 'tejes',
@@ -12,7 +13,7 @@ export const tejesBrand = createBrandConfig({
   navigationKey: 'tejes',
   primaryCta: { label: 'Contact', path: routePaths.tejes.contact },
   secondaryCta: null,
-  socialLinks: [],
+  socialLinks,
   contact: null,
   themeId: 'tejes',
   tokens: tejesTokens,

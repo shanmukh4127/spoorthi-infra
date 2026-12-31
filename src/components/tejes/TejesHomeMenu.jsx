@@ -6,7 +6,9 @@ import { furnitureCollectionLabel } from '../../data/shared/furnitureCollection.
 import '../../styles/tejes-shared-header.css'
 import { LanguageSwitch } from '../common/LanguageProvider.jsx'
 import { useLanguage } from '../common/languageContext.js'
+import { tejesBrand } from '../../brands/tejes.js'
 import BrandIdentity from '../layout/BrandIdentity.jsx'
+import SocialLinks from '../layout/SocialLinks.jsx'
 
 const items = [
   ['Home', routePaths.gateway], ['Projects', routePaths.tejes.projects],
@@ -46,6 +48,10 @@ export default function TejesHomeMenu({ initialOpen = false, navigationItems = i
       <button ref={trigger} type="button" className="th-menu-trigger" aria-label={t(open ? 'Close Tejas navigation menu' : 'Open Tejas navigation menu')} aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}><span>{t('Menu')}</span><span className="th-menu-symbol">{open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}</span></button>
       <nav id={id} className="th-menu-panel" aria-label={t(navigationLabel)} hidden={!open} inert={!open}>
         {navigationItems.map(([label, path]) => <NavLink key={label} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={14} aria-hidden="true" /></NavLink>)}
+        <SocialLinks links={tejesBrand.socialLinks} showArrow onClick={() => {
+          setOpen(false)
+          trigger.current?.focus({ preventScroll: true })
+        }} />
       </nav>
     </div></div>
   </header>

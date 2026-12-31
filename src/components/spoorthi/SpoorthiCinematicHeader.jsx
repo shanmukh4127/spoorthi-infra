@@ -7,7 +7,9 @@ import '../../styles/spoorthi-cinematic-tokens.css'
 import '../../styles/spoorthi-cinematic-header.css'
 import { LanguageSwitch } from '../common/LanguageProvider.jsx'
 import { useLanguage } from '../common/languageContext.js'
+import { spoorthiBrand } from '../../brands/spoorthi.js'
 import BrandIdentity from '../layout/BrandIdentity.jsx'
+import SocialLinks from '../layout/SocialLinks.jsx'
 
 export default function SpoorthiCinematicHeader({ inFlow = false }) {
   const { t } = useLanguage()
@@ -70,6 +72,10 @@ export default function SpoorthiCinematicHeader({ inFlow = false }) {
           ['Contact', routePaths.spoorthi.contact],
           ['Shift to Tejas', routePaths.tejes.home],
         ].map(([label, path]) => <NavLink key={path} to={path} end onClick={() => setOpen(false)}><span>{t(label)}</span><ArrowUpRight size={15} strokeWidth={1.4} aria-hidden="true" /></NavLink>)}
+        <SocialLinks links={spoorthiBrand.socialLinks} showArrow onClick={() => {
+          setOpen(false)
+          trigger.current?.focus({ preventScroll: true })
+        }} />
       </nav>
     </div></div>
   </header>

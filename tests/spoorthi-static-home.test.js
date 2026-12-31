@@ -23,7 +23,10 @@ test('Spoorthy homepage uses a static hero and readable header without mounting 
     const headerHtml = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Header)))
     const navigation = headerHtml.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1]
     assert.ok(navigation)
-    assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/spoorthi', '/spoorthi/projects', '/spoorthi/furniture', '/spoorthi/contact', '/tejes'])
+    assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
+      '/', '/spoorthi/projects', '/spoorthi/furniture', '/spoorthi/contact', '/tejes',
+      'https://www.instagram.com/spoorthy.livora/', 'https://www.youtube.com/@spoorthyinfra2495',
+    ])
     assert.doesNotMatch(headerHtml, /<dialog|si-menu-overlay|Explore Spoorthy|Building|Infrastructure|Engineering/)
     assert.match(headerHtml, /class="si-menu-panel"[^>]*hidden/)
   } finally { await server.close() }
