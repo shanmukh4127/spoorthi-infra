@@ -31,6 +31,7 @@ function Gateway() {
       </span>
       <ArrowRight size={18} strokeWidth={1.4} aria-hidden="true" />
     </Link>
+    <small className="gateway__copyright">© {new Date().getFullYear()} {t('Spoorthy Infra & Tejas Interiors. All rights reserved.')}</small>
   </main>
 }
 export default Gateway

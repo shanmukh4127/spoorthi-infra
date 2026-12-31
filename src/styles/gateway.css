@@ -1,6 +1,7 @@
 /* Approved gateway composition. Everything is scoped to the root gateway. */
 .gateway { position:relative; min-height:100svh; background:#3b302b; color:#fffaf2; isolation:isolate; outline:none; }
 .gateway__top { display:contents; }
+.gateway__copyright { display: none; }
 .gateway__panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); min-height:100svh; }
 .gateway-panel { position:relative; display:block; height:100svh; min-height:640px; min-width:0; overflow:hidden; color:inherit; text-decoration:none; }
 .gateway-panel--spoorthi { color:var(--spoorthi-ivory); }
@@ -218,12 +219,25 @@
   }
 }
 @media (max-width: 700px) {
-  .gateway { padding: 0 12px 20px; background: #251b17; }
+  .gateway {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 20px;
+    background-color: #251b17;
+    background-image:
+      linear-gradient(180deg, #251b17f2, #251b17d9 56%, #251b17a6 81%, #251b17f2),
+      radial-gradient(ellipse at 22% 79%, #d1a46f78, transparent 70%),
+      url('/assets/tejes/cinematic/photoreal/01-first-impression-portrait-480.webp');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
   .gateway__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; }
   .gateway__intro, .gateway__top .gateway-language { position: static; transform: none; }
   .gateway__intro h1 { gap: 8px; font-size: .62rem; letter-spacing: .13em; }
   .gateway__top .language-switch { min-height: 44px; }
   .gateway-collection { position: static; width: 100%; margin-top: 10px; box-shadow: none; }
+  .gateway__copyright { display: block; margin-top: auto; padding-top: 18px; color: #d7c8be; font-size: .75rem; text-align: center; }
 
   .construction-comparison {
     position: relative;

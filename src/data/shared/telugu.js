@@ -65,6 +65,7 @@ export const telugu = Object.freeze({
   'What would you like to discuss?': 'దేని గురించి మాట్లాడాలనుకుంటున్నారు?', 'Request consultation': 'సంప్రదింపు కోరండి',
   'Two visions • One journey': 'రెండు దృక్పథాలు • ఒక ప్రయాణం', 'Explore Spoorthy': 'స్ఫూర్తిని చూడండి', 'Explore Tejas': 'తేజస్‌ను చూడండి',
   'Two visions': 'రెండు దృక్పథాలు', 'One journey': 'ఒక ప్రయాణం',
+  'Spoorthy Infra & Tejas Interiors. All rights reserved.': 'స్ఫూర్తి ఇన్‌ఫ్రా, తేజస్ ఇంటీరియర్స్. అన్ని హక్కులు రిజర్వు చేయబడ్డాయి.',
   'Building tomorrow': 'రేపటి నిర్మాణం', 'Spaces that inspire': 'స్ఫూర్తినిచ్చే స్థలాలు',
   'From concept to completion, we build spaces that stand the test of time.': 'ఆలోచన నుంచి పూర్తి అయ్యే వరకు, కాలానికి నిలిచే స్థలాలను నిర్మిస్తాం.',
   'We design beautiful, functional and personalised spaces that feel like home.': 'ఇంటిలా అనిపించే అందమైన, ఉపయోగకరమైన, మీకు అనుగుణమైన స్థలాలను రూపొందిస్తాం.',

@@ -17,7 +17,10 @@ export default function TejesHomePage() {
         <p>{t('Explore interiors shaped by proportion, material and light.')}</p>
         <div className="tsh-actions"><a className="tsh-button" href="#tejes-featured-projects">{t('Explore projects')} <ArrowDown size={16} aria-hidden="true" /></a><Link className="tsh-link" to={routePaths.tejes.contact}>{t('Discuss your space')} <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </div>
-      <figure className="tsh-hero__visual"><picture><source {...tejasMobileHero} /><img {...tejasHomeHero} width="1672" height="1024" alt="Illustrative interior with warm natural materials and softly lit architectural details" fetchPriority="high" /></picture><figcaption><span><LocalizedText>{"Light. Material. Atmosphere."}</LocalizedText></span><small><LocalizedText>{"Illustrative concept · Not a client project"}</LocalizedText></small></figcaption></figure>
+      <picture className="tsh-hero__visual">
+        <source {...tejasMobileHero} />
+        <img {...tejasHomeHero} width="1672" height="1024" alt="Illustrative interior with warm natural materials and softly lit architectural details" fetchPriority="high" />
+      </picture>
     </section>
     <TejesFeaturedProjects />
   </div>

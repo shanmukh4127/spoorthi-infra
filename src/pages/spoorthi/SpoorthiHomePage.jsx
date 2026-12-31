@@ -56,7 +56,7 @@ function SpoorthiHomePage() {
           </div>
           <figure className="sh-hero__visual">
             <div className="sh-hero__image"><img {...spoorthyHomeHero} width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" /></div>
-            <figcaption><span><LocalizedText>{"From vision to built form"}</LocalizedText></span><small><LocalizedText>{"Architectural illustration · Not a completed client project"}</LocalizedText></small></figcaption>
+            <figcaption><LocalizedText>{"Architectural illustration · Not a completed client project"}</LocalizedText></figcaption>
           </figure>
         </div>
       </PageContainer>

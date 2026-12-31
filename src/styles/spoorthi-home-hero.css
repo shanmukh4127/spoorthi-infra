@@ -97,19 +97,12 @@
 
 .sh-hero__visual figcaption {
   grid-area: 2 / 2;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .2rem .8rem;
   padding: .65rem var(--sh-gutter) .65rem 1.2rem;
-  color: var(--sh-ink);
-  font-size: .65rem;
+  color: var(--sh-muted);
+  font-size: .66rem;
   line-height: 1.55;
-  letter-spacing: .09em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
 }
-
-.sh-hero__visual small { color: var(--sh-muted); font-size: .66rem; letter-spacing: .02em; text-transform: none; }
 
 @media (max-width: 820px) {
   .sh-hero__grid {
@@ -129,7 +122,11 @@
   .sh-hero__visual figcaption { grid-area: 2 / 1; padding-inline: var(--sh-gutter); }
 }
 
-@media (max-width: 767px) { .sh-hero { padding-top: 68px; } }
+@media (max-width: 767px) {
+  .sh-hero { padding-top: 68px; }
+  .sh-hero__grid { grid-template-rows: minmax(clamp(320px, 90vw, 380px), auto) auto; }
+  .sh-hero__copy { padding-block: 1rem; }
+}
 
 @media (max-width: 600px) {
   .sh-hero h1 { font-size: clamp(33px, 9.8vw, 52px); }
