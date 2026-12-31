@@ -54,10 +54,9 @@ function SpoorthiHomePage() {
             <p>{t('Architecture, construction and spatial design, from the first plan to a new perspective.')}</p>
             <div className="sh-hero__actions"><a href="#spoorthi-demo-projects" className="sh-button">{t('Explore projects')} <ArrowRight size={17} aria-hidden="true" /></a><Link to={paths.contact} className="sh-text-link">{t('Discuss your project')}</Link></div>
           </div>
-          <figure className="sh-hero__visual">
-            <div className="sh-hero__image"><img {...spoorthyHomeHero} width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" /></div>
-            <figcaption><LocalizedText>{"Architectural illustration · Not a completed client project"}</LocalizedText></figcaption>
-          </figure>
+          <div className="sh-hero__image">
+            <img {...spoorthyHomeHero} width="1536" height="1024" alt="Architectural illustration of a contemporary home with stone, timber and landscaped surroundings" fetchPriority="high" />
+          </div>
         </div>
       </PageContainer>
     </section>
