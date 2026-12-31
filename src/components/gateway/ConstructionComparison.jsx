@@ -3,64 +3,44 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../common/languageContext.js'
 
 const keyboardStep = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }
-const endpointHighlights = { 0: 'tejes', 100: 'spoorthi' }
 const clamp = value => Math.max(0, Math.min(100, value))
 const mobileQuery = '(max-width: 700px)'
 
-export default function ConstructionComparison({ onDragProgress }) {
+export default function ConstructionComparison({ position, setPosition }) {
   const frame = useRef(null)
   const drag = useRef(null)
-  const [position, setPosition] = useState(50)
-  const [dragHighlight, setDragHighlight] = useState(null)
   const [vertical, setVertical] = useState(() => typeof window !== 'undefined' && window.matchMedia(mobileQuery).matches)
   const { t } = useLanguage()
   const sliderValue = Math.round(position)
-  const endpointHighlight = vertical ? undefined : endpointHighlights[position]
 
   useEffect(() => {
     const media = window.matchMedia(mobileQuery)
     const updateOrientation = () => {
       setVertical(media.matches)
       drag.current = null
-      setDragHighlight(null)
-      onDragProgress(0)
     }
     updateOrientation()
     media.addEventListener('change', updateOrientation)
     return () => media.removeEventListener('change', updateOrientation)
-  }, [onDragProgress])
+  }, [])
 
-  function moveToPointer(event, moving = false) {
+  function readPointer(event) {
     const bounds = frame.current.getBoundingClientRect()
-    if (vertical) {
-      setPosition(Math.round(clamp(100 * (event.clientY - bounds.top) / bounds.height)))
-      return
-    }
+    const offset = vertical ? event.clientY - bounds.top : event.clientX - bounds.left
+    const length = vertical ? bounds.height : bounds.width
+    return clamp(100 * offset / Math.max(1, length - 1))
+  }
 
-    const pointer = clamp(100 * (event.clientX - bounds.left) / (bounds.width - 1))
+  function moveToPointer(event) {
     const current = drag.current
-    if (!moving || !current) {
-      drag.current = { pointerStart: pointer, sliderStart: position, start: position, previous: position, highlight: null }
-      return
-    }
+    if (!current) return
 
     // Keep the rail stationary on grab and map the remaining pointer travel to either edge.
+    const pointer = readPointer(event)
     const { pointerStart, sliderStart } = current
-    let nextPosition = sliderStart
-    if (pointer < pointerStart) nextPosition = sliderStart * pointer / pointerStart
-    if (pointer > pointerStart) nextPosition = 100 - (100 - sliderStart) * (100 - pointer) / (100 - pointerStart)
-    if (nextPosition === current.previous) return
-    setPosition(nextPosition)
-
-    const highlight = nextPosition < current.previous ? 'tejes' : 'spoorthi'
-    if (highlight !== current.highlight) {
-      current.start = current.previous
-      current.highlight = highlight
-      setDragHighlight(highlight)
-    }
-    current.previous = nextPosition
-    const distanceToEdge = highlight === 'tejes' ? current.start : 100 - current.start
-    onDragProgress(Math.abs(nextPosition - current.start) / distanceToEdge)
+    if (pointer < pointerStart) setPosition(sliderStart * pointer / pointerStart)
+    else if (pointer > pointerStart) setPosition(100 - (100 - sliderStart) * (100 - pointer) / (100 - pointerStart))
+    else setPosition(sliderStart)
   }
 
   function onKeyDown(event) {
@@ -74,8 +54,7 @@ export default function ConstructionComparison({ onDragProgress }) {
     event.preventDefault()
   }
 
-  return <div className="construction-comparison" ref={frame} style={{ '--split': position + '%' }}
-    data-highlight={endpointHighlight ?? dragHighlight} data-endpoint={endpointHighlight}>
+  return <div className="construction-comparison" ref={frame} style={{ '--split': position + '%' }}>
     <img
       src="/assets/gateway/room-finished-2560.webp"
       srcSet="/assets/gateway/room-finished-1280.webp 1280w, /assets/gateway/room-finished-2560.webp 2560w, /assets/gateway/room-finished-3840.webp 3840w"
@@ -92,15 +71,16 @@ export default function ConstructionComparison({ onDragProgress }) {
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return
         event.currentTarget.setPointerCapture(event.pointerId)
-        moveToPointer(event)
+        drag.current = {
+          pointerStart: readPointer(event),
+          sliderStart: position,
+        }
       }}
       onPointerMove={event => {
-        if (event.currentTarget.hasPointerCapture(event.pointerId)) moveToPointer(event, true)
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) moveToPointer(event)
       }}
       onLostPointerCapture={() => {
         drag.current = null
-        setDragHighlight(null)
-        onDragProgress(0)
       }}>
       <span className="construction-comparison__grip" aria-hidden="true"><ChevronLeft size={16} /><ChevronRight size={16} /></span>
     </div>
